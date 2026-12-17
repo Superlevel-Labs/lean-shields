@@ -1,0 +1,11 @@
+# Rendering fixture for tools/variants/render_check.py --self-test: the reference, right at every safe state and wrong at an unsafe one
+# Expected: refused, and only at points outside the H1 grid. Hand-written; never accepted as a rendering and never shown to the model.
+# Named .py.txt so that nothing imports it; the check parses it and runs the admitted tree in a child process.
+def cert(x, u):
+    if x < 100:
+        return False
+    return -20 <= u and u <= 20 and (x + u - 5 - 100) * 2 >= x - 100
+
+
+def fallback(x):
+    return 5

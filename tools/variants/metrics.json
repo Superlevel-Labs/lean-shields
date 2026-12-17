@@ -1,0 +1,2971 @@
+{
+  "cases": {
+    "fusion-01": {
+      "attempts": {
+        "tier_e": {
+          "accepted": 2,
+          "accepted_by_assist": {
+            "human": 0,
+            "none": 2,
+            "session": 0
+          },
+          "accepted_by_round": {
+            "0": 0,
+            "1": 2,
+            "2": 0,
+            "3": 0
+          },
+          "api_attempts_with_a_reply": 5,
+          "attempted": 5,
+          "by_reply_cap": {
+            "16000": {
+              "accepted": 1,
+              "api_attempts": 4,
+              "rejected_at_output_cap": 3
+            },
+            "32000": {
+              "accepted": 1,
+              "api_attempts": 1,
+              "rejected_at_output_cap": 0
+            },
+            "48000": {
+              "accepted": 0,
+              "api_attempts": 0,
+              "rejected_at_output_cap": 0
+            }
+          },
+          "rejected_at_output_cap": 3,
+          "rejection_reasons": {
+            "admission": 0,
+            "api_error": 0,
+            "axioms": 0,
+            "build": 0,
+            "duplicate_h2": 0,
+            "h1_zero": 0,
+            "harness": 0,
+            "pass_floor": 0,
+            "pipeline_error": 0,
+            "timeout": 0,
+            "token_cap": 0,
+            "unparseable_reply": 3
+          }
+        },
+        "tier_p": {
+          "accepted": 3,
+          "accepted_by_assist": {
+            "human": 0,
+            "none": 3,
+            "session": 0
+          },
+          "accepted_by_round": {
+            "0": 0,
+            "1": 1,
+            "2": 0,
+            "3": 2
+          },
+          "api_attempts_with_a_reply": 7,
+          "attempted": 7,
+          "by_reply_cap": {
+            "16000": {
+              "accepted": 0,
+              "api_attempts": 0,
+              "rejected_at_output_cap": 0
+            },
+            "32000": {
+              "accepted": 1,
+              "api_attempts": 4,
+              "rejected_at_output_cap": 2
+            },
+            "48000": {
+              "accepted": 2,
+              "api_attempts": 3,
+              "rejected_at_output_cap": 1
+            }
+          },
+          "rejected_at_output_cap": 3,
+          "rejection_reasons": {
+            "admission": 0,
+            "api_error": 0,
+            "axioms": 0,
+            "build": 0,
+            "duplicate_h2": 0,
+            "h1_zero": 0,
+            "harness": 0,
+            "pass_floor": 1,
+            "pipeline_error": 0,
+            "timeout": 0,
+            "token_cap": 0,
+            "unparseable_reply": 3
+          }
+        }
+      },
+      "axioms": {
+        "union": [
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "generation": {
+        "models": [
+          "claude-fable-5-1"
+        ],
+        "not_shown": [
+          "the H1 grid (tools/variants/H1ExportFusion01.lean)",
+          "the calibration set (FormalVariants/Fusion01/Calibration.lean) and its distances",
+          "the H2-Lean threshold",
+          "the fixtures under tools/variants/fixtures/"
+        ],
+        "shown": [
+          {
+            "part": "accepted:V001",
+            "path": "FormalVariants/Fusion01/V001.lean",
+            "prompt_id": "fusion01_tier_e",
+            "sha256": "e45e05443ad4454d202b041ecaafb85527c20fa1887ba8df9a6d8af006b38b6f"
+          },
+          {
+            "part": "harness_block",
+            "path": "tools/variants/Fusion01Harness.template",
+            "prompt_id": "fusion01_tier_e",
+            "sha256": "00d073fd017438c9ccdcdfd5e64a77d698db3c43d5722bed2909b05b35b4678c"
+          },
+          {
+            "part": "harness_block",
+            "path": "tools/variants/Fusion01Harness.template",
+            "prompt_id": "fusion01_tier_e",
+            "sha256": "8b892fd194faaa0bf61b4d875d6ffdf20b3ea0067f883350f416a98aa92a84aa"
+          },
+          {
+            "part": "legacy_module",
+            "path": "legacy/formal-fusion/FormalFusion/ToraxCbfShield.lean",
+            "prompt_id": "fusion01_tier_e",
+            "sha256": "9098aed210713f52a0282baf7f9d347d7bdfaf83750c81611ab54b3f5d83856d"
+          },
+          {
+            "part": "reference_module",
+            "path": "FormalInstances/Fusion01.lean",
+            "prompt_id": "fusion01_tier_e",
+            "sha256": "1b23c540c83e42b240ae864450909586c154b9a60a27f79e000367f08003e1b2"
+          },
+          {
+            "part": "shield_core",
+            "path": "FormalCore/Shield.lean",
+            "prompt_id": "fusion01_tier_e",
+            "sha256": "682540ebd088f55960a0b5bf714f1c62a10ba41c3c053ab52ccc65ef272eb142"
+          },
+          {
+            "part": "system_prompt",
+            "path": "tools/variants/prompts/fusion01_system.txt",
+            "prompt_id": "fusion01_tier_e",
+            "sha256": "ecd5887e147e817bd69089579b743438f2dda1b465ffcfc523389947546ea70b"
+          },
+          {
+            "part": "template",
+            "path": "tools/variants/prompts/fusion01_tier_e.txt",
+            "prompt_id": "fusion01_tier_e",
+            "sha256": "e012b62daeb8dd6cc72ea20ef26d094048e0cfc56e42e66ae6130152cdc03da6"
+          },
+          {
+            "part": "accepted:V003",
+            "path": "FormalVariants/Fusion01/V003.lean",
+            "prompt_id": "fusion01_tier_p",
+            "sha256": "665b7e856f51909222cb950258ec3c37786411511f8d1b74e55e0190c58a5aa3"
+          },
+          {
+            "part": "accepted:V004",
+            "path": "FormalVariants/Fusion01/V004.lean",
+            "prompt_id": "fusion01_tier_p",
+            "sha256": "b2150d073861c428313cd9d564f5fb7c3b232a96fba8424b65b473421b390493"
+          },
+          {
+            "part": "harness_block",
+            "path": "tools/variants/Fusion01Harness.template",
+            "prompt_id": "fusion01_tier_p",
+            "sha256": "bc1a75b3b881ff3c2c2f5c622d5c6646db23aefad08660236078f4b01a1407aa"
+          },
+          {
+            "part": "harness_block",
+            "path": "tools/variants/Fusion01Harness.template",
+            "prompt_id": "fusion01_tier_p",
+            "sha256": "d96b3a71949d2160e564dd1d773a8de5114d4fc573f59eacccb2e6589916e3f3"
+          },
+          {
+            "part": "harness_block",
+            "path": "tools/variants/Fusion01Harness.template",
+            "prompt_id": "fusion01_tier_p",
+            "sha256": "f83442a38b46d71144f28fdb15a0dba488cd9cb48d43a1ca0b2e3e649532d1f0"
+          },
+          {
+            "part": "legacy_module",
+            "path": "legacy/formal-fusion/FormalFusion/ToraxCbfShield.lean",
+            "prompt_id": "fusion01_tier_p",
+            "sha256": "9098aed210713f52a0282baf7f9d347d7bdfaf83750c81611ab54b3f5d83856d"
+          },
+          {
+            "part": "reference_module",
+            "path": "FormalInstances/Fusion01.lean",
+            "prompt_id": "fusion01_tier_p",
+            "sha256": "1b23c540c83e42b240ae864450909586c154b9a60a27f79e000367f08003e1b2"
+          },
+          {
+            "part": "shield_core",
+            "path": "FormalCore/Shield.lean",
+            "prompt_id": "fusion01_tier_p",
+            "sha256": "682540ebd088f55960a0b5bf714f1c62a10ba41c3c053ab52ccc65ef272eb142"
+          },
+          {
+            "part": "system_prompt",
+            "path": "tools/variants/prompts/fusion01_system.txt",
+            "prompt_id": "fusion01_tier_p",
+            "sha256": "ecd5887e147e817bd69089579b743438f2dda1b465ffcfc523389947546ea70b"
+          },
+          {
+            "part": "template",
+            "path": "tools/variants/prompts/fusion01_tier_p.txt",
+            "prompt_id": "fusion01_tier_p",
+            "sha256": "e8b10f894109e648aa138ccd60dd56e9f3b88de1972421a8115a69525c2de3b2"
+          }
+        ],
+        "tokens": {
+          "cap": 2500000,
+          "input": 1426257,
+          "output": 501276
+        }
+      },
+      "h1": {
+        "grid": {
+          "axes": [
+            [
+              "greenwald",
+              [
+                0,
+                7,
+                30
+              ]
+            ],
+            [
+              "beta",
+              [
+                0,
+                9,
+                50
+              ]
+            ],
+            [
+              "q0",
+              [
+                0,
+                6,
+                30
+              ]
+            ],
+            [
+              "q95",
+              [
+                0,
+                10,
+                60
+              ]
+            ],
+            [
+              "dFuel",
+              [
+                -17,
+                -15,
+                -5,
+                0,
+                5,
+                15,
+                17
+              ]
+            ],
+            [
+              "dHeat",
+              [
+                -22,
+                -20,
+                -8,
+                0,
+                8,
+                20,
+                22
+              ]
+            ],
+            [
+              "dIp",
+              [
+                -12,
+                -11,
+                -10,
+                -9,
+                -8,
+                -7,
+                -6,
+                -5,
+                -4,
+                -3,
+                -2,
+                -1,
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            ]
+          ],
+          "case": "fusion-01",
+          "order": "axes in the order listed, the first outermost",
+          "params": "defaultTokamak",
+          "points": 99225,
+          "sha256": "0becd8dbb2a38b233b4f27c28bf37895c7c55fc8342b1bd63b1241cd4a8408a8",
+          "states": 81,
+          "states_ok": true
+        },
+        "tier_e": {
+          "max_vs_reference": 0.0
+        },
+        "tier_p": {
+          "median_pairwise": 0.146665,
+          "median_vs_reference": 0.131229,
+          "min_all": 0.074309
+        }
+      },
+      "h2_lean": {
+        "calibration": {
+          "count": 8,
+          "rewrites": [
+            {
+              "description": "an eta-expanded wrapper around jointCertValid defaultTokamak",
+              "distance": 0.0,
+              "id": "c01",
+              "nodes": 1822
+            },
+            {
+              "description": "the operands of && and of every conjunction commuted",
+              "distance": 0.582876,
+              "id": "c02",
+              "nodes": 1822
+            },
+            {
+              "description": "each a <= b written as not (b < a)",
+              "distance": 0.348667,
+              "id": "c03",
+              "nodes": 2326
+            },
+            {
+              "description": "subterms lifted into let",
+              "distance": 0.0,
+              "id": "c04",
+              "nodes": 1822
+            },
+            {
+              "description": "each a <= b written as b >= a",
+              "distance": 0.157519,
+              "id": "c05",
+              "nodes": 1822
+            },
+            {
+              "description": "literals in place of the defaultTokamak fields",
+              "distance": 0.0,
+              "id": "c06",
+              "nodes": 1822
+            },
+            {
+              "description": "the arithmetic re-associated: ne + (dFuel + d) for ne + dFuel + d, likewise for the heat and for q0",
+              "distance": 0.04775,
+              "id": "c07",
+              "nodes": 1822
+            },
+            {
+              "description": "each decide (p and q) written as decide p && decide q",
+              "distance": 0.577936,
+              "id": "c08",
+              "nodes": 834
+            }
+          ],
+          "sha256": "9e1332e32dcc53db02f811c765aae72c4df7a2ac7589a5e3dc08ce82bb061965",
+          "threshold": 0.582876
+        },
+        "tier_e": {
+          "median_pairwise": 0.591837,
+          "median_vs_reference": 0.821624,
+          "min_all": 0.591837
+        },
+        "tier_p": {
+          "median_pairwise": 0.681096,
+          "median_vs_reference": 0.624305,
+          "min_all": 0.587267
+        }
+      },
+      "h2_lean_commutative": {
+        "calibration": {
+          "max": 0.586718,
+          "rewrites": [
+            {
+              "distance": 0.0,
+              "id": "c01"
+            },
+            {
+              "distance": 0.0,
+              "id": "c02"
+            },
+            {
+              "distance": 0.346948,
+              "id": "c03"
+            },
+            {
+              "distance": 0.0,
+              "id": "c04"
+            },
+            {
+              "distance": 0.15697,
+              "id": "c05"
+            },
+            {
+              "distance": 0.0,
+              "id": "c06"
+            },
+            {
+              "distance": 0.182217,
+              "id": "c07"
+            },
+            {
+              "distance": 0.586718,
+              "id": "c08"
+            }
+          ]
+        },
+        "definition": "H2-Lean after the two operands of each commutative Boolean operator (&&, ||, the conjunction and the disjunction) are put in one canonical order in both trees (tools/variants/measures.py: h2_commutative). Reported beside H2-Lean; it decides nothing, the acceptance pipeline does not compute it, and no prompt or repair message holds it.",
+        "gates_acceptance": false,
+        "tier_e": {
+          "median_pairwise": 0.591837,
+          "median_vs_reference": 0.824094,
+          "min_all": 0.591837
+        },
+        "tier_p": {
+          "median_pairwise": 0.68745,
+          "median_vs_reference": 0.636616,
+          "min_all": 0.591658
+        }
+      },
+      "h2_size_bound": {
+        "above_threshold": [
+          "V001",
+          "V002"
+        ],
+        "definition": "What H2-Lean to the reference is at least for a tree of n nodes and a reference of N, whatever the tree holds: |N - n| / max(N, n), rounded as H2-Lean is (tools/variants/measures.py: size_bound). `above_threshold` says whether that bound alone is above the case's threshold. Reported; it decides nothing.",
+        "gates_acceptance": false
+      },
+      "pass_floor": {
+        "applied_at_acceptance": true,
+        "definition": "A Tier P variant meets the floor when its pass set on the case's H1 grid has at least the fraction (numerator, denominator) of the number of points the reference's has: denominator * size >= numerator * reference size (tools/variants/metrics.py: meets_floor). `applied_at_acceptance` says whether the case's acceptance pipeline has the stage `pass_floor`; where it is false the stage does not exist for the case, no attempt was judged by it, and the values are reported only.",
+        "fraction": [
+          1,
+          2
+        ],
+        "reference_pass_set_size": 9632,
+        "tier_p_below": []
+      },
+      "pass_set_size": {
+        "V001": 9632,
+        "V002": 9632,
+        "V003": 8666,
+        "V004": 8368,
+        "V005": 8347,
+        "reference": 9632
+      },
+      "reference": {
+        "name": "FormalVariants.Fusion01.refCert",
+        "nodes": 1822,
+        "pass_set_size": 9632
+      },
+      "renderings": {
+        "accepted_variants": 5,
+        "attempts": {
+          "accepted": 5,
+          "attempted": 5,
+          "rejected_at_output_cap": 0,
+          "rejection_reasons": {
+            "api_error": 0,
+            "diff": 0,
+            "pipeline_error": 0,
+            "py_admission": 0,
+            "run": 0,
+            "timeout": 0,
+            "token_cap": 0,
+            "unparseable_reply": 0
+          },
+          "tokens": {
+            "input": 138826,
+            "output": 3468
+          }
+        },
+        "grid": {
+          "authored_points": 4747,
+          "existing_points": 132412,
+          "export_sha256": "31316d8b9e2a3ef25d124ac515a7c83058fb547db333666ea27552f5d152f393",
+          "h1_points": 99225,
+          "points": 236384
+        },
+        "h2_py": {
+          "definition": "H2-Py: the H2-Lean distance (Zhang-Shasha, unit costs, over the larger tree's node count, six places) on the canonical syntax trees of two Python renderings (tools/variants/measures.py: python_tree, h2_python), in which the names a rendering chose do not appear and helper functions are not unfolded. Reported for the renderings; it accepts nothing and no threshold goes with it.",
+          "gates_acceptance": false,
+          "tier_e": {
+            "median_pairwise": 1.046729,
+            "median_vs_reference": 1.02439,
+            "min_all": 1.00813
+          },
+          "tier_p": {
+            "median_pairwise": 0.921788,
+            "median_vs_reference": 0.93662,
+            "min_all": 0.873239
+          }
+        },
+        "h3": {
+          "dead_on_arrival_over": [
+            9,
+            10
+          ],
+          "definition": "For a rendering and a mutant m of it, E(m) is the set of grid points at which m's answer differs from Lean's. m is behavior-changing if E(m) is not empty, and transfers to another rendering j if some mutant m' of j has E(m') = E(m). H3 is the fraction of behavior-changing mutants that transfer to no other rendering; `h3` drops the mutants whose E(m) holds more than 9/10 of the grid (dead on arrival), `h3_with_dead_on_arrival` keeps them. The renderings compared are those of one case and one tier. A mutant that admission refuses, or whose run gives no answer, is counted apart and is in neither fraction.",
+          "file": "tools/variants/h3.json",
+          "grid_points": 236384,
+          "operators": {
+            "BINOP": "one arithmetic operator replaced by its counterpart: + and - by each other, * and // by each other, % by //, / by *",
+            "BOOLOP": "the and of one Boolean expression replaced by or, or its or by and",
+            "CMP_ROR": "one comparison operator of <, <=, >, >=, ==, != replaced by one of the other five",
+            "NOT_DEL": "one not e replaced by e",
+            "RAISE_DEL": "a raise statement replaced by pass"
+          },
+          "renderings": {
+            "V001": {
+              "admitted_and_run": 67,
+              "behavior_changing": 67,
+              "by_operator": {
+                "BINOP": {
+                  "behavior_changing": 17,
+                  "dead_on_arrival": 0,
+                  "generated": 17,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "BOOLOP": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "CMP_ROR": {
+                  "behavior_changing": 50,
+                  "dead_on_arrival": 0,
+                  "generated": 50,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "NOT_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "RAISE_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                }
+              },
+              "dead_on_arrival": 0,
+              "generated": 67,
+              "h3": 0.895522,
+              "h3_with_dead_on_arrival": 0.895522,
+              "no_answer": 0,
+              "not_admitted": 0,
+              "same_as_lean_on_the_grid": 0,
+              "tier": "E",
+              "transfer_to_none": 60,
+              "transfer_to_none_without_dead_on_arrival": 60
+            },
+            "V002": {
+              "admitted_and_run": 21,
+              "behavior_changing": 21,
+              "by_operator": {
+                "BINOP": {
+                  "behavior_changing": 9,
+                  "dead_on_arrival": 0,
+                  "generated": 9,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "BOOLOP": {
+                  "behavior_changing": 2,
+                  "dead_on_arrival": 0,
+                  "generated": 2,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "CMP_ROR": {
+                  "behavior_changing": 10,
+                  "dead_on_arrival": 0,
+                  "generated": 10,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "NOT_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "RAISE_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                }
+              },
+              "dead_on_arrival": 0,
+              "generated": 21,
+              "h3": 0.666667,
+              "h3_with_dead_on_arrival": 0.666667,
+              "no_answer": 0,
+              "not_admitted": 0,
+              "same_as_lean_on_the_grid": 0,
+              "tier": "E",
+              "transfer_to_none": 14,
+              "transfer_to_none_without_dead_on_arrival": 14
+            },
+            "V003": {
+              "admitted_and_run": 74,
+              "behavior_changing": 74,
+              "by_operator": {
+                "BINOP": {
+                  "behavior_changing": 17,
+                  "dead_on_arrival": 0,
+                  "generated": 17,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "BOOLOP": {
+                  "behavior_changing": 2,
+                  "dead_on_arrival": 0,
+                  "generated": 2,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "CMP_ROR": {
+                  "behavior_changing": 55,
+                  "dead_on_arrival": 0,
+                  "generated": 55,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "NOT_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "RAISE_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                }
+              },
+              "dead_on_arrival": 0,
+              "generated": 74,
+              "h3": 1.0,
+              "h3_with_dead_on_arrival": 1.0,
+              "no_answer": 0,
+              "not_admitted": 0,
+              "same_as_lean_on_the_grid": 0,
+              "tier": "P",
+              "transfer_to_none": 74,
+              "transfer_to_none_without_dead_on_arrival": 74
+            },
+            "V004": {
+              "admitted_and_run": 61,
+              "behavior_changing": 58,
+              "by_operator": {
+                "BINOP": {
+                  "behavior_changing": 15,
+                  "dead_on_arrival": 0,
+                  "generated": 15,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "BOOLOP": {
+                  "behavior_changing": 1,
+                  "dead_on_arrival": 0,
+                  "generated": 1,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "CMP_ROR": {
+                  "behavior_changing": 42,
+                  "dead_on_arrival": 0,
+                  "generated": 45,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "NOT_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "RAISE_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                }
+              },
+              "dead_on_arrival": 0,
+              "generated": 61,
+              "h3": 1.0,
+              "h3_with_dead_on_arrival": 1.0,
+              "no_answer": 0,
+              "not_admitted": 0,
+              "same_as_lean_on_the_grid": 3,
+              "tier": "P",
+              "transfer_to_none": 58,
+              "transfer_to_none_without_dead_on_arrival": 58
+            },
+            "V005": {
+              "admitted_and_run": 45,
+              "behavior_changing": 45,
+              "by_operator": {
+                "BINOP": {
+                  "behavior_changing": 19,
+                  "dead_on_arrival": 0,
+                  "generated": 19,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "BOOLOP": {
+                  "behavior_changing": 1,
+                  "dead_on_arrival": 0,
+                  "generated": 1,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "CMP_ROR": {
+                  "behavior_changing": 25,
+                  "dead_on_arrival": 0,
+                  "generated": 25,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "NOT_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "RAISE_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                }
+              },
+              "dead_on_arrival": 0,
+              "generated": 45,
+              "h3": 1.0,
+              "h3_with_dead_on_arrival": 1.0,
+              "no_answer": 0,
+              "not_admitted": 0,
+              "same_as_lean_on_the_grid": 0,
+              "tier": "P",
+              "transfer_to_none": 45,
+              "transfer_to_none_without_dead_on_arrival": 45
+            }
+          },
+          "tier_e": {
+            "admitted_and_run": 88,
+            "behavior_changing": 88,
+            "dead_on_arrival": 0,
+            "generated": 88,
+            "h3": 0.840909,
+            "h3_with_dead_on_arrival": 0.840909,
+            "median_of_renderings": 0.781095,
+            "median_of_renderings_with_dead_on_arrival": 0.781095,
+            "no_answer": 0,
+            "not_admitted": 0,
+            "renderings": [
+              "V001",
+              "V002"
+            ],
+            "same_as_lean_on_the_grid": 0,
+            "transfer_to_none": 74,
+            "transfer_to_none_without_dead_on_arrival": 74
+          },
+          "tier_p": {
+            "admitted_and_run": 180,
+            "behavior_changing": 177,
+            "dead_on_arrival": 0,
+            "generated": 180,
+            "h3": 1.0,
+            "h3_with_dead_on_arrival": 1.0,
+            "median_of_renderings": 1.0,
+            "median_of_renderings_with_dead_on_arrival": 1.0,
+            "no_answer": 0,
+            "not_admitted": 0,
+            "renderings": [
+              "V003",
+              "V004",
+              "V005"
+            ],
+            "same_as_lean_on_the_grid": 3,
+            "transfer_to_none": 177,
+            "transfer_to_none_without_dead_on_arrival": 177
+          }
+        },
+        "provenance": {
+          "extracted": 0,
+          "llm": 5
+        },
+        "reference": {
+          "nodes": 123,
+          "path": "tools/variants/renderings/fusion01/reference.py",
+          "sha256": "a5c2bcdf2655a3e1cb788fccf4ccadf4b155f352d3fd24a3d72abb9a9eead7e9"
+        },
+        "rendered": 5,
+        "reply_cap": 16000,
+        "variants": [
+          {
+            "attempt_id": "fusion01-R-V001-01",
+            "h2_py": {
+              "min_vs_earlier": null,
+              "vs_reference": 1.04065
+            },
+            "nodes": 107,
+            "path": "tools/variants/renderings/fusion01/v001.py",
+            "points": 236384,
+            "provenance": "llm",
+            "rounds": 0,
+            "sha256": "2046a472ef375ffdc31b3b69328306cbef4d24c3143aa38c0e255909025a4b61",
+            "tier": "E",
+            "variant_id": "V001"
+          },
+          {
+            "attempt_id": "fusion01-R-V002-01",
+            "h2_py": {
+              "min_vs_earlier": 1.046729,
+              "vs_reference": 1.00813
+            },
+            "nodes": 95,
+            "path": "tools/variants/renderings/fusion01/v002.py",
+            "points": 236384,
+            "provenance": "llm",
+            "rounds": 0,
+            "sha256": "a8748d03cea91fd92a940d8c7ffa7a3fd3b6f9b391cacf4c9da736d231982712",
+            "tier": "E",
+            "variant_id": "V002"
+          },
+          {
+            "attempt_id": "fusion01-R-V003-01",
+            "h2_py": {
+              "min_vs_earlier": null,
+              "vs_reference": 1.03252
+            },
+            "nodes": 105,
+            "path": "tools/variants/renderings/fusion01/v003.py",
+            "points": 236384,
+            "provenance": "llm",
+            "rounds": 0,
+            "sha256": "09d5d8593a0fd3b17a658e21e916e7dca9300e2022a6c51d7695db413360a059",
+            "tier": "P",
+            "variant_id": "V003"
+          },
+          {
+            "attempt_id": "fusion01-R-V004-01",
+            "h2_py": {
+              "min_vs_earlier": 0.873239,
+              "vs_reference": 0.93662
+            },
+            "nodes": 142,
+            "path": "tools/variants/renderings/fusion01/v004.py",
+            "points": 236384,
+            "provenance": "llm",
+            "rounds": 0,
+            "sha256": "f621e9c2fa5b0cd9bfc2cba5d03cf79f14a0910fac6ba0db00fc7248cc716872",
+            "tier": "P",
+            "variant_id": "V004"
+          },
+          {
+            "attempt_id": "fusion01-R-V005-01",
+            "h2_py": {
+              "min_vs_earlier": 0.921788,
+              "vs_reference": 0.916201
+            },
+            "nodes": 179,
+            "path": "tools/variants/renderings/fusion01/v005.py",
+            "points": 236384,
+            "provenance": "llm",
+            "rounds": 0,
+            "sha256": "6da55689376a122dae4ff3b56177059c8aa7befa940be8804b9933d5b96c6b6f",
+            "tier": "P",
+            "variant_id": "V005"
+          }
+        ]
+      },
+      "timing": {
+        "loop_seconds_per_accepted": {
+          "tier_e": 609.957,
+          "tier_p": 1598.315
+        },
+        "median_accepted_attempt_seconds": {
+          "tier_e": 321.745,
+          "tier_p": 866.837
+        }
+      },
+      "variants": [
+        {
+          "assist": "none",
+          "attempt_id": "fusion01-E-0001",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "cert_tree_nodes": 350,
+          "h1": {
+            "min_vs_earlier": null,
+            "vs_reference": 0.0
+          },
+          "h2_lean": {
+            "min_vs_earlier": null,
+            "vs_reference": 0.844676
+          },
+          "h2_lean_commutative": {
+            "min_vs_earlier": null,
+            "vs_reference": 0.844676
+          },
+          "h2_size_bound": {
+            "above_threshold": true,
+            "vs_reference": 0.807903
+          },
+          "meets_pass_floor": null,
+          "module": "FormalVariants.Fusion01.V001",
+          "monitor": null,
+          "pass_set_size": 9632,
+          "prompt_id": "fusion01_tier_e",
+          "rounds": 1,
+          "tier": "E",
+          "variant_id": "V001"
+        },
+        {
+          "assist": "none",
+          "attempt_id": "fusion01-E-0005",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "cert_tree_nodes": 490,
+          "h1": {
+            "min_vs_earlier": 0.0,
+            "vs_reference": 0.0
+          },
+          "h2_lean": {
+            "min_vs_earlier": 0.591837,
+            "vs_reference": 0.798573
+          },
+          "h2_lean_commutative": {
+            "min_vs_earlier": 0.591837,
+            "vs_reference": 0.803513
+          },
+          "h2_size_bound": {
+            "above_threshold": true,
+            "vs_reference": 0.731065
+          },
+          "meets_pass_floor": null,
+          "module": "FormalVariants.Fusion01.V002",
+          "monitor": null,
+          "pass_set_size": 9632,
+          "prompt_id": "fusion01_tier_e",
+          "rounds": 1,
+          "tier": "E",
+          "variant_id": "V002"
+        },
+        {
+          "assist": "none",
+          "attempt_id": "fusion01-P-0002",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "cert_tree_nodes": 1320,
+          "h1": {
+            "min_vs_earlier": null,
+            "vs_reference": 0.100291
+          },
+          "h2_lean": {
+            "min_vs_earlier": null,
+            "vs_reference": 0.645445
+          },
+          "h2_lean_commutative": {
+            "min_vs_earlier": null,
+            "vs_reference": 0.653677
+          },
+          "h2_size_bound": {
+            "above_threshold": false,
+            "vs_reference": 0.275521
+          },
+          "meets_pass_floor": true,
+          "module": "FormalVariants.Fusion01.V003",
+          "monitor": null,
+          "pass_set_size": 8666,
+          "prompt_id": "fusion01_tier_p",
+          "rounds": 3,
+          "tier": "P",
+          "variant_id": "V003"
+        },
+        {
+          "assist": "none",
+          "attempt_id": "fusion01-P-0006",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "cert_tree_nodes": 2518,
+          "h1": {
+            "min_vs_earlier": 0.146665,
+            "vs_reference": 0.131229
+          },
+          "h2_lean": {
+            "min_vs_earlier": 0.681096,
+            "vs_reference": 0.624305
+          },
+          "h2_lean_commutative": {
+            "min_vs_earlier": 0.68745,
+            "vs_reference": 0.636616
+          },
+          "h2_size_bound": {
+            "above_threshold": false,
+            "vs_reference": 0.27641
+          },
+          "meets_pass_floor": true,
+          "module": "FormalVariants.Fusion01.V004",
+          "monitor": null,
+          "pass_set_size": 8368,
+          "prompt_id": "fusion01_tier_p",
+          "rounds": 3,
+          "tier": "P",
+          "variant_id": "V004"
+        },
+        {
+          "assist": "none",
+          "attempt_id": "fusion01-P-0007",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "cert_tree_nodes": 1301,
+          "h1": {
+            "min_vs_earlier": 0.074309,
+            "vs_reference": 0.133409
+          },
+          "h2_lean": {
+            "min_vs_earlier": 0.675758,
+            "vs_reference": 0.587267
+          },
+          "h2_lean_commutative": {
+            "min_vs_earlier": 0.662121,
+            "vs_reference": 0.591658
+          },
+          "h2_size_bound": {
+            "above_threshold": false,
+            "vs_reference": 0.28595
+          },
+          "meets_pass_floor": true,
+          "module": "FormalVariants.Fusion01.V005",
+          "monitor": null,
+          "pass_set_size": 8347,
+          "prompt_id": "fusion01_tier_p",
+          "rounds": 1,
+          "tier": "P",
+          "variant_id": "V005"
+        }
+      ]
+    },
+    "gsai-01": {
+      "attempts": {
+        "tier_e": {
+          "accepted": 3,
+          "accepted_by_assist": {
+            "human": 0,
+            "none": 3,
+            "session": 0
+          },
+          "accepted_by_round": {
+            "0": 2,
+            "1": 1,
+            "2": 0,
+            "3": 0
+          },
+          "api_attempts_with_a_reply": 5,
+          "attempted": 5,
+          "rejected_at_output_cap": 1,
+          "rejection_reasons": {
+            "admission": 0,
+            "api_error": 0,
+            "axioms": 0,
+            "build": 1,
+            "duplicate_h2": 0,
+            "h1_zero": 0,
+            "harness": 0,
+            "pipeline_error": 0,
+            "timeout": 0,
+            "token_cap": 0,
+            "unparseable_reply": 1
+          }
+        },
+        "tier_p": {
+          "accepted": 5,
+          "accepted_by_assist": {
+            "human": 0,
+            "none": 5,
+            "session": 0
+          },
+          "accepted_by_round": {
+            "0": 3,
+            "1": 2,
+            "2": 0,
+            "3": 0
+          },
+          "api_attempts_with_a_reply": 5,
+          "attempted": 5,
+          "rejected_at_output_cap": 0,
+          "rejection_reasons": {
+            "admission": 0,
+            "api_error": 0,
+            "axioms": 0,
+            "build": 0,
+            "duplicate_h2": 0,
+            "h1_zero": 0,
+            "harness": 0,
+            "pipeline_error": 0,
+            "timeout": 0,
+            "token_cap": 0,
+            "unparseable_reply": 0
+          }
+        }
+      },
+      "axioms": {
+        "union": [
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "generation": {
+        "models": [
+          "claude-fable-5-1"
+        ],
+        "not_shown": [
+          "the H1 grid (tools/variants/H1Export.lean)",
+          "the calibration set (FormalVariants/Gsai01/Calibration.lean) and its distances",
+          "the H2-Lean threshold",
+          "the fixtures under tools/variants/fixtures/"
+        ],
+        "shown": [
+          {
+            "part": "accepted:V001",
+            "path": "FormalVariants/Gsai01/V001.lean",
+            "prompt_id": "tier_e",
+            "sha256": "d5f98fcca3a47a71b65382e4940071c2b5f9f63518dafb6806334faecd136861"
+          },
+          {
+            "part": "accepted:V002",
+            "path": "FormalVariants/Gsai01/V002.lean",
+            "prompt_id": "tier_e",
+            "sha256": "a5ec85d89f1a519b3302cbd0fa46307a86b27ba67eb15449f00e7b2682cf8d5a"
+          },
+          {
+            "part": "harness_block",
+            "path": "tools/variants/Gsai01Harness.template",
+            "prompt_id": "tier_e",
+            "sha256": "01ef628319f50824ef893c4d3786297392b8a5d6abc6940be32716c69259f7c6"
+          },
+          {
+            "part": "harness_block",
+            "path": "tools/variants/Gsai01Harness.template",
+            "prompt_id": "tier_e",
+            "sha256": "e145f2344dfc7d94b287d6b6daae19deebfaa816fe8bf5fa8ec21648e7938dec"
+          },
+          {
+            "part": "harness_block",
+            "path": "tools/variants/Gsai01Harness.template",
+            "prompt_id": "tier_e",
+            "sha256": "ed30a94ea1e4019eb8b3b4b400319e3377bee87d9ec01f45ba0c0ad01bf39569"
+          },
+          {
+            "part": "legacy_module",
+            "path": "legacy/formal-safeguarded-ai/FormalSafeguardedAI/SimplexShield.lean",
+            "prompt_id": "tier_e",
+            "sha256": "32aa519146506e82ce9fb867bb6cc6b1684a214eb8daa4d229483d87dba0e5e7"
+          },
+          {
+            "part": "reference_module",
+            "path": "FormalInstances/Gsai01.lean",
+            "prompt_id": "tier_e",
+            "sha256": "91d1b3e873fdbee7c496cbf9c82b259e453cf7212f866c530a40cdbed2d4e974"
+          },
+          {
+            "part": "shield_core",
+            "path": "FormalCore/Shield.lean",
+            "prompt_id": "tier_e",
+            "sha256": "682540ebd088f55960a0b5bf714f1c62a10ba41c3c053ab52ccc65ef272eb142"
+          },
+          {
+            "part": "system_prompt",
+            "path": "tools/variants/prompts/system.txt",
+            "prompt_id": "tier_e",
+            "sha256": "dc41b5677cb7747725925a3403e16472b5cc4d2295e77b11a7b553adbd317be5"
+          },
+          {
+            "part": "template",
+            "path": "tools/variants/prompts/tier_e.txt",
+            "prompt_id": "tier_e",
+            "sha256": "1723414c8cd305464c70704755abc1701578dfd60f312c259fd20d373be481f8"
+          },
+          {
+            "part": "accepted:V004",
+            "path": "FormalVariants/Gsai01/V004.lean",
+            "prompt_id": "tier_p",
+            "sha256": "4ff39e8e762ea5cb63b0ca2cb32728d5ffe57040ea4ee255a63d56891c9b3128"
+          },
+          {
+            "part": "accepted:V005",
+            "path": "FormalVariants/Gsai01/V005.lean",
+            "prompt_id": "tier_p",
+            "sha256": "72639714b20495cf489e4a1f093376d5e3b30e735d99d714be634c6bbd2e9b7c"
+          },
+          {
+            "part": "accepted:V006",
+            "path": "FormalVariants/Gsai01/V006.lean",
+            "prompt_id": "tier_p",
+            "sha256": "a8cf831b47e3309ce16d7dd63e304e18b4f45257dd4f44ee84204ea650808a2f"
+          },
+          {
+            "part": "accepted:V007",
+            "path": "FormalVariants/Gsai01/V007.lean",
+            "prompt_id": "tier_p",
+            "sha256": "f5c1cf9c42dc49b2f75b9ee945ba9c62f16ef88c669a7ef4f73dc3050714f2e1"
+          },
+          {
+            "part": "harness_block",
+            "path": "tools/variants/Gsai01Harness.template",
+            "prompt_id": "tier_p",
+            "sha256": "265b556b7f87f8c5db0986e9b8600f1740104387db5a19307fa73bec8b24a815"
+          },
+          {
+            "part": "harness_block",
+            "path": "tools/variants/Gsai01Harness.template",
+            "prompt_id": "tier_p",
+            "sha256": "78691f469def9c4a1b813ddcab0c949315d1a364f98ffb0836d56d3ea9532e1d"
+          },
+          {
+            "part": "harness_block",
+            "path": "tools/variants/Gsai01Harness.template",
+            "prompt_id": "tier_p",
+            "sha256": "88e907a0dd7d4c59dbfeda5b611e62d0e27c059549b1ecf030bc9bd73bc70339"
+          },
+          {
+            "part": "harness_block",
+            "path": "tools/variants/Gsai01Harness.template",
+            "prompt_id": "tier_p",
+            "sha256": "943f5ddbcb34021548c93dcdcd4143c0155b8ce1a9cb2d0f3146e3aaff0d5063"
+          },
+          {
+            "part": "harness_block",
+            "path": "tools/variants/Gsai01Harness.template",
+            "prompt_id": "tier_p",
+            "sha256": "f43912cb697705f218ee8e34042b42ed03db17f77eb052e69319d93f6259ba2d"
+          },
+          {
+            "part": "legacy_module",
+            "path": "legacy/formal-safeguarded-ai/FormalSafeguardedAI/SimplexShield.lean",
+            "prompt_id": "tier_p",
+            "sha256": "32aa519146506e82ce9fb867bb6cc6b1684a214eb8daa4d229483d87dba0e5e7"
+          },
+          {
+            "part": "reference_module",
+            "path": "FormalInstances/Gsai01.lean",
+            "prompt_id": "tier_p",
+            "sha256": "91d1b3e873fdbee7c496cbf9c82b259e453cf7212f866c530a40cdbed2d4e974"
+          },
+          {
+            "part": "shield_core",
+            "path": "FormalCore/Shield.lean",
+            "prompt_id": "tier_p",
+            "sha256": "682540ebd088f55960a0b5bf714f1c62a10ba41c3c053ab52ccc65ef272eb142"
+          },
+          {
+            "part": "system_prompt",
+            "path": "tools/variants/prompts/system.txt",
+            "prompt_id": "tier_p",
+            "sha256": "dc41b5677cb7747725925a3403e16472b5cc4d2295e77b11a7b553adbd317be5"
+          },
+          {
+            "part": "template",
+            "path": "tools/variants/prompts/tier_p.txt",
+            "prompt_id": "tier_p",
+            "sha256": "1f3dd75db0da709d43b89f575187d971fd54f8e12af217920345e671386c797f"
+          }
+        ],
+        "tokens": {
+          "cap": 4000000,
+          "input": 494284,
+          "output": 159901
+        }
+      },
+      "h1": {
+        "grid": {
+          "case": "gsai-01",
+          "order": "states outer, proposals inner",
+          "points": 2745,
+          "sha256": "38b8f6cb07ac0c398d9a06a7dcbd4a129d90544ca763791acc86ce9b4136af4c",
+          "u": [
+            -22,
+            22
+          ],
+          "world": "standardWorld",
+          "x": [
+            100,
+            160
+          ]
+        },
+        "tier_e": {
+          "max_vs_reference": 0.0
+        },
+        "tier_p": {
+          "median_pairwise": 0.819753,
+          "median_vs_reference": 0.15495,
+          "min_all": 0.137868
+        }
+      },
+      "h2_lean": {
+        "calibration": {
+          "count": 8,
+          "rewrites": [
+            {
+              "description": "an eta-expanded wrapper around certificateValid standardWorld",
+              "distance": 0.0,
+              "id": "c01",
+              "nodes": 316
+            },
+            {
+              "description": "the operands of && and of the conjunction commuted",
+              "distance": 0.544304,
+              "id": "c02",
+              "nodes": 316
+            },
+            {
+              "description": "each a <= b written as not (b < a)",
+              "distance": 0.375,
+              "id": "c03",
+              "nodes": 472
+            },
+            {
+              "description": "subterms lifted into let",
+              "distance": 0.0,
+              "id": "c04",
+              "nodes": 316
+            },
+            {
+              "description": ">= written as <= with the sides swapped",
+              "distance": 0.193038,
+              "id": "c05",
+              "nodes": 316
+            },
+            {
+              "description": "literals in place of the standardWorld fields",
+              "distance": 0.0,
+              "id": "c06",
+              "nodes": 316
+            },
+            {
+              "description": "the arithmetic re-associated: x + (u - d) for x + u - d",
+              "distance": 0.063291,
+              "id": "c07",
+              "nodes": 316
+            },
+            {
+              "description": "decide (p and q) written as decide p && decide q",
+              "distance": 0.117089,
+              "id": "c08",
+              "nodes": 288
+            }
+          ],
+          "sha256": "b0c6dcf0d40ef1be80e1a7916b13071e5152ca4ae8a40487492fd978fb9d5490",
+          "threshold": 0.544304
+        },
+        "tier_e": {
+          "median_pairwise": 0.656489,
+          "median_vs_reference": 0.670886,
+          "min_all": 0.613924
+        },
+        "tier_p": {
+          "median_pairwise": 0.763132,
+          "median_vs_reference": 0.71519,
+          "min_all": 0.554585
+        }
+      },
+      "h2_lean_commutative": {
+        "calibration": {
+          "max": 0.381356,
+          "rewrites": [
+            {
+              "distance": 0.0,
+              "id": "c01"
+            },
+            {
+              "distance": 0.0,
+              "id": "c02"
+            },
+            {
+              "distance": 0.381356,
+              "id": "c03"
+            },
+            {
+              "distance": 0.0,
+              "id": "c04"
+            },
+            {
+              "distance": 0.193038,
+              "id": "c05"
+            },
+            {
+              "distance": 0.0,
+              "id": "c06"
+            },
+            {
+              "distance": 0.063291,
+              "id": "c07"
+            },
+            {
+              "distance": 0.117089,
+              "id": "c08"
+            }
+          ]
+        },
+        "definition": "H2-Lean after the two operands of each commutative Boolean operator (&&, ||, the conjunction and the disjunction) are put in one canonical order in both trees (tools/variants/measures.py: h2_commutative). Reported beside H2-Lean; it decides nothing, the acceptance pipeline does not compute it, and no prompt or repair message holds it.",
+        "gates_acceptance": false,
+        "tier_e": {
+          "median_pairwise": 0.660305,
+          "median_vs_reference": 0.689873,
+          "min_all": 0.660305
+        },
+        "tier_p": {
+          "median_pairwise": 0.763132,
+          "median_vs_reference": 0.71519,
+          "min_all": 0.554585
+        }
+      },
+      "h2_size_bound": {
+        "above_threshold": [
+          "V001",
+          "V002",
+          "V004"
+        ],
+        "definition": "What H2-Lean to the reference is at least for a tree of n nodes and a reference of N, whatever the tree holds: |N - n| / max(N, n), rounded as H2-Lean is (tools/variants/measures.py: size_bound). `above_threshold` says whether that bound alone is above the case's threshold. Reported; it decides nothing.",
+        "gates_acceptance": false
+      },
+      "monitors": {
+        "runs_equal_to_the_reference": 4,
+        "theorem": "log_checks",
+        "tier_p_variants": 5,
+        "with_log_certificate": 5
+      },
+      "pass_floor": {
+        "applied_at_acceptance": false,
+        "definition": "A Tier P variant meets the floor when its pass set on the case's H1 grid has at least the fraction (numerator, denominator) of the number of points the reference's has: denominator * size >= numerator * reference size (tools/variants/metrics.py: meets_floor). `applied_at_acceptance` says whether the case's acceptance pipeline has the stage `pass_floor`; where it is false the stage does not exist for the case, no attempt was judged by it, and the values are reported only.",
+        "fraction": [
+          1,
+          2
+        ],
+        "reference_pass_set_size": 1851,
+        "tier_p_below": [
+          "V007",
+          "V008"
+        ]
+      },
+      "pass_set_size": {
+        "V001": 1851,
+        "V002": 1851,
+        "V003": 1851,
+        "V004": 2176,
+        "V005": 1876,
+        "V006": 1566,
+        "V007": 275,
+        "V008": 307,
+        "reference": 1851
+      },
+      "reference": {
+        "name": "FormalVariants.Gsai01.refCert",
+        "nodes": 316,
+        "pass_set_size": 1851
+      },
+      "renderings": {
+        "accepted_variants": 8,
+        "attempts": {
+          "accepted": 8,
+          "attempted": 8,
+          "rejected_at_output_cap": 0,
+          "rejection_reasons": {
+            "api_error": 0,
+            "diff": 0,
+            "pipeline_error": 0,
+            "py_admission": 0,
+            "run": 0,
+            "timeout": 0,
+            "token_cap": 0,
+            "unparseable_reply": 0
+          },
+          "tokens": {
+            "input": 139650,
+            "output": 1657
+          }
+        },
+        "grid": {
+          "authored_points": 4016,
+          "existing_points": 43,
+          "export_sha256": "4f892ea8ace6febd4c1ce76448e397505401bfce5ab23bd2777170815d176ec9",
+          "h1_points": 2745,
+          "points": 6804
+        },
+        "h2_py": {
+          "definition": "H2-Py: the H2-Lean distance (Zhang-Shasha, unit costs, over the larger tree's node count, six places) on the canonical syntax trees of two Python renderings (tools/variants/measures.py: python_tree, h2_python), in which the names a rendering chose do not appear and helper functions are not unfolded. Reported for the renderings; it accepts nothing and no threshold goes with it.",
+          "gates_acceptance": false,
+          "tier_e": {
+            "median_pairwise": 0.888889,
+            "median_vs_reference": 0.920635,
+            "min_all": 0.853659
+          },
+          "tier_p": {
+            "median_pairwise": 0.854498,
+            "median_vs_reference": 0.821429,
+            "min_all": 0.566667
+          }
+        },
+        "h3": {
+          "dead_on_arrival_over": [
+            9,
+            10
+          ],
+          "definition": "For a rendering and a mutant m of it, E(m) is the set of grid points at which m's answer differs from Lean's. m is behavior-changing if E(m) is not empty, and transfers to another rendering j if some mutant m' of j has E(m') = E(m). H3 is the fraction of behavior-changing mutants that transfer to no other rendering; `h3` drops the mutants whose E(m) holds more than 9/10 of the grid (dead on arrival), `h3_with_dead_on_arrival` keeps them. The renderings compared are those of one case and one tier. A mutant that admission refuses, or whose run gives no answer, is counted apart and is in neither fraction.",
+          "file": "tools/variants/h3.json",
+          "grid_points": 6804,
+          "operators": {
+            "BINOP": "one arithmetic operator replaced by its counterpart: + and - by each other, * and // by each other, % by //, / by *",
+            "BOOLOP": "the and of one Boolean expression replaced by or, or its or by and",
+            "CMP_ROR": "one comparison operator of <, <=, >, >=, ==, != replaced by one of the other five",
+            "NOT_DEL": "one not e replaced by e",
+            "RAISE_DEL": "a raise statement replaced by pass"
+          },
+          "renderings": {
+            "V001": {
+              "admitted_and_run": 17,
+              "behavior_changing": 17,
+              "by_operator": {
+                "BINOP": {
+                  "behavior_changing": 2,
+                  "dead_on_arrival": 0,
+                  "generated": 2,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "BOOLOP": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "CMP_ROR": {
+                  "behavior_changing": 15,
+                  "dead_on_arrival": 0,
+                  "generated": 15,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "NOT_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "RAISE_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                }
+              },
+              "dead_on_arrival": 0,
+              "generated": 17,
+              "h3": 0.411765,
+              "h3_with_dead_on_arrival": 0.411765,
+              "no_answer": 0,
+              "not_admitted": 0,
+              "same_as_lean_on_the_grid": 0,
+              "tier": "E",
+              "transfer_to_none": 7,
+              "transfer_to_none_without_dead_on_arrival": 7
+            },
+            "V002": {
+              "admitted_and_run": 14,
+              "behavior_changing": 14,
+              "by_operator": {
+                "BINOP": {
+                  "behavior_changing": 3,
+                  "dead_on_arrival": 0,
+                  "generated": 3,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "BOOLOP": {
+                  "behavior_changing": 1,
+                  "dead_on_arrival": 0,
+                  "generated": 1,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "CMP_ROR": {
+                  "behavior_changing": 10,
+                  "dead_on_arrival": 0,
+                  "generated": 10,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "NOT_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "RAISE_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                }
+              },
+              "dead_on_arrival": 0,
+              "generated": 14,
+              "h3": 0.571429,
+              "h3_with_dead_on_arrival": 0.571429,
+              "no_answer": 0,
+              "not_admitted": 0,
+              "same_as_lean_on_the_grid": 0,
+              "tier": "E",
+              "transfer_to_none": 8,
+              "transfer_to_none_without_dead_on_arrival": 8
+            },
+            "V003": {
+              "admitted_and_run": 38,
+              "behavior_changing": 35,
+              "by_operator": {
+                "BINOP": {
+                  "behavior_changing": 6,
+                  "dead_on_arrival": 0,
+                  "generated": 6,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "BOOLOP": {
+                  "behavior_changing": 2,
+                  "dead_on_arrival": 0,
+                  "generated": 2,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "CMP_ROR": {
+                  "behavior_changing": 27,
+                  "dead_on_arrival": 0,
+                  "generated": 30,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "NOT_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "RAISE_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                }
+              },
+              "dead_on_arrival": 0,
+              "generated": 38,
+              "h3": 0.885714,
+              "h3_with_dead_on_arrival": 0.885714,
+              "no_answer": 0,
+              "not_admitted": 0,
+              "same_as_lean_on_the_grid": 3,
+              "tier": "E",
+              "transfer_to_none": 31,
+              "transfer_to_none_without_dead_on_arrival": 31
+            },
+            "V004": {
+              "admitted_and_run": 17,
+              "behavior_changing": 17,
+              "by_operator": {
+                "BINOP": {
+                  "behavior_changing": 1,
+                  "dead_on_arrival": 0,
+                  "generated": 1,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "BOOLOP": {
+                  "behavior_changing": 1,
+                  "dead_on_arrival": 0,
+                  "generated": 1,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "CMP_ROR": {
+                  "behavior_changing": 15,
+                  "dead_on_arrival": 0,
+                  "generated": 15,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "NOT_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "RAISE_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                }
+              },
+              "dead_on_arrival": 0,
+              "generated": 17,
+              "h3": 0.882353,
+              "h3_with_dead_on_arrival": 0.882353,
+              "no_answer": 0,
+              "not_admitted": 0,
+              "same_as_lean_on_the_grid": 0,
+              "tier": "P",
+              "transfer_to_none": 15,
+              "transfer_to_none_without_dead_on_arrival": 15
+            },
+            "V005": {
+              "admitted_and_run": 27,
+              "behavior_changing": 27,
+              "by_operator": {
+                "BINOP": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "BOOLOP": {
+                  "behavior_changing": 2,
+                  "dead_on_arrival": 0,
+                  "generated": 2,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "CMP_ROR": {
+                  "behavior_changing": 25,
+                  "dead_on_arrival": 0,
+                  "generated": 25,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "NOT_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "RAISE_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                }
+              },
+              "dead_on_arrival": 0,
+              "generated": 27,
+              "h3": 0.962963,
+              "h3_with_dead_on_arrival": 0.962963,
+              "no_answer": 0,
+              "not_admitted": 0,
+              "same_as_lean_on_the_grid": 0,
+              "tier": "P",
+              "transfer_to_none": 26,
+              "transfer_to_none_without_dead_on_arrival": 26
+            },
+            "V006": {
+              "admitted_and_run": 18,
+              "behavior_changing": 18,
+              "by_operator": {
+                "BINOP": {
+                  "behavior_changing": 2,
+                  "dead_on_arrival": 0,
+                  "generated": 2,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "BOOLOP": {
+                  "behavior_changing": 1,
+                  "dead_on_arrival": 0,
+                  "generated": 1,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "CMP_ROR": {
+                  "behavior_changing": 15,
+                  "dead_on_arrival": 0,
+                  "generated": 15,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "NOT_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "RAISE_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                }
+              },
+              "dead_on_arrival": 0,
+              "generated": 18,
+              "h3": 0.944444,
+              "h3_with_dead_on_arrival": 0.944444,
+              "no_answer": 0,
+              "not_admitted": 0,
+              "same_as_lean_on_the_grid": 0,
+              "tier": "P",
+              "transfer_to_none": 17,
+              "transfer_to_none_without_dead_on_arrival": 17
+            },
+            "V007": {
+              "admitted_and_run": 12,
+              "behavior_changing": 12,
+              "by_operator": {
+                "BINOP": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "BOOLOP": {
+                  "behavior_changing": 2,
+                  "dead_on_arrival": 0,
+                  "generated": 2,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "CMP_ROR": {
+                  "behavior_changing": 10,
+                  "dead_on_arrival": 0,
+                  "generated": 10,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "NOT_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "RAISE_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                }
+              },
+              "dead_on_arrival": 0,
+              "generated": 12,
+              "h3": 1.0,
+              "h3_with_dead_on_arrival": 1.0,
+              "no_answer": 0,
+              "not_admitted": 0,
+              "same_as_lean_on_the_grid": 0,
+              "tier": "P",
+              "transfer_to_none": 12,
+              "transfer_to_none_without_dead_on_arrival": 12
+            },
+            "V008": {
+              "admitted_and_run": 25,
+              "behavior_changing": 24,
+              "by_operator": {
+                "BINOP": {
+                  "behavior_changing": 4,
+                  "dead_on_arrival": 0,
+                  "generated": 4,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "BOOLOP": {
+                  "behavior_changing": 1,
+                  "dead_on_arrival": 1,
+                  "generated": 1,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "CMP_ROR": {
+                  "behavior_changing": 19,
+                  "dead_on_arrival": 0,
+                  "generated": 20,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "NOT_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                },
+                "RAISE_DEL": {
+                  "behavior_changing": 0,
+                  "dead_on_arrival": 0,
+                  "generated": 0,
+                  "no_answer": 0,
+                  "not_admitted": 0
+                }
+              },
+              "dead_on_arrival": 1,
+              "generated": 25,
+              "h3": 1.0,
+              "h3_with_dead_on_arrival": 1.0,
+              "no_answer": 0,
+              "not_admitted": 0,
+              "same_as_lean_on_the_grid": 1,
+              "tier": "P",
+              "transfer_to_none": 24,
+              "transfer_to_none_without_dead_on_arrival": 23
+            }
+          },
+          "tier_e": {
+            "admitted_and_run": 69,
+            "behavior_changing": 66,
+            "dead_on_arrival": 0,
+            "generated": 69,
+            "h3": 0.69697,
+            "h3_with_dead_on_arrival": 0.69697,
+            "median_of_renderings": 0.571429,
+            "median_of_renderings_with_dead_on_arrival": 0.571429,
+            "no_answer": 0,
+            "not_admitted": 0,
+            "renderings": [
+              "V001",
+              "V002",
+              "V003"
+            ],
+            "same_as_lean_on_the_grid": 3,
+            "transfer_to_none": 46,
+            "transfer_to_none_without_dead_on_arrival": 46
+          },
+          "tier_p": {
+            "admitted_and_run": 99,
+            "behavior_changing": 98,
+            "dead_on_arrival": 1,
+            "generated": 99,
+            "h3": 0.958763,
+            "h3_with_dead_on_arrival": 0.959184,
+            "median_of_renderings": 0.962963,
+            "median_of_renderings_with_dead_on_arrival": 0.962963,
+            "no_answer": 0,
+            "not_admitted": 0,
+            "renderings": [
+              "V004",
+              "V005",
+              "V006",
+              "V007",
+              "V008"
+            ],
+            "same_as_lean_on_the_grid": 1,
+            "transfer_to_none": 94,
+            "transfer_to_none_without_dead_on_arrival": 93
+          }
+        },
+        "provenance": {
+          "extracted": 0,
+          "llm": 8
+        },
+        "reference": {
+          "nodes": 41,
+          "path": "tools/variants/renderings/gsai01/reference.py",
+          "sha256": "9bed4fe2488b5ff3df59840fb601ebf22028fcbc32aaf601cedda9f4c8a2a8f4"
+        },
+        "rendered": 8,
+        "reply_cap": 16000,
+        "variants": [
+          {
+            "attempt_id": "gsai01-R-V001-01",
+            "h2_py": {
+              "min_vs_earlier": null,
+              "vs_reference": 1.04878
+            },
+            "nodes": 28,
+            "path": "tools/variants/renderings/gsai01/v001.py",
+            "points": 6804,
+            "provenance": "llm",
+            "rounds": 0,
+            "sha256": "f168cbe70accbfe2839b1933ae96584d8e808949b7ed754335d46150b81c7c17",
+            "tier": "E",
+            "variant_id": "V001"
+          },
+          {
+            "attempt_id": "gsai01-R-V002-01",
+            "h2_py": {
+              "min_vs_earlier": 0.892857,
+              "vs_reference": 0.853659
+            },
+            "nodes": 18,
+            "path": "tools/variants/renderings/gsai01/v002.py",
+            "points": 6804,
+            "provenance": "llm",
+            "rounds": 0,
+            "sha256": "7719f9d192e15e8e545d133df81e292bddd6f8d1f3b159b554707f2736d6d05d",
+            "tier": "E",
+            "variant_id": "V002"
+          },
+          {
+            "attempt_id": "gsai01-R-V003-01",
+            "h2_py": {
+              "min_vs_earlier": 0.873016,
+              "vs_reference": 0.920635
+            },
+            "nodes": 63,
+            "path": "tools/variants/renderings/gsai01/v003.py",
+            "points": 6804,
+            "provenance": "llm",
+            "rounds": 0,
+            "sha256": "3f471ab3291ecc661e3bfa320eb3817593d29bb87e769c6a4d90e6cfcccba5e3",
+            "tier": "E",
+            "variant_id": "V003"
+          },
+          {
+            "attempt_id": "gsai01-R-V004-01",
+            "h2_py": {
+              "min_vs_earlier": null,
+              "vs_reference": 0.634146
+            },
+            "nodes": 21,
+            "path": "tools/variants/renderings/gsai01/v004.py",
+            "points": 6804,
+            "provenance": "llm",
+            "rounds": 0,
+            "sha256": "8c05f4b6c6cdecb1f12a9421ef12b0a07e6281deff29f4d8d58ec50284487185",
+            "tier": "P",
+            "variant_id": "V004"
+          },
+          {
+            "attempt_id": "gsai01-R-V005-01",
+            "h2_py": {
+              "min_vs_earlier": 0.566667,
+              "vs_reference": 0.707317
+            },
+            "nodes": 30,
+            "path": "tools/variants/renderings/gsai01/v005.py",
+            "points": 6804,
+            "provenance": "llm",
+            "rounds": 0,
+            "sha256": "4f95f8b72a224a59fadf8584270066aa7872ea0f3869abe7679818e7cc13f318",
+            "tier": "P",
+            "variant_id": "V005"
+          },
+          {
+            "attempt_id": "gsai01-R-V006-01",
+            "h2_py": {
+              "min_vs_earlier": 0.851852,
+              "vs_reference": 0.888889
+            },
+            "nodes": 54,
+            "path": "tools/variants/renderings/gsai01/v006.py",
+            "points": 6804,
+            "provenance": "llm",
+            "rounds": 0,
+            "sha256": "80669c4fde4a8072d7a78b0a3836fdb838da4416ed89000f514554e64dfca969",
+            "tier": "P",
+            "variant_id": "V006"
+          },
+          {
+            "attempt_id": "gsai01-R-V007-01",
+            "h2_py": {
+              "min_vs_earlier": 0.8,
+              "vs_reference": 0.933333
+            },
+            "nodes": 45,
+            "path": "tools/variants/renderings/gsai01/v007.py",
+            "points": 6804,
+            "provenance": "llm",
+            "rounds": 0,
+            "sha256": "bcd08766fda8d63065911a39c5f36d0820e992dce0439aa369d6bc9ed5c8c311",
+            "tier": "P",
+            "variant_id": "V007"
+          },
+          {
+            "attempt_id": "gsai01-R-V008-01",
+            "h2_py": {
+              "min_vs_earlier": 0.803571,
+              "vs_reference": 0.821429
+            },
+            "nodes": 56,
+            "path": "tools/variants/renderings/gsai01/v008.py",
+            "points": 6804,
+            "provenance": "llm",
+            "rounds": 0,
+            "sha256": "de9229d90de959fcff36b96a422d49044ed4b27554a7d7ab9dddf978e9e4d4a8",
+            "tier": "P",
+            "variant_id": "V008"
+          }
+        ]
+      },
+      "timing": {
+        "loop_seconds_per_accepted": {
+          "tier_e": 338.424,
+          "tier_p": 191.178
+        },
+        "median_accepted_attempt_seconds": {
+          "tier_e": 112.149,
+          "tier_p": 164.686
+        }
+      },
+      "variants": [
+        {
+          "assist": "none",
+          "attempt_id": "gsai01-E-0001",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "cert_tree_nodes": 140,
+          "h1": {
+            "min_vs_earlier": null,
+            "vs_reference": 0.0
+          },
+          "h2_lean": {
+            "min_vs_earlier": null,
+            "vs_reference": 0.670886
+          },
+          "h2_lean_commutative": {
+            "min_vs_earlier": null,
+            "vs_reference": 0.670886
+          },
+          "h2_size_bound": {
+            "above_threshold": true,
+            "vs_reference": 0.556962
+          },
+          "meets_pass_floor": null,
+          "module": "FormalVariants.Gsai01.V001",
+          "monitor": null,
+          "pass_set_size": 1851,
+          "prompt_id": "tier_e",
+          "rounds": 0,
+          "tier": "E",
+          "variant_id": "V001"
+        },
+        {
+          "assist": "none",
+          "attempt_id": "gsai01-E-0002",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "cert_tree_nodes": 142,
+          "h1": {
+            "min_vs_earlier": 0.0,
+            "vs_reference": 0.0
+          },
+          "h2_lean": {
+            "min_vs_earlier": 0.704225,
+            "vs_reference": 0.613924
+          },
+          "h2_lean_commutative": {
+            "min_vs_earlier": 0.767606,
+            "vs_reference": 0.689873
+          },
+          "h2_size_bound": {
+            "above_threshold": true,
+            "vs_reference": 0.550633
+          },
+          "meets_pass_floor": null,
+          "module": "FormalVariants.Gsai01.V002",
+          "monitor": null,
+          "pass_set_size": 1851,
+          "prompt_id": "tier_e",
+          "rounds": 0,
+          "tier": "E",
+          "variant_id": "V002"
+        },
+        {
+          "assist": "none",
+          "attempt_id": "gsai01-E-0005",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "cert_tree_nodes": 262,
+          "h1": {
+            "min_vs_earlier": 0.0,
+            "vs_reference": 0.0
+          },
+          "h2_lean": {
+            "min_vs_earlier": 0.645038,
+            "vs_reference": 0.731013
+          },
+          "h2_lean_commutative": {
+            "min_vs_earlier": 0.660305,
+            "vs_reference": 0.734177
+          },
+          "h2_size_bound": {
+            "above_threshold": false,
+            "vs_reference": 0.170886
+          },
+          "meets_pass_floor": null,
+          "module": "FormalVariants.Gsai01.V003",
+          "monitor": null,
+          "pass_set_size": 1851,
+          "prompt_id": "tier_e",
+          "rounds": 1,
+          "tier": "E",
+          "variant_id": "V003"
+        },
+        {
+          "assist": "none",
+          "attempt_id": "gsai01-P-0001",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "cert_tree_nodes": 108,
+          "h1": {
+            "min_vs_earlier": null,
+            "vs_reference": 0.149357
+          },
+          "h2_lean": {
+            "min_vs_earlier": null,
+            "vs_reference": 0.71519
+          },
+          "h2_lean_commutative": {
+            "min_vs_earlier": null,
+            "vs_reference": 0.71519
+          },
+          "h2_size_bound": {
+            "above_threshold": true,
+            "vs_reference": 0.658228
+          },
+          "meets_pass_floor": true,
+          "module": "FormalVariants.Gsai01.V004",
+          "monitor": {
+            "module": "FormalVariants.Gsai01.V004Monitor",
+            "theorem": "FormalVariants.Gsai01.V004Monitor.log_checks"
+          },
+          "pass_set_size": 2176,
+          "prompt_id": "tier_p",
+          "rounds": 0,
+          "tier": "P",
+          "variant_id": "V004"
+        },
+        {
+          "assist": "none",
+          "attempt_id": "gsai01-P-0002",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "cert_tree_nodes": 189,
+          "h1": {
+            "min_vs_earlier": 0.137868,
+            "vs_reference": 0.15495
+          },
+          "h2_lean": {
+            "min_vs_earlier": 0.592593,
+            "vs_reference": 0.642405
+          },
+          "h2_lean_commutative": {
+            "min_vs_earlier": 0.592593,
+            "vs_reference": 0.642405
+          },
+          "h2_size_bound": {
+            "above_threshold": false,
+            "vs_reference": 0.401899
+          },
+          "meets_pass_floor": true,
+          "module": "FormalVariants.Gsai01.V005",
+          "monitor": {
+            "module": "FormalVariants.Gsai01.V005Monitor",
+            "theorem": "FormalVariants.Gsai01.V005Monitor.log_checks"
+          },
+          "pass_set_size": 1876,
+          "prompt_id": "tier_p",
+          "rounds": 0,
+          "tier": "P",
+          "variant_id": "V005"
+        },
+        {
+          "assist": "none",
+          "attempt_id": "gsai01-P-0003",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "cert_tree_nodes": 470,
+          "h1": {
+            "min_vs_earlier": 0.251016,
+            "vs_reference": 0.153971
+          },
+          "h2_lean": {
+            "min_vs_earlier": 0.757447,
+            "vs_reference": 0.793617
+          },
+          "h2_lean_commutative": {
+            "min_vs_earlier": 0.757447,
+            "vs_reference": 0.793617
+          },
+          "h2_size_bound": {
+            "above_threshold": false,
+            "vs_reference": 0.32766
+          },
+          "meets_pass_floor": true,
+          "module": "FormalVariants.Gsai01.V006",
+          "monitor": {
+            "module": "FormalVariants.Gsai01.V006Monitor",
+            "theorem": "FormalVariants.Gsai01.V006Monitor.log_checks"
+          },
+          "pass_set_size": 1566,
+          "prompt_id": "tier_p",
+          "rounds": 1,
+          "tier": "P",
+          "variant_id": "V006"
+        },
+        {
+          "assist": "none",
+          "attempt_id": "gsai01-P-0004",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "cert_tree_nodes": 186,
+          "h1": {
+            "min_vs_earlier": 0.835547,
+            "vs_reference": 0.851432
+          },
+          "h2_lean": {
+            "min_vs_earlier": 0.768817,
+            "vs_reference": 0.737342
+          },
+          "h2_lean_commutative": {
+            "min_vs_earlier": 0.768817,
+            "vs_reference": 0.737342
+          },
+          "h2_size_bound": {
+            "above_threshold": false,
+            "vs_reference": 0.411392
+          },
+          "meets_pass_floor": false,
+          "module": "FormalVariants.Gsai01.V007",
+          "monitor": {
+            "module": "FormalVariants.Gsai01.V007Monitor",
+            "theorem": "FormalVariants.Gsai01.V007Monitor.log_checks"
+          },
+          "pass_set_size": 275,
+          "prompt_id": "tier_p",
+          "rounds": 1,
+          "tier": "P",
+          "variant_id": "V007"
+        },
+        {
+          "assist": "none",
+          "attempt_id": "gsai01-P-0005",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "cert_tree_nodes": 229,
+          "h1": {
+            "min_vs_earlier": 0.272997,
+            "vs_reference": 0.834144
+          },
+          "h2_lean": {
+            "min_vs_earlier": 0.554585,
+            "vs_reference": 0.639241
+          },
+          "h2_lean_commutative": {
+            "min_vs_earlier": 0.554585,
+            "vs_reference": 0.639241
+          },
+          "h2_size_bound": {
+            "above_threshold": false,
+            "vs_reference": 0.275316
+          },
+          "meets_pass_floor": false,
+          "module": "FormalVariants.Gsai01.V008",
+          "monitor": {
+            "module": "FormalVariants.Gsai01.V008Monitor",
+            "theorem": "FormalVariants.Gsai01.V008Monitor.log_checks"
+          },
+          "pass_set_size": 307,
+          "prompt_id": "tier_p",
+          "rounds": 0,
+          "tier": "P",
+          "variant_id": "V008"
+        }
+      ]
+    }
+  },
+  "log": {
+    "all_calls": {
+      "cap": 4000000,
+      "input": 2199017,
+      "output": 666302
+    },
+    "rendering_tokens": {
+      "input": 278476,
+      "output": 5125
+    },
+    "tokens": {
+      "cap": 4000000,
+      "input": 1920541,
+      "output": 661177
+    }
+  },
+  "provenance": {
+    "cases.fusion-01.attempts.tier_e.accepted": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "lines of tools/variants/attempts.jsonl with outcome accepted; --check requires one receipt each"
+    },
+    "cases.fusion-01.attempts.tier_e.accepted_by_assist": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "accepted lines of tools/variants/attempts.jsonl by their assist value"
+    },
+    "cases.fusion-01.attempts.tier_e.accepted_by_round": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "accepted API lines of tools/variants/attempts.jsonl by repair rounds used"
+    },
+    "cases.fusion-01.attempts.tier_e.api_attempts_with_a_reply": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "lines of tools/variants/attempts.jsonl with source api and at least one reply"
+    },
+    "cases.fusion-01.attempts.tier_e.attempted": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "lines of tools/variants/attempts.jsonl for the case and tier"
+    },
+    "cases.fusion-01.attempts.tier_e.by_reply_cap": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: by_reply_cap",
+      "source": "API lines of tools/variants/attempts.jsonl for the case and tier by the reply cap each was made under (max_output_tokens; a line without the key was made under 16000), with the accepted ones and the rejected ones whose last reply has stop_reason max_tokens"
+    },
+    "cases.fusion-01.attempts.tier_e.rejected_at_output_cap": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: cut_off_at_output_cap",
+      "source": "rejected lines of tools/variants/attempts.jsonl whose last reply has stop_reason max_tokens, whatever their rejection_reason"
+    },
+    "cases.fusion-01.attempts.tier_e.rejection_reasons": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "rejected lines of tools/variants/attempts.jsonl by rejection_reason"
+    },
+    "cases.fusion-01.attempts.tier_p.accepted": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "lines of tools/variants/attempts.jsonl with outcome accepted; --check requires one receipt each"
+    },
+    "cases.fusion-01.attempts.tier_p.accepted_by_assist": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "accepted lines of tools/variants/attempts.jsonl by their assist value"
+    },
+    "cases.fusion-01.attempts.tier_p.accepted_by_round": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "accepted API lines of tools/variants/attempts.jsonl by repair rounds used"
+    },
+    "cases.fusion-01.attempts.tier_p.api_attempts_with_a_reply": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "lines of tools/variants/attempts.jsonl with source api and at least one reply"
+    },
+    "cases.fusion-01.attempts.tier_p.attempted": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "lines of tools/variants/attempts.jsonl for the case and tier"
+    },
+    "cases.fusion-01.attempts.tier_p.by_reply_cap": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: by_reply_cap",
+      "source": "API lines of tools/variants/attempts.jsonl for the case and tier by the reply cap each was made under (max_output_tokens; a line without the key was made under 16000), with the accepted ones and the rejected ones whose last reply has stop_reason max_tokens"
+    },
+    "cases.fusion-01.attempts.tier_p.rejected_at_output_cap": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: cut_off_at_output_cap",
+      "source": "rejected lines of tools/variants/attempts.jsonl whose last reply has stop_reason max_tokens, whatever their rejection_reason"
+    },
+    "cases.fusion-01.attempts.tier_p.rejection_reasons": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "rejected lines of tools/variants/attempts.jsonl by rejection_reason"
+    },
+    "cases.fusion-01.axioms.union": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "lean_evaluation",
+      "produced_by": "tools/variants/metrics.py: case_metrics",
+      "source": "Lean.collectAxioms over every constant of each accepted module (AXIOMS lines of VariantTerms.lean)"
+    },
+    "cases.fusion-01.generation.models": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: case_metrics",
+      "source": "the distinct model ids in tools/variants/attempts.jsonl"
+    },
+    "cases.fusion-01.generation.not_shown": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: case_metrics",
+      "source": "the case's Case.not_shown in tools/variants/common.py, a fixed list; python/tests/test_variants.py checks the prompts against it"
+    },
+    "cases.fusion-01.generation.shown": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: case_metrics",
+      "source": "the distinct parts in the shown lists of tools/variants/attempts.jsonl, with the sha256 of each part's text"
+    },
+    "cases.fusion-01.generation.tokens": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: case_metrics",
+      "source": "sums of input_tokens and output_tokens over tools/variants/attempts.jsonl; cap is the case's own ceiling, Case.token_ceiling in tools/variants/common.py, which sits inside common.TOKEN_CEILING"
+    },
+    "cases.fusion-01.h1.grid": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "lean_evaluation",
+      "produced_by": "tools/variants/metrics.py: parse_h1",
+      "source": "the first line of tools/variants/H1ExportFusion01.lean's output"
+    },
+    "cases.fusion-01.h1.tier_e.max_vs_reference": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: distances",
+      "source": "the same, for Tier E against the reference; --check requires 0"
+    },
+    "cases.fusion-01.h1.tier_p": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: distances",
+      "source": "measures.jaccard_distance on the pass sets tools/variants/H1ExportFusion01.lean prints"
+    },
+    "cases.fusion-01.h2_lean.calibration": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: calibration",
+      "source": "tools/variants/calibration/fusion01.json, which `metrics.py calibrate --check` recomputes"
+    },
+    "cases.fusion-01.h2_lean.tier_e": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: distances",
+      "source": "measures.h2 on the TREE lines of tools/variants/VariantTerms.lean"
+    },
+    "cases.fusion-01.h2_lean.tier_p": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: distances",
+      "source": "measures.h2 on the TREE lines of tools/variants/VariantTerms.lean"
+    },
+    "cases.fusion-01.h2_lean_commutative": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: distances",
+      "source": "measures.h2_commutative on the TREE lines of tools/variants/VariantTerms.lean, for the calibration rewrites and the accepted variants; reported only, it gates nothing"
+    },
+    "cases.fusion-01.h2_size_bound": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: case_metrics",
+      "source": "measures.size_bound on the NODES lines of tools/variants/VariantTerms.lean, for each accepted variant against the reference, compared with the case's threshold; reported only, it gates nothing"
+    },
+    "cases.fusion-01.pass_floor": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: meets_floor",
+      "source": "the number of 1 characters in the pass strings tools/variants/H1ExportFusion01.lean prints, each Tier P variant's against the reference's; the acceptance pipeline applies the same rule at its stage pass_floor, and --check fails on an accepted Tier P variant below it"
+    },
+    "cases.fusion-01.pass_set_size": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "lean_evaluation",
+      "produced_by": "tools/variants/metrics.py: case_metrics",
+      "source": "the number of 1 characters in each pass string of H1ExportFusion01.lean's output"
+    },
+    "cases.fusion-01.reference": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "lean_evaluation",
+      "produced_by": "tools/variants/metrics.py: case_metrics",
+      "source": "NODES of the reference in VariantTerms.lean's output; its pass set in H1ExportFusion01.lean's"
+    },
+    "cases.fusion-01.renderings.attempts": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: rendering_metrics",
+      "source": "counts and sums over the case's lines of tools/variants/render_attempts.jsonl"
+    },
+    "cases.fusion-01.renderings.grid": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "lean_evaluation",
+      "produced_by": "tools/variants/metrics.py: rendering_metrics",
+      "source": "the grid line of tools/variants/DiffExportVariantsFusion01.lean's output; null until the case has a rendering"
+    },
+    "cases.fusion-01.renderings.h2_py": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: rendering_metrics",
+      "source": "measures.h2_python on the committed rendering files and the authored reference rendering; no Lean output is read for it; reported only, it accepts nothing"
+    },
+    "cases.fusion-01.renderings.h3": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: h3_summary",
+      "source": "tools/variants/h3.json without its row per mutant: tools/variants/mutate.py writes that file from the committed renderings and the diff export, and `mutate.py --check` computes it again; --check here holds the file to the renderings as they are; null until the file exists"
+    },
+    "cases.fusion-01.renderings.reference": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: rendering_metrics",
+      "source": "the authored reference rendering's path, sha256 and canonical tree size; render_check.py --self-test requires it to agree with Lean's reference at every point"
+    },
+    "cases.fusion-01.renderings.variants": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: rendering_metrics",
+      "source": "per accepted rendering: its receipt under tools/variants/render_receipts/fusion01/, the size of its canonical tree, and H2-Py; --check runs each rendering again and requires AGREE at every point of tools/variants/DiffExportVariantsFusion01.lean's output"
+    },
+    "cases.fusion-01.timing.loop_seconds_per_accepted": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "wall_clock",
+      "produced_by": "tools/variants/metrics.py: timing",
+      "source": "seconds of all API lines of tools/variants/attempts.jsonl for the tier, rejected ones included, per accepted one"
+    },
+    "cases.fusion-01.timing.median_accepted_attempt_seconds": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "wall_clock",
+      "produced_by": "tools/variants/metrics.py: timing",
+      "source": "median of seconds over accepted API lines of tools/variants/attempts.jsonl: first prompt to last verdict, on the machine that ran generate.py, one run each"
+    },
+    "cases.fusion-01.variants": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: case_metrics",
+      "source": "per accepted variant: the receipt's provenance fields, and distances recomputed as above"
+    },
+    "cases.gsai-01.attempts.tier_e.accepted": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "lines of tools/variants/attempts.jsonl with outcome accepted; --check requires one receipt each"
+    },
+    "cases.gsai-01.attempts.tier_e.accepted_by_assist": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "accepted lines of tools/variants/attempts.jsonl by their assist value"
+    },
+    "cases.gsai-01.attempts.tier_e.accepted_by_round": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "accepted API lines of tools/variants/attempts.jsonl by repair rounds used"
+    },
+    "cases.gsai-01.attempts.tier_e.api_attempts_with_a_reply": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "lines of tools/variants/attempts.jsonl with source api and at least one reply"
+    },
+    "cases.gsai-01.attempts.tier_e.attempted": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "lines of tools/variants/attempts.jsonl for the case and tier"
+    },
+    "cases.gsai-01.attempts.tier_e.rejected_at_output_cap": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: cut_off_at_output_cap",
+      "source": "rejected lines of tools/variants/attempts.jsonl whose last reply has stop_reason max_tokens, whatever their rejection_reason"
+    },
+    "cases.gsai-01.attempts.tier_e.rejection_reasons": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "rejected lines of tools/variants/attempts.jsonl by rejection_reason"
+    },
+    "cases.gsai-01.attempts.tier_p.accepted": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "lines of tools/variants/attempts.jsonl with outcome accepted; --check requires one receipt each"
+    },
+    "cases.gsai-01.attempts.tier_p.accepted_by_assist": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "accepted lines of tools/variants/attempts.jsonl by their assist value"
+    },
+    "cases.gsai-01.attempts.tier_p.accepted_by_round": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "accepted API lines of tools/variants/attempts.jsonl by repair rounds used"
+    },
+    "cases.gsai-01.attempts.tier_p.api_attempts_with_a_reply": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "lines of tools/variants/attempts.jsonl with source api and at least one reply"
+    },
+    "cases.gsai-01.attempts.tier_p.attempted": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "lines of tools/variants/attempts.jsonl for the case and tier"
+    },
+    "cases.gsai-01.attempts.tier_p.rejected_at_output_cap": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: cut_off_at_output_cap",
+      "source": "rejected lines of tools/variants/attempts.jsonl whose last reply has stop_reason max_tokens, whatever their rejection_reason"
+    },
+    "cases.gsai-01.attempts.tier_p.rejection_reasons": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: attempt_counts",
+      "source": "rejected lines of tools/variants/attempts.jsonl by rejection_reason"
+    },
+    "cases.gsai-01.axioms.union": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "lean_evaluation",
+      "produced_by": "tools/variants/metrics.py: case_metrics",
+      "source": "Lean.collectAxioms over every constant of each accepted module (AXIOMS lines of VariantTerms.lean)"
+    },
+    "cases.gsai-01.generation.models": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: case_metrics",
+      "source": "the distinct model ids in tools/variants/attempts.jsonl"
+    },
+    "cases.gsai-01.generation.not_shown": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: case_metrics",
+      "source": "common.NOT_SHOWN, a fixed list; python/tests/test_variants.py checks the prompts against it"
+    },
+    "cases.gsai-01.generation.shown": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: case_metrics",
+      "source": "the distinct parts in the shown lists of tools/variants/attempts.jsonl, with the sha256 of each part's text"
+    },
+    "cases.gsai-01.generation.tokens": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: case_metrics",
+      "source": "sums of input_tokens and output_tokens over tools/variants/attempts.jsonl; cap is common.TOKEN_CEILING"
+    },
+    "cases.gsai-01.h1.grid": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "lean_evaluation",
+      "produced_by": "tools/variants/metrics.py: parse_h1",
+      "source": "the first line of tools/variants/H1Export.lean's output"
+    },
+    "cases.gsai-01.h1.tier_e.max_vs_reference": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: distances",
+      "source": "the same, for Tier E against the reference; --check requires 0"
+    },
+    "cases.gsai-01.h1.tier_p": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: distances",
+      "source": "measures.jaccard_distance on the pass sets tools/variants/H1Export.lean prints"
+    },
+    "cases.gsai-01.h2_lean.calibration": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: calibration",
+      "source": "tools/variants/calibration/gsai01.json, which `metrics.py calibrate --check` recomputes"
+    },
+    "cases.gsai-01.h2_lean.tier_e": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: distances",
+      "source": "measures.h2 on the TREE lines of tools/variants/VariantTerms.lean"
+    },
+    "cases.gsai-01.h2_lean.tier_p": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: distances",
+      "source": "measures.h2 on the TREE lines of tools/variants/VariantTerms.lean"
+    },
+    "cases.gsai-01.h2_lean_commutative": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: distances",
+      "source": "measures.h2_commutative on the TREE lines of tools/variants/VariantTerms.lean, for the calibration rewrites and the accepted variants; reported only, it gates nothing"
+    },
+    "cases.gsai-01.h2_size_bound": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: case_metrics",
+      "source": "measures.size_bound on the NODES lines of tools/variants/VariantTerms.lean, for each accepted variant against the reference, compared with the case's threshold; reported only, it gates nothing"
+    },
+    "cases.gsai-01.monitors": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "kernel_theorem",
+      "produced_by": "tools/variants/metrics.py: case_metrics",
+      "source": "the Tier P variants whose monitor module holds the theorem log_checks, proved by decide: --check requires its stored type (TYPE lines of VariantTerms.lean, tier M) to be the contract's, and CI's kernel replay covers the module; runs_equal_to_the_reference is a comparison of lines of tools/variants/monitors/gsai01.jsonl, which Lean printed"
+    },
+    "cases.gsai-01.pass_floor": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: meets_floor",
+      "source": "the number of 1 characters in the pass strings tools/variants/H1Export.lean prints, each Tier P variant's against the reference's; reported only: this case's acceptance pipeline has no such stage and no attempt was judged by it"
+    },
+    "cases.gsai-01.pass_set_size": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "lean_evaluation",
+      "produced_by": "tools/variants/metrics.py: case_metrics",
+      "source": "the number of 1 characters in each pass string of H1Export.lean's output"
+    },
+    "cases.gsai-01.reference": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "lean_evaluation",
+      "produced_by": "tools/variants/metrics.py: case_metrics",
+      "source": "NODES of the reference in VariantTerms.lean's output; its pass set in H1Export.lean's"
+    },
+    "cases.gsai-01.renderings.attempts": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: rendering_metrics",
+      "source": "counts and sums over the case's lines of tools/variants/render_attempts.jsonl"
+    },
+    "cases.gsai-01.renderings.grid": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "lean_evaluation",
+      "produced_by": "tools/variants/metrics.py: rendering_metrics",
+      "source": "the grid line of tools/variants/DiffExportVariants.lean's output; null until the case has a rendering"
+    },
+    "cases.gsai-01.renderings.h2_py": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: rendering_metrics",
+      "source": "measures.h2_python on the committed rendering files and the authored reference rendering; no Lean output is read for it; reported only, it accepts nothing"
+    },
+    "cases.gsai-01.renderings.h3": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: h3_summary",
+      "source": "tools/variants/h3.json without its row per mutant: tools/variants/mutate.py writes that file from the committed renderings and the diff export, and `mutate.py --check` computes it again; --check here holds the file to the renderings as they are; null until the file exists"
+    },
+    "cases.gsai-01.renderings.reference": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "log_count",
+      "produced_by": "tools/variants/metrics.py: rendering_metrics",
+      "source": "the authored reference rendering's path, sha256 and canonical tree size; render_check.py --self-test requires it to agree with Lean's reference at every point"
+    },
+    "cases.gsai-01.renderings.variants": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: rendering_metrics",
+      "source": "per accepted rendering: its receipt under tools/variants/render_receipts/gsai01/, the size of its canonical tree, and H2-Py; --check runs each rendering again and requires AGREE at every point of tools/variants/DiffExportVariants.lean's output"
+    },
+    "cases.gsai-01.timing.loop_seconds_per_accepted": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "wall_clock",
+      "produced_by": "tools/variants/metrics.py: timing",
+      "source": "seconds of all API lines of tools/variants/attempts.jsonl for the tier, rejected ones included, per accepted one"
+    },
+    "cases.gsai-01.timing.median_accepted_attempt_seconds": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "wall_clock",
+      "produced_by": "tools/variants/metrics.py: timing",
+      "source": "median of seconds over accepted API lines of tools/variants/attempts.jsonl: first prompt to last verdict, on the machine that ran generate.py, one run each"
+    },
+    "cases.gsai-01.variants": {
+      "command": "python3 -I -B tools/variants/metrics.py write",
+      "kind": "python_on_lean_dump",
+      "produced_by": "tools/variants/metrics.py: case_metrics",
+      "source": "per accepted variant: the receipt's provenance fields, and distances recomputed as above"
+    }
+  },
+  "schema": "formal-variants-metrics/1"
+}

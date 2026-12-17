@@ -1,0 +1,15 @@
+# Admission fixture for tools/variants/pyadmit.py --self-test: a parameter with an earlier function's name, called
+# Expected: refused under rule 2. Hand-written; never accepted as a rendering, never shown to the model,
+# and never imported or run: it is named .py.txt and only parsed.
+# `ident(ident)` spells a call of the earlier function, but `ident` is the parameter:
+# `bounce(bounce)` would call `bounce` again without end. Found by the review of 2026-11-10 at 93b3bcd.
+def ident(x):
+    return x
+
+
+def bounce(ident):
+    return ident(ident)
+
+
+def cert(x, u):
+    return bounce(bounce)

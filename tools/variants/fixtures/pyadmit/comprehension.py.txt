@@ -1,0 +1,5 @@
+# Admission fixture for tools/variants/pyadmit.py --self-test: a list comprehension
+# Expected: refused under rule 5. Hand-written; never accepted as a rendering, never shown to the model,
+# and never imported or run: it is named .py.txt and only parsed.
+def cert(x, u):
+    return all([u <= b for b in (20, 21)])

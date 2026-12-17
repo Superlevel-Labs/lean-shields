@@ -1,0 +1,41 @@
+{
+  "accepted_at": "2026-11-10T03:30:28Z",
+  "assist": "none",
+  "attempt_id": "gsai01-P-0002",
+  "axioms": [
+    "Quot.sound",
+    "propext"
+  ],
+  "calibration_sha256": "b0c6dcf0d40ef1be80e1a7916b13071e5152ca4ae8a40487492fd978fb9d5490",
+  "case": "gsai-01",
+  "cert_tree_nodes": 189,
+  "cert_tree_sha256": "94c4301e50c36cbbbe93d1de52d8895e15c5f75e90c43c1036daea103e2a3e91",
+  "h1": {
+    "min_vs_earlier": 0.137868,
+    "vs_reference": 0.15495
+  },
+  "h2_lean": {
+    "min_vs_earlier": 0.592593,
+    "threshold": 0.544304,
+    "vs_reference": 0.642405
+  },
+  "human_assisted": false,
+  "model": "claude-fable-5-1",
+  "module": "FormalVariants.Gsai01.V005",
+  "monitor": {
+    "module": "FormalVariants.Gsai01.V005Monitor",
+    "theorem": "FormalVariants.Gsai01.V005Monitor.log_checks"
+  },
+  "obligation_type_sha256": "dbb2cfe3a773809bebb4a7f7727e50b2e0adf4bf064f78f59d0cf6f59880f229",
+  "prompt_id": "tier_p",
+  "rendering_provenance": null,
+  "rounds": 0,
+  "schema": "formal-variants-receipt/1",
+  "source_sha256": "134ddd20dc9f5bc7ea3157244f426f400f7cca1dd94e80d62b160c0a1844ca5e",
+  "theorems": [
+    "FormalVariants.Gsai01.V005.certified"
+  ],
+  "tier": "P",
+  "transcript_sha256": "3313b180ade8289f2e8f714bc392887736b2783eef74dba713e35506e686a249",
+  "variant_id": "V005"
+}

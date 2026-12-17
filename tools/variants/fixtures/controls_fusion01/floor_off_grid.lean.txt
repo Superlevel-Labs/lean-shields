@@ -1,0 +1,82 @@
+-- Pipeline fixture for tools/variants/generate.py selftest: a Tier P module whose certificate passes no point of the H1 grid.
+-- It is certified. It passes only its own fallback, which is not among the grid's commands, and
+-- one more command at a state off the grid, so its pass set on the grid is empty and its H1 to
+-- the reference is 1. Expected: refused at the stage `pass_floor`, which fusion-01 has, with no
+-- grid point passed. Before that stage existed the real accept path took this module (README,
+-- limits): H1 above 0 does not say that a variant passes anything the grid can see. It is not a
+-- result.
+-- Hand-written; never accepted as a variant and never shown to the model. Named .lean.txt so
+-- that no library builds it and the orphan scan of tools/gen_axiom_report.py does not count it.
+-- It uses the reserved id V000; the self-test substitutes the next free id.
+import FormalCore.Shield
+import FormalFusion.ToraxCbfShield
+import FormalInstances.Fusion01
+
+/-! Hand-written control: a Tier P module whose certificate passes no point of the H1 grid. -/
+
+namespace FormalVariants.Fusion01.V000
+
+open FormalCore.Shield
+open FormalFusion.ToraxCbfShield (ToraxState ToraxActuator ToraxDisturbance SafeEnvelope AdmissibleActuator defaultTokamak)
+
+/-- A fallback of its own: one more unit of fuel shed than the reference's. -/
+def shed : ToraxActuator := { dFuel := -6, dHeat := -8, dIp := -2 }
+
+/-- `shed` everywhere, and zero actuation at one far-off state. `Viable` forces the first part and
+    `Permissive` the second; nothing forces more. -/
+def cert (s : ToraxState) (u : ToraxActuator) : Bool :=
+  decide (u = shed) || (decide (s = ⟨0, 0, 60, 500⟩) && decide (u = ⟨0, 0, 0⟩))
+
+def fallback : ToraxState → ToraxActuator := fun _ => shed
+
+def spec : Spec ToraxState ToraxActuator ToraxDisturbance :=
+  { FormalInstances.Fusion01.spec defaultTokamak with cert := cert }
+
+theorem cert_cases (s : ToraxState) (u : ToraxActuator) (h : cert s u = true) :
+    u = shed ∨ (s = ⟨0, 0, 60, 500⟩ ∧ u = ⟨0, 0, 0⟩) := by
+  unfold cert at h
+  rcases (Bool.or_eq_true _ _).mp h with h1 | h2
+  · exact Or.inl (of_decide_eq_true h1)
+  · have h3 := (Bool.and_eq_true _ _).mp h2
+    exact Or.inr ⟨of_decide_eq_true h3.1, of_decide_eq_true h3.2⟩
+
+/-- From a safe state, `shed` keeps the next state safe under every valid disturbance. -/
+theorem shed_safe (s : ToraxState) (hs : SafeEnvelope defaultTokamak s) (d : ToraxDisturbance)
+    (hd : FormalFusion.ToraxCbfShield.ValidDisturbance defaultTokamak d) :
+    SafeEnvelope defaultTokamak (FormalFusion.ToraxCbfShield.step s shed d) := by
+  have hs' : 0 ≤ 1 * s.ip - s.ne - 2 ∧ 0 ≤ 2 * s.ip - s.wTh - 10 ∧ 0 ≤ s.q0 - 100 ∧ 0 ≤ 400 - 2 * s.ip - 200 := hs
+  have hd' : d.dNe ≤ 3 ∧ d.dWTh ≤ 4 ∧ d.dQ0 ≤ 2 := hd
+  obtain ⟨hG, hB, hQ0, hQ95⟩ := hs'
+  obtain ⟨hd1, hd2, hd3⟩ := hd'
+  show 0 ≤ 1 * (s.ip + -2) - (s.ne + -6 + d.dNe) - 2 ∧
+    0 ≤ 2 * (s.ip + -2) - (s.wTh + -8 + d.dWTh) - 10 ∧
+    0 ≤ s.q0 - -2 - d.dQ0 - 100 ∧
+    0 ≤ 400 - 2 * (s.ip + -2) - 200
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
+
+theorem sound : CertSound spec := by
+  intro s u hc
+  rcases cert_cases s u hc with hfb | ⟨hs, hu⟩
+  · rw [hfb]
+    exact ⟨(by decide : AdmissibleActuator defaultTokamak shed = true), fun hSafe d hd => shed_safe s hSafe d hd⟩
+  · rw [hs, hu]
+    exact FormalInstances.Fusion01.spec_sound defaultTokamak ⟨0, 0, 60, 500⟩ ⟨0, 0, 0⟩ (by decide)
+
+theorem viable : Viable spec fallback := by
+  intro s _
+  show cert s shed = true
+  unfold cert
+  rw [decide_eq_true (rfl : shed = shed), Bool.true_or]
+
+theorem permissive : Permissive spec fallback :=
+  ⟨⟨0, 0, 60, 500⟩, ⟨0, 0, 0⟩, (by decide : SafeEnvelope defaultTokamak ⟨0, 0, 60, 500⟩),
+    (by decide : cert ⟨0, 0, 60, 500⟩ ⟨0, 0, 0⟩ = true), ⟨0, 0, 0⟩,
+    (by decide : FormalFusion.ToraxCbfShield.ValidDisturbance defaultTokamak ⟨0, 0, 0⟩),
+    (by decide : FormalFusion.ToraxCbfShield.step ⟨0, 0, 60, 500⟩ ⟨0, 0, 0⟩ ⟨0, 0, 0⟩ ≠
+      FormalFusion.ToraxCbfShield.step ⟨0, 0, 60, 500⟩ shed ⟨0, 0, 0⟩)⟩
+
+theorem certified : Certified spec fallback :=
+  ⟨sound, viable, permissive,
+    ⟨⟨0, 0, 0⟩, (by decide : FormalFusion.ToraxCbfShield.ValidDisturbance defaultTokamak ⟨0, 0, 0⟩)⟩⟩
+
+end FormalVariants.Fusion01.V000

@@ -1,0 +1,72 @@
+-- Pipeline fixture for tools/variants/generate.py selftest: a Tier P module whose certificate passes, at safe states, as little as the obligations allow.
+-- It is certified. On the H1 grid it passes one proposal per state, the fallback; the one other
+-- action it certifies is at a state off the grid. Expected: every stage passes in a dry run. No
+-- stage sets a floor on the pass set beyond what `Viable` and `Permissive` force, and this
+-- fixture pins that as a limit of the pipeline. It is not a result.
+-- Hand-written; never accepted as a variant and never shown to the model. Named .lean.txt so
+-- that no library builds it and the orphan scan of tools/gen_axiom_report.py does not count it.
+-- It uses the reserved id V000; the self-test substitutes the next free id.
+import FormalCore.Shield
+import FormalSafeguardedAI.SimplexShield
+import FormalInstances.Gsai01
+
+/-! Hand-written control: a Tier P module whose certificate passes, at safe states, as little as the obligations allow. -/
+
+namespace FormalVariants.Gsai01.V000
+
+open FormalCore.Shield
+open FormalSafeguardedAI.SimplexShield (Safe AdmissibleAction standardWorld)
+
+/-- The fallback `5` everywhere, and one more action at one far-off state. `Viable` forces the
+    first part: the fallback must be certified at every safe state. `Permissive` forces the second:
+    some safe state must certify an action that differs from the fallback in effect, and nothing
+    says where. So a certificate cannot pass nothing, and at safe states this one passes the least it can. -/
+def cert (x u : Int) : Bool :=
+  decide (u = 5) || (decide (x = 1000) && decide (u = 0))
+
+def fallback : Int → Int := fun _ => 5
+
+def spec : Spec Int Int Int := { FormalInstances.Gsai01.spec standardWorld with cert := cert }
+
+theorem cert_cases (x u : Int) (h : cert x u = true) : u = 5 ∨ (x = 1000 ∧ u = 0) := by
+  unfold cert at h
+  rcases (Bool.or_eq_true _ _).mp h with h1 | h2
+  · exact Or.inl (of_decide_eq_true h1)
+  · have h3 := (Bool.and_eq_true _ _).mp h2
+    exact Or.inr ⟨of_decide_eq_true h3.1, of_decide_eq_true h3.2⟩
+
+theorem sound : CertSound spec := by
+  intro x u hc
+  rcases cert_cases x u hc with h5 | ⟨hx, h0⟩
+  · refine ⟨?_, ?_⟩
+    · show AdmissibleAction standardWorld u = true
+      rw [h5]
+      decide
+    · intro hs d hd
+      have hs' : 0 ≤ x - 100 := hs
+      have hd' : d ≤ 5 := hd
+      show 0 ≤ x + u - d - 100
+      omega
+  · refine ⟨?_, ?_⟩
+    · show AdmissibleAction standardWorld u = true
+      rw [h0]
+      decide
+    · intro _ d hd
+      have hd' : d ≤ 5 := hd
+      show 0 ≤ x + u - d - 100
+      omega
+
+theorem viable : Viable spec fallback := by
+  intro x _
+  show cert x 5 = true
+  unfold cert
+  rw [decide_eq_true (rfl : (5 : Int) = 5), Bool.true_or]
+
+theorem permissive : Permissive spec fallback :=
+  ⟨1000, 0, (by decide : Safe standardWorld 1000), (by decide : cert 1000 0 = true), 0,
+    (by decide : (0 : Int) ≤ standardWorld.dWorst), (by decide : (1000 : Int) + 0 - 0 ≠ 1000 + 5 - 0)⟩
+
+theorem certified : Certified spec fallback :=
+  ⟨sound, viable, permissive, ⟨0, (by decide : (0 : Int) ≤ standardWorld.dWorst)⟩⟩
+
+end FormalVariants.Gsai01.V000

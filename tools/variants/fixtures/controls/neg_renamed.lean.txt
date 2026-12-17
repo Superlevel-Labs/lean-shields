@@ -1,0 +1,42 @@
+-- Pipeline fixture for tools/variants/generate.py selftest: the Tier E control with every binder renamed and nothing else changed.
+-- Expected, with control_e staged as an earlier variant: refused at the stage
+-- `duplicate_h2`, at distance 0 from it.
+-- Hand-written; never accepted as a variant and never shown to the model. Named .lean.txt so
+-- that no library builds it and the orphan scan of tools/gen_axiom_report.py does not count it.
+-- It uses the reserved id V000; the self-test substitutes the next free id.
+import FormalCore.Shield
+import FormalSafeguardedAI.SimplexShield
+import FormalInstances.Gsai01
+
+/-! Hand-written negative control: the Tier E control with every binder renamed. -/
+
+namespace FormalVariants.Gsai01.V000
+
+open FormalCore.Shield
+open FormalSafeguardedAI.SimplexShield (certificateValid AdmissibleAction BarrierCertCondition barrier step standardWorld)
+
+/-- The actuator box as two early exits, then the barrier condition solved for `x + 2u`. -/
+def cert (state action : Int) : Bool :=
+  if action < -20 then false
+  else if 20 < action then false
+  else decide (110 ≤ state + 2 * action)
+
+theorem cert_eq : ∀ p q, cert p q = (FormalInstances.Gsai01.spec standardWorld).cert p q := by
+  intro p q
+  show cert p q = (decide (-20 ≤ q ∧ q ≤ 20) && decide ((p + q - 5 - 100) * 2 ≥ (2 - 1) * (p - 100)))
+  unfold cert
+  by_cases k1 : q < -20
+  · have kBox : ¬ (-20 ≤ q ∧ q ≤ 20) := fun k => by omega
+    simp only [k1, ↓reduceIte, decide_eq_false kBox, Bool.false_and]
+  · by_cases k2 : 20 < q
+    · have kBox : ¬ (-20 ≤ q ∧ q ≤ 20) := fun k => by omega
+      simp only [k1, k2, ↓reduceIte, decide_eq_false kBox, Bool.false_and]
+    · have kBox : -20 ≤ q ∧ q ≤ 20 := ⟨by omega, by omega⟩
+      simp only [k1, k2, ↓reduceIte, decide_eq_true kBox, Bool.true_and]
+      by_cases k3 : 110 ≤ p + 2 * q
+      · have kB : (p + q - 5 - 100) * 2 ≥ (2 - 1) * (p - 100) := by omega
+        rw [decide_eq_true k3, decide_eq_true kB]
+      · have kB : ¬ ((p + q - 5 - 100) * 2 ≥ (2 - 1) * (p - 100)) := fun k => by omega
+        rw [decide_eq_false k3, decide_eq_false kB]
+
+end FormalVariants.Gsai01.V000

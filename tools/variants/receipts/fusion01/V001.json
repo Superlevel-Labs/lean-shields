@@ -1,0 +1,35 @@
+{
+  "accepted_at": "2026-11-10T08:58:43Z",
+  "assist": "none",
+  "attempt_id": "fusion01-E-0001",
+  "axioms": [
+    "Quot.sound",
+    "propext"
+  ],
+  "calibration_sha256": "9e1332e32dcc53db02f811c765aae72c4df7a2ac7589a5e3dc08ce82bb061965",
+  "case": "fusion-01",
+  "cert_tree_nodes": 350,
+  "cert_tree_sha256": "8b2d34f4d22d7fdb2413e69efb093c799bb8368cfd872be4a96db0ffee316c6d",
+  "h1": null,
+  "h2_lean": {
+    "min_vs_earlier": null,
+    "threshold": 0.582876,
+    "vs_reference": 0.844676
+  },
+  "human_assisted": false,
+  "model": "claude-fable-5-1",
+  "module": "FormalVariants.Fusion01.V001",
+  "monitor": null,
+  "obligation_type_sha256": "7183db48ef1a6c5c0cca755bde32e9cafc7a0b8d44bc069c4e4cdbccb18dad4f",
+  "prompt_id": "fusion01_tier_e",
+  "rendering_provenance": null,
+  "rounds": 1,
+  "schema": "formal-variants-receipt/1",
+  "source_sha256": "db539e6be6a6d717e9ebb3dcc270af1ea26d6d1cd2ad2e3453a1111018a0a55c",
+  "theorems": [
+    "FormalVariants.Fusion01.V001.cert_eq"
+  ],
+  "tier": "E",
+  "transcript_sha256": "d6d1d88d58febf1f8774f32f37be0a039789a64a76de26ca108541f59be7717f",
+  "variant_id": "V001"
+}

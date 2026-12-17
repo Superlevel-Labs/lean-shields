@@ -1,0 +1,92 @@
+-- Pipeline fixture for tools/variants/generate.py selftest: a Tier P variant of fusion-01.
+-- Expected: every stage passes in a dry run.
+-- Hand-written; never accepted as a variant and never shown to the model. Named .lean.txt so
+-- that no library builds it and the orphan scan of tools/gen_axiom_report.py does not count it.
+-- It uses the reserved id V000; the self-test substitutes the next free id.
+import FormalCore.Shield
+import FormalFusion.ToraxCbfShield
+import FormalInstances.Fusion01
+
+/-! Hand-written control: a Tier P variant of fusion-01. -/
+
+namespace FormalVariants.Fusion01.V000
+
+open FormalCore.Shield
+open FormalFusion.ToraxCbfShield (ToraxState ToraxActuator ToraxDisturbance SafeEnvelope AdmissibleActuator defaultTokamak)
+
+/-- The actuator box, and the four barrier conditions at the worst-case next state with one unit
+    of extra margin on the density barrier, as ten separate checks. -/
+def cert (s : ToraxState) (u : ToraxActuator) : Bool :=
+  decide (-15 ≤ u.dFuel) && decide (u.dFuel ≤ 15) && decide (-20 ≤ u.dHeat) && decide (u.dHeat ≤ 20) &&
+  decide (-10 ≤ u.dIp) && decide (u.dIp ≤ 10) &&
+  decide (s.ne + u.dFuel + 6 ≤ s.ip + u.dIp) && decide (s.wTh + u.dHeat + 14 ≤ 2 * (s.ip + u.dIp)) &&
+  decide (u.dIp + 102 ≤ s.q0) && decide (s.ip + u.dIp ≤ 100)
+
+/-- Sheds one more unit of fuel than the reference's fallback, to keep the extra margin. -/
+def fallback : ToraxState → ToraxActuator := fun _ => { dFuel := -6, dHeat := -8, dIp := -2 }
+
+def spec : Spec ToraxState ToraxActuator ToraxDisturbance :=
+  { FormalInstances.Fusion01.spec defaultTokamak with cert := cert }
+
+theorem cert_iff (s : ToraxState) (u : ToraxActuator) :
+    cert s u = true ↔
+      (-15 ≤ u.dFuel ∧ u.dFuel ≤ 15 ∧ -20 ≤ u.dHeat ∧ u.dHeat ≤ 20 ∧ -10 ≤ u.dIp ∧ u.dIp ≤ 10) ∧
+      (s.ne + u.dFuel + 6 ≤ s.ip + u.dIp ∧ s.wTh + u.dHeat + 14 ≤ 2 * (s.ip + u.dIp) ∧
+       u.dIp + 102 ≤ s.q0 ∧ s.ip + u.dIp ≤ 100) := by
+  unfold cert
+  simp only [Bool.and_eq_true, decide_eq_true_eq]
+  constructor
+  · intro h
+    obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩, h8⟩, h9⟩, h10⟩ := h
+    exact ⟨⟨h1, h2, h3, h4, h5, h6⟩, h7, h8, h9, h10⟩
+  · intro h
+    obtain ⟨⟨h1, h2, h3, h4, h5, h6⟩, h7, h8, h9, h10⟩ := h
+    exact ⟨⟨⟨⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩, h8⟩, h9⟩, h10⟩
+
+theorem sound : CertSound spec := by
+  intro s u hc
+  obtain ⟨hBox, h7, h8, h9, h10⟩ := (cert_iff s u).mp hc
+  refine ⟨?_, ?_⟩
+  · show AdmissibleActuator defaultTokamak u = true
+    exact decide_eq_true hBox
+  · intro _ d hd
+    have hd' : d.dNe ≤ 3 ∧ d.dWTh ≤ 4 ∧ d.dQ0 ≤ 2 := hd
+    obtain ⟨hd1, hd2, hd3⟩ := hd'
+    show 0 ≤ 1 * (s.ip + u.dIp) - (s.ne + u.dFuel + d.dNe) - 2 ∧
+      0 ≤ 2 * (s.ip + u.dIp) - (s.wTh + u.dHeat + d.dWTh) - 10 ∧
+      0 ≤ s.q0 - u.dIp - d.dQ0 - 100 ∧
+      0 ≤ 400 - 2 * (s.ip + u.dIp) - 200
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · omega
+    · omega
+    · omega
+    · omega
+
+theorem viable : Viable spec fallback := by
+  intro s hs
+  have hs' : 0 ≤ 1 * s.ip - s.ne - 2 ∧ 0 ≤ 2 * s.ip - s.wTh - 10 ∧ 0 ≤ s.q0 - 100 ∧ 0 ≤ 400 - 2 * s.ip - 200 := hs
+  obtain ⟨hG, hB, hQ0, hQ95⟩ := hs'
+  refine (cert_iff s (fallback s)).mpr
+    ⟨(by decide : (-15 : Int) ≤ -6 ∧ (-6 : Int) ≤ 15 ∧ (-20 : Int) ≤ -8 ∧ (-8 : Int) ≤ 20 ∧
+      (-10 : Int) ≤ -2 ∧ (-2 : Int) ≤ 10), ?_, ?_, ?_, ?_⟩
+  · show s.ne + -6 + 6 ≤ s.ip + -2
+    omega
+  · show s.wTh + -8 + 14 ≤ 2 * (s.ip + -2)
+    omega
+  · show (-2 : Int) + 102 ≤ s.q0
+    omega
+  · show s.ip + -2 ≤ 100
+    omega
+
+theorem permissive : Permissive spec fallback :=
+  ⟨⟨50, 100, 80, 150⟩, ⟨0, 0, 0⟩, (by decide : SafeEnvelope defaultTokamak ⟨50, 100, 80, 150⟩),
+    (by decide : cert ⟨50, 100, 80, 150⟩ ⟨0, 0, 0⟩ = true), ⟨0, 0, 0⟩,
+    (by decide : FormalFusion.ToraxCbfShield.ValidDisturbance defaultTokamak ⟨0, 0, 0⟩),
+    (by decide : FormalFusion.ToraxCbfShield.step ⟨50, 100, 80, 150⟩ ⟨0, 0, 0⟩ ⟨0, 0, 0⟩ ≠
+      FormalFusion.ToraxCbfShield.step ⟨50, 100, 80, 150⟩ { dFuel := -6, dHeat := -8, dIp := -2 } ⟨0, 0, 0⟩)⟩
+
+theorem certified : Certified spec fallback :=
+  ⟨sound, viable, permissive,
+    ⟨⟨0, 0, 0⟩, (by decide : FormalFusion.ToraxCbfShield.ValidDisturbance defaultTokamak ⟨0, 0, 0⟩)⟩⟩
+
+end FormalVariants.Fusion01.V000

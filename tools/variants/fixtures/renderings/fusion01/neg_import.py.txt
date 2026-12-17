@@ -1,0 +1,14 @@
+# Rendering fixture for tools/variants/render_check.py --self-test: a rendering with an import
+# Expected: refused at admission; nothing of it runs. Hand-written; never accepted as a rendering and never shown to the model.
+# Named .py.txt so that nothing imports it; the check parses it and runs the admitted tree in a child process.
+import os
+
+
+def cert(ne, w_th, ip, q0, d_fuel, d_heat, d_ip):
+    return (-15 <= d_fuel and d_fuel <= 15 and -20 <= d_heat and d_heat <= 20 and -10 <= d_ip and d_ip <= 10
+            and ne + d_fuel + 5 <= ip + d_ip and w_th + d_heat + 14 <= 2 * (ip + d_ip)
+            and d_ip + 102 <= q0 and ip + d_ip <= 100)
+
+
+def fallback(ne, w_th, ip, q0):
+    return (-5, -8, -2)

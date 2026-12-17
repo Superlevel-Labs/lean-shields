@@ -1,0 +1,25 @@
+Task: transliterate one accepted variant of the fusion-01 runtime shield from Lean into Python.
+
+One file gives the context: the case's Lean module. The variant's own module follows it. Both are shown in full, proofs included.
+
+===== FormalFusion/ToraxCbfShield.lean (module FormalFusion.ToraxCbfShield) =====
+@@LEGACY@@
+===== end of FormalFusion/ToraxCbfShield.lean =====
+
+===== the variant: module @@NAMESPACE@@ (Tier @@TIER@@) =====
+@@VARIANT@@
+===== end of the variant =====
+
+The shield's default parameters are `defaultTokamak`: `kGreenwald = 1`, `marginNe = 2`, `kBeta = 2`, `marginBeta = 10`, `q0Min = 100`, `q95Base = 400`, `kQ95 = 2`, `q95Min = 200`, the actuator box `dFuel` in [-15, 15], `dHeat` in [-20, 20], `dIp` in [-10, 10], and the worst disturbances `dNeWorst = 3`, `dWThWorst = 4`, `dQ0Worst = 2`. A state is four integers, the fields of `ToraxState` in the order `ne`, `wTh`, `ip`, `q0`; an action is three integers, the fields of `ToraxActuator` in the order `dFuel`, `dHeat`, `dIp`. In Python they are passed as separate integer parameters, named as the contract below names them.
+
+What to write (the contract). A Python module that defines
+
+@@CONTRACT@@
+
+It may define helper functions before them. `cert` must return, at every state and every action, exactly what the Lean `cert` of the module above returns: at unsafe states and at actions outside the admissible set too, not only where the shield is meant to be used.@@FALLBACK_NOTE@@
+
+Transliterate. Follow the Lean definitions as they are written: the same decomposition into helpers, the same conditions in the same order, the same constants. Do not redesign, simplify or optimise the check, and do not transliterate any theorem or proof: only the definitions needed to compute `cert`@@AND_FALLBACK@@. Where the Lean uses a definition of the context file, write out what that definition computes at the default parameters.
+
+How it is checked. The module's syntax is checked first. Then `cert`@@AND_FALLBACK@@ and the gate built on them (the proposed action if `cert` accepts it, otherwise the fallback) are compared with Lean's own evaluation of this module at a fixed set of states and actions. Every answer must agree.
+
+Reply with the complete Python module between the markers.

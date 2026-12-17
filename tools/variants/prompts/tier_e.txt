@@ -1,0 +1,36 @@
+Task: a Tier E variant of the gsai-01 runtime shield, as the module @@NAMESPACE@@.
+
+Three files give the fixed context. They are shown in full, proofs included. You may import them and use anything they declare.
+
+===== FormalCore/Shield.lean (module FormalCore.Shield) =====
+@@SHIELD@@
+===== end of FormalCore/Shield.lean =====
+
+===== FormalSafeguardedAI/SimplexShield.lean (module FormalSafeguardedAI.SimplexShield) =====
+@@SIMPLEX@@
+===== end of FormalSafeguardedAI/SimplexShield.lean =====
+
+===== FormalInstances/Gsai01.lean (module FormalInstances.Gsai01) =====
+@@GSAI01@@
+===== end of FormalInstances/Gsai01.lean =====
+
+The reference certificate is `(FormalInstances.Gsai01.spec standardWorld).cert`, which is `certificateValid standardWorld`: the shield's runtime check at its default parameters.
+
+What to write (the contract). A module whose every declaration is inside `namespace @@NAMESPACE@@`, holding at least
+
+  def cert : Int → Int → Bool
+  theorem cert_eq : ∀ s a, cert s a = (FormalInstances.Gsai01.spec standardWorld).cert s a
+
+State `cert_eq` in exactly this form; the names of its bound variables are free. `cert` may take its two arguments as binders (`def cert (x u : Int) : Bool := ...`). A Tier E variant is a different implementation of the same function: `cert` returns what the reference returns at every state and action, and `cert_eq` proves it.
+
+How it is checked. After the admission check and the build, a fixed harness that you cannot change imports your module and elaborates the lines below. In them `refSpec` is `FormalInstances.Gsai01.spec standardWorld`, and `withCert c` is `refSpec` with its `cert` replaced by `c`.
+
+@@HARNESS_BLOCK@@
+The type Lean stored for `cert_eq` must be the contract's. Then the module's axioms are checked. Last, the structure of `cert` is compared with the reference and with the variants accepted so far.
+
+What makes it a variant. Give `cert` a different structure from the reference and from every accepted variant listed below: a different decomposition of the check, not a rearrangement of the same expression. A certificate that is close in structure to the reference or to an accepted variant is refused as a duplicate. Renaming variables changes nothing. Moving the body into a helper definition changes nothing either: definitions are unfolded before the comparison. Changing only how a constant is written is too close.
+
+Accepted Tier E variants so far (their definitions; proofs are left out):
+
+@@ACCEPTED@@
+Reply with the complete module between the markers.

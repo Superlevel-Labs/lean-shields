@@ -1,0 +1,9 @@
+# Rendering fixture for tools/variants/render_check.py --self-test: the reference's certificate with another fallback
+# Expected: refused, OUTPUT_MISMATCH:executed,fallback. Hand-written; never accepted as a rendering and never shown to the model.
+# Named .py.txt so that nothing imports it; the check parses it and runs the admitted tree in a child process.
+def cert(x, u):
+    return -20 <= u and u <= 20 and (x + u - 5 - 100) * 2 >= x - 100
+
+
+def fallback(x):
+    return 6

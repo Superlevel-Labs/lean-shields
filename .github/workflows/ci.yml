@@ -1,0 +1,74 @@
+name: ci
+
+# The same checks as tools/public_check.sh, on a runner image named by its version.
+#
+# What runs from outside this repository: two actions, pinned by commit, and two release
+# archives that are compared with a sha256 written in this file before they are used. One is
+# Lean 4.34.1 from the Lean repository's release page, unpacked as it is, with no elan and no
+# installer script. The other is uv 0.13.6, through setup-uv's `checksum` input: setup-uv finds
+# the archive's address in a list of uv releases that it downloads with no hash, and takes the
+# archive from Astral's mirror of the release page or from the page itself; the archive is what
+# is compared with the hash. uv then takes the packages that uv.lock pins by hash, and a CPython
+# 3.13 that it finds on the runner or downloads; no hash for that interpreter is written here.
+# The lean job's Python is the runner image's own python3.
+#
+# Nothing is cached between runs, the checkout leaves no token in the work tree's git
+# configuration, and the token of a run can only read this repository.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean:
+    name: Lean build, pilot checks, axiom report, kernel replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Lean 4.34.1 from its release archive, compared with a sha256 before it is unpacked
+        shell: bash
+        env:
+          LEAN_ARCHIVE: lean-4.34.1-linux.tar.zst
+          LEAN_SHA256: 47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --proto-redir '=https' --tlsv1.2 --fail --silent --show-error \
+            --location --retry 3 --output "$RUNNER_TEMP/$LEAN_ARCHIVE" \
+            "https://github.com/leanprover/lean4/releases/download/v4.34.1/$LEAN_ARCHIVE"
+          echo "$LEAN_SHA256  $RUNNER_TEMP/$LEAN_ARCHIVE" | sha256sum --check --strict
+          mkdir "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/$LEAN_ARCHIVE" -C "$RUNNER_TEMP/lean" --strip-components=1
+          rm "$RUNNER_TEMP/$LEAN_ARCHIVE"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Lean-side checks (tools/public_check.sh lean)
+        run: bash tools/public_check.sh lean
+
+  python:
+    name: Generated files and tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      UV_PYTHON: "3.13"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.6"
+          checksum: "f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645"
+          enable-cache: false
+      - run: uv sync --locked
+      - name: Generated files and tests (tools/public_check.sh python)
+        run: PYTHON="uv run python" bash tools/public_check.sh python

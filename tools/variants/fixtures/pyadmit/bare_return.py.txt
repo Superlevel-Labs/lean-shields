@@ -1,0 +1,7 @@
+# Admission fixture for tools/variants/pyadmit.py --self-test: a return with no value
+# Expected: refused under rule 4. Hand-written; never accepted as a rendering, never shown to the model,
+# and never imported or run: it is named .py.txt and only parsed.
+def cert(x, u):
+    if u > 20:
+        return
+    return True

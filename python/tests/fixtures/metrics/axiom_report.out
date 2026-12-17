@@ -1,0 +1,130 @@
+library | general theorems | closed theorems | using Classical.choice
+FormalCore | 79 | 0 | 0
+FormalFusion | 18 | 12 | 0
+FormalInstances | 30 | 29 | 0
+FormalSafeguardedAI | 20 | 8 | 0
+FormalVariants | 95 | 32 | 0
+TOTAL | 242 | 81 | 0
+constants checked: 1272; constants of any kind using Classical.choice: 0
+MODULE FormalCore 0 0 0
+MODULE FormalCore.Bridge 15 0 0
+MODULE FormalCore.CertCheck 15 0 0
+MODULE FormalCore.Monitor 26 0 0
+MODULE FormalCore.Shield 12 0 0
+MODULE FormalCore.Trace 11 0 0
+MODULE FormalFusion.ToraxCbfShield 18 12 0
+MODULE FormalInstances.Bridge.Gsai01 7 3 0
+MODULE FormalInstances.Certificates.Fusion01 1 2 0
+MODULE FormalInstances.Certificates.Gsai01 1 2 0
+MODULE FormalInstances.Fusion01 11 3 0
+MODULE FormalInstances.Gsai01 7 3 0
+MODULE FormalInstances.Gsai01Monitor 3 16 0
+MODULE FormalSafeguardedAI.SimplexShield 20 8 0
+MODULE FormalVariants 0 0 0
+MODULE FormalVariants.Fusion01.Base 6 0 0
+MODULE FormalVariants.Fusion01.Calibration 10 0 0
+MODULE FormalVariants.Fusion01.Registry 0 0 0
+MODULE FormalVariants.Fusion01.Subset 1 0 0
+MODULE FormalVariants.Fusion01.V001 1 0 0
+MODULE FormalVariants.Fusion01.V002 3 0 0
+MODULE FormalVariants.Fusion01.V003 5 4 0
+MODULE FormalVariants.Fusion01.V004 14 4 0
+MODULE FormalVariants.Fusion01.V005 5 4 0
+MODULE FormalVariants.Gsai01.Base 6 0 0
+MODULE FormalVariants.Gsai01.Calibration 10 0 0
+MODULE FormalVariants.Gsai01.Registry 0 0 0
+MODULE FormalVariants.Gsai01.V001 1 0 0
+MODULE FormalVariants.Gsai01.V002 1 0 0
+MODULE FormalVariants.Gsai01.V003 1 0 0
+MODULE FormalVariants.Gsai01.V004 4 2 0
+MODULE FormalVariants.Gsai01.V004Monitor 2 2 0
+MODULE FormalVariants.Gsai01.V005 5 2 0
+MODULE FormalVariants.Gsai01.V005Monitor 2 2 0
+MODULE FormalVariants.Gsai01.V006 4 2 0
+MODULE FormalVariants.Gsai01.V006Monitor 2 2 0
+MODULE FormalVariants.Gsai01.V007 4 2 0
+MODULE FormalVariants.Gsai01.V007Monitor 2 2 0
+MODULE FormalVariants.Gsai01.V008 4 2 0
+MODULE FormalVariants.Gsai01.V008Monitor 2 2 0
+HEADLINE FormalFusion.ToraxCbfShield.torax_simplex_joint_safety module=FormalFusion.ToraxCbfShield general vars=6 insts=0 hyps=3 atoms=3 levels=-
+VAR p : TokamakParams
+VAR uProp : Nat → ToraxActuator
+VAR uFallback : ToraxState → ToraxActuator
+VAR d : Nat → ToraxDisturbance
+VAR s0 : ToraxState
+HYP hSafe0 : SafeEnvelope p s0
+HYP hDist : ∀ (t : Nat), ValidDisturbance p (d t)
+HYP hViable : ∀ (s : ToraxState), SafeEnvelope p s → jointCertValid p s (uFallback s) = true
+VAR t : Nat
+CONCL SafeEnvelope p (toraxShieldedTrajectory p uProp uFallback d s0 t) ∧ AdmissibleActuator p (toraxSimplexGate p (toraxShieldedTrajectory p uProp uFallback d s0 t) (uProp t) (uFallback (toraxShieldedTrajectory p uProp uFallback d s0 t))) = true
+AXIOMS Quot.sound,propext
+END
+HEADLINE FormalFusion.ToraxCbfShield.defaultTokamak_forward_invariance module=FormalFusion.ToraxCbfShield general vars=4 insts=0 hyps=2 atoms=2 levels=-
+VAR uProp : Nat → ToraxActuator
+VAR d : Nat → ToraxDisturbance
+VAR s0 : ToraxState
+HYP hSafe0 : SafeEnvelope defaultTokamak s0
+HYP hDist : ∀ (t : Nat), ValidDisturbance defaultTokamak (d t)
+VAR t : Nat
+CONCL SafeEnvelope defaultTokamak (toraxShieldedTrajectory defaultTokamak uProp (fun x => defaultProtectiveFallback) d s0 t)
+AXIOMS Quot.sound,propext
+END
+HEADLINE FormalInstances.Fusion01.shielded_trajectory_safe module=FormalInstances.Fusion01 general vars=6 insts=0 hyps=3 atoms=3 levels=-
+VAR p : TokamakParams
+VAR uProp : Nat → ToraxActuator
+VAR fallback : ToraxState → ToraxActuator
+VAR d : Nat → ToraxDisturbance
+VAR s0 : ToraxState
+HYP hSafe0 : SafeEnvelope p s0
+HYP hDist : ∀ (t : Nat), ValidDisturbance p (d t)
+HYP hViable : ∀ (s : ToraxState), SafeEnvelope p s → jointCertValid p s (fallback s) = true
+VAR t : Nat
+CONCL SafeEnvelope p (toraxShieldedTrajectory p uProp fallback d s0 t) ∧ AdmissibleActuator p (toraxSimplexGate p (toraxShieldedTrajectory p uProp fallback d s0 t) (uProp t) (fallback (toraxShieldedTrajectory p uProp fallback d s0 t))) = true
+AXIOMS Quot.sound,propext
+END
+HEADLINE FormalInstances.Fusion01.certified_default module=FormalInstances.Fusion01 general vars=0 insts=0 hyps=0 atoms=0 levels=-
+CONCL Certified (spec defaultTokamak) fun x => defaultProtectiveFallback
+AXIOMS Quot.sound,propext
+END
+HEADLINE FormalInstances.Certificates.Fusion01.certificate_decided module=FormalInstances.Certificates.Fusion01 closed vars=0 insts=0 hyps=0 atoms=0 levels=-
+CONCL certS0 = { ne := Int.ofNat 88, wTh := Int.ofNat 145, ip := Int.ofNat 96, q0 := Int.ofNat 215 } ∧ HoldsAt (spec defaultTokamak) certS0 certificate ∧ nextStates = certificate.states.tail
+AXIOMS propext
+END
+HEADLINE FormalSafeguardedAI.SimplexShield.shield_preserves_safe_set module=FormalSafeguardedAI.SimplexShield general vars=6 insts=0 hyps=5 atoms=5 levels=-
+VAR w : WorldParams
+VAR uProp : Nat → Int
+VAR uFallback : Int → Int
+VAR d : Nat → Int
+VAR x0 : Int
+HYP hSafe0 : Safe w x0
+HYP hAlphaHigh : w.alphaNum ≤ w.alphaDen
+HYP hAlphaDenPos : 0 < w.alphaDen
+HYP hDist : ∀ (t : Nat), d t ≤ w.dWorst
+HYP hViable : ∀ (x : Int), Safe w x → certificateValid w x (uFallback x) = true
+VAR t : Nat
+CONCL Safe w (shieldedTrajectory w uProp uFallback d x0 t)
+AXIOMS Quot.sound,propext
+END
+HEADLINE FormalInstances.Gsai01.shielded_trajectory_safe module=FormalInstances.Gsai01 general vars=6 insts=0 hyps=5 atoms=5 levels=-
+VAR w : WorldParams
+VAR uProp : Nat → Int
+VAR uFallback : Int → Int
+VAR d : Nat → Int
+VAR x0 : Int
+HYP hSafe0 : Safe w x0
+HYP hHigh : w.alphaNum ≤ w.alphaDen
+HYP hPos : 0 < w.alphaDen
+HYP hDist : ∀ (t : Nat), d t ≤ w.dWorst
+HYP hViable : ∀ (x : Int), Safe w x → certificateValid w x (uFallback x) = true
+VAR t : Nat
+CONCL Safe w (shieldedTrajectory w uProp uFallback d x0 t) ∧ AdmissibleAction w (simplexGate w (shieldedTrajectory w uProp uFallback d x0 t) (uProp t) (uFallback (shieldedTrajectory w uProp uFallback d x0 t))) = true
+AXIOMS Quot.sound,propext
+END
+HEADLINE FormalInstances.Certificates.Gsai01.certificate_decided module=FormalInstances.Certificates.Gsai01 closed vars=0 insts=0 hyps=0 atoms=0 levels=-
+CONCL certS0 = Int.ofNat 100 ∧ HoldsAt (spec standardWorld) certS0 certificate ∧ nextStates = certificate.states.tail
+AXIOMS propext
+END
+HEADLINE FormalInstances.Gsai01Monitor.early_warning module=FormalInstances.Gsai01Monitor closed vars=0 insts=0 hyps=0 atoms=0 levels=-
+CONCL EarlyWarning (spec standardWorld)
+AXIOMS Quot.sound,propext
+END

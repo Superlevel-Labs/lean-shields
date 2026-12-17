@@ -1,0 +1,9 @@
+# Admission fixture for tools/variants/pyadmit.py --self-test: a Tier E rendering that defines a fallback
+# Expected: refused under rule 3. Hand-written; never accepted as a rendering, never shown to the model,
+# and never imported or run: it is named .py.txt and only parsed.
+def cert(x, u):
+    return -20 <= u and u <= 20 and 110 <= x + 2 * u
+
+
+def fallback(x):
+    return 5

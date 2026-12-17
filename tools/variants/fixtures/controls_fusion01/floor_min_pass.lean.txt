@@ -1,0 +1,74 @@
+-- Pipeline fixture for tools/variants/generate.py selftest: a Tier P module whose certificate passes, at safe states, as little as the obligations allow.
+-- It is certified. On the H1 grid it passes one command per state, the reference's fallback; the
+-- one other command it certifies is at a state off the grid. Expected: refused at the stage
+-- `pass_floor`, which fusion-01 has, with one grid point per state passed. Before that stage
+-- existed the real accept path took this module (README, limits). It is not a result.
+-- Hand-written; never accepted as a variant and never shown to the model. Named .lean.txt so
+-- that no library builds it and the orphan scan of tools/gen_axiom_report.py does not count it.
+-- It uses the reserved id V000; the self-test substitutes the next free id.
+import FormalCore.Shield
+import FormalFusion.ToraxCbfShield
+import FormalInstances.Fusion01
+
+/-! Hand-written control: a Tier P module whose certificate passes, at safe states, as little as the obligations allow. -/
+
+namespace FormalVariants.Fusion01.V000
+
+open FormalCore.Shield
+open FormalFusion.ToraxCbfShield (ToraxState ToraxActuator ToraxDisturbance SafeEnvelope AdmissibleActuator jointCertValid defaultTokamak defaultProtectiveFallback)
+
+/-- The reference's fallback everywhere, and zero actuation at one far-off state. `Viable` forces
+    the first part and `Permissive` the second; nothing forces more. -/
+def cert (s : ToraxState) (u : ToraxActuator) : Bool :=
+  decide (u = defaultProtectiveFallback) || (decide (s = ⟨0, 0, 60, 500⟩) && decide (u = ⟨0, 0, 0⟩))
+
+def fallback : ToraxState → ToraxActuator := fun _ => defaultProtectiveFallback
+
+def spec : Spec ToraxState ToraxActuator ToraxDisturbance :=
+  { FormalInstances.Fusion01.spec defaultTokamak with cert := cert }
+
+theorem cert_cases (s : ToraxState) (u : ToraxActuator) (h : cert s u = true) :
+    u = defaultProtectiveFallback ∨ (s = ⟨0, 0, 60, 500⟩ ∧ u = ⟨0, 0, 0⟩) := by
+  unfold cert at h
+  rcases (Bool.or_eq_true _ _).mp h with h1 | h2
+  · exact Or.inl (of_decide_eq_true h1)
+  · have h3 := (Bool.and_eq_true _ _).mp h2
+    exact Or.inr ⟨of_decide_eq_true h3.1, of_decide_eq_true h3.2⟩
+
+/-- Whatever the reference certifies is admissible and, from a safe state, keeps the next state
+    safe: the reference's own soundness. -/
+theorem of_reference (s : ToraxState) (u : ToraxActuator) (h : jointCertValid defaultTokamak s u = true) :
+    AdmissibleActuator defaultTokamak u = true ∧
+      (SafeEnvelope defaultTokamak s → ∀ d : ToraxDisturbance,
+        FormalFusion.ToraxCbfShield.ValidDisturbance defaultTokamak d →
+        SafeEnvelope defaultTokamak (FormalFusion.ToraxCbfShield.step s u d)) :=
+  FormalInstances.Fusion01.spec_sound defaultTokamak s u h
+
+theorem sound : CertSound spec := by
+  intro s u hc
+  rcases cert_cases s u hc with hfb | ⟨hs, hu⟩
+  · rw [hfb]
+    refine ⟨(by decide : AdmissibleActuator defaultTokamak defaultProtectiveFallback = true), ?_⟩
+    intro hSafe d hd
+    exact (of_reference s defaultProtectiveFallback (FormalInstances.Fusion01.default_viable s hSafe)).2 hSafe d hd
+  · rw [hs, hu]
+    exact of_reference ⟨0, 0, 60, 500⟩ ⟨0, 0, 0⟩ (by decide)
+
+theorem viable : Viable spec fallback := by
+  intro s _
+  show cert s defaultProtectiveFallback = true
+  unfold cert
+  rw [decide_eq_true (rfl : defaultProtectiveFallback = defaultProtectiveFallback), Bool.true_or]
+
+theorem permissive : Permissive spec fallback :=
+  ⟨⟨0, 0, 60, 500⟩, ⟨0, 0, 0⟩, (by decide : SafeEnvelope defaultTokamak ⟨0, 0, 60, 500⟩),
+    (by decide : cert ⟨0, 0, 60, 500⟩ ⟨0, 0, 0⟩ = true), ⟨0, 0, 0⟩,
+    (by decide : FormalFusion.ToraxCbfShield.ValidDisturbance defaultTokamak ⟨0, 0, 0⟩),
+    (by decide : FormalFusion.ToraxCbfShield.step ⟨0, 0, 60, 500⟩ ⟨0, 0, 0⟩ ⟨0, 0, 0⟩ ≠
+      FormalFusion.ToraxCbfShield.step ⟨0, 0, 60, 500⟩ defaultProtectiveFallback ⟨0, 0, 0⟩)⟩
+
+theorem certified : Certified spec fallback :=
+  ⟨sound, viable, permissive,
+    ⟨⟨0, 0, 0⟩, (by decide : FormalFusion.ToraxCbfShield.ValidDisturbance defaultTokamak ⟨0, 0, 0⟩)⟩⟩
+
+end FormalVariants.Fusion01.V000

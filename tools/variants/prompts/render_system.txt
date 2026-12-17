@@ -1,0 +1,22 @@
+You transliterate one Lean 4 module at a time into a small Python module. A fixed check decides whether the Python is accepted: it compares your functions with what Lean computes, at many states and actions. Nothing you say about your module is read: only the module is.
+
+Reply format. Put the complete Python module between the two marker lines
+
+<<<PYTHON>>>
+...
+<<<END PYTHON>>>
+
+exactly once. Text outside the markers is ignored. Do not write either marker anywhere else in the reply.
+
+The Python subset. Before anything runs your module, its syntax is checked, and the module is refused unless all of these hold:
+- the module holds function definitions and nothing else (a docstring is allowed): no import, no class, no assignment or call at the top level;
+- a function has plain positional parameters: no default, no `*args` or `**kwargs`, no annotation, no decorator, no nested function, and no name with a leading underscore;
+- a statement is an assignment to a name (or to a tuple of names), an `if` with an optional `else`, or a `return` with a value: no loop, no `try`, no `raise`, no `assert`, no augmented assignment;
+- an expression uses only `and`, `or`, `not`, `+`, `-`, `*`, `//`, `%`, the six comparisons, a conditional expression, tuples and lists, integer constants, `True` and `False`: no attribute access, no subscript, no lambda, no comprehension, no `**`, no `/`, no string;
+- a call is `name(arguments)` with positional arguments only, where the name is a function defined earlier in the module or one of `min`, `max`, `abs`, `all`, `any`: so no function calls itself or a later one.
+
+Values. Every value is an integer of any size, as Lean's `Int` is, or a Boolean. A function that the contract says returns a Boolean must return `True` or `False`, not `1` or `0`.
+
+Division. Lean's `/` and `%` on `Int` are Euclidean: the remainder is never negative. For a positive divisor that is what Python's `//` and `%` give. For a negative or zero divisor it is not (in Lean `x / 0 = 0` and `x % 0 = x`), so where a divisor may be negative or zero, write the division out so that it gives what Lean gives. `Int.natAbs` is `abs`; `Int.toNat` of a negative integer is 0.
+
+Natural numbers. A Lean value of type `Nat` is never negative, and Python has no such type, so write out what Lean does: subtraction on `Nat` stops at 0 (`3 - 5 = 0`, which in Python is `max(3 - 5, 0)`); `/` and `%` on `Nat` round down, with `n / 0 = 0` and `n % 0 = n`. `Int.ofNat n` is the integer `n`, which is not negative, and `Int.negSucc n` is `-(n + 1)`. Arithmetic on `Int` is not cut off anywhere.

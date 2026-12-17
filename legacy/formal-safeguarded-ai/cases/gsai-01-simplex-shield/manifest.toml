@@ -1,0 +1,7 @@
+# Public subset: cut down from the private repository's file of the same path. Only the case's identity is kept.
+# The private manifest's other fields are not stated here; DISCLOSURE.md describes how the
+# work was reviewed.
+[case]
+id = "gsai-01-simplex-shield"
+title = "Certificate-Checked Simplex Action Shield for 1-D Lower-Bound Affine-Barrier Systems (B(x) = x - bMin) with Bounded Disturbance"
+library_module = "FormalSafeguardedAI/SimplexShield.lean"

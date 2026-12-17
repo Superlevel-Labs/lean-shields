@@ -1,0 +1,11 @@
+# LeanLint (ADR 0003): Lean's own parser over the tree, running none of its code. A Lake package of
+# its own, Init and Lean only, with no `require`: it builds without building, or trusting, the tree
+# it reads, and it stays out of the root package's libraries and so out of the axiom report.
+# python/formal_core/leanlint.py runs it; CI's lean job builds it with `lake -d tools/leanlint`.
+name = "leanlint"
+version = "0.1.0"
+defaultTargets = ["LeanLint"]
+
+[[lean_lib]]
+name = "LeanLint"
+globs = ["LeanLint", "LeanLint.+"]

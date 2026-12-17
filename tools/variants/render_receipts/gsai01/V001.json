@@ -1,0 +1,27 @@
+{
+  "accepted_at": "2026-11-10T17:29:41Z",
+  "attempt_id": "gsai01-R-V001-01",
+  "case": "gsai-01",
+  "classes": {
+    "AGREE": 6804
+  },
+  "export_sha256": "4f892ea8ace6febd4c1ce76448e397505401bfce5ab23bd2777170815d176ec9",
+  "grid": {
+    "authored_points": 4016,
+    "existing_points": 43,
+    "h1_points": 2745,
+    "points": 6804
+  },
+  "model": "claude-fable-5-1",
+  "prompt_id": "render_gsai01",
+  "prompt_sha256": "0495bc60837672aac01f0349a362df3b4acbb611cfdf65a1cfe0904153045748",
+  "provenance": "llm",
+  "rendering": "tools/variants/renderings/gsai01/v001.py",
+  "rendering_sha256": "f168cbe70accbfe2839b1933ae96584d8e808949b7ed754335d46150b81c7c17",
+  "rounds": 0,
+  "schema": "formal-variants-rendering-receipt/1",
+  "tier": "E",
+  "transcript_sha256": "730f706343c0ba72a89c2201bceda60284a27b145ec75214a9cb093a035d49f6",
+  "variant_id": "V001",
+  "variant_source_sha256": "86421df2f33c0208a2379664e47c729f93a1770844795c588082d6e4d6108f27"
+}

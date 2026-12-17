@@ -1,0 +1,23 @@
+-- Pipeline fixture for tools/variants/generate.py selftest: a Tier E module whose certificate is the reference's behind new names.
+-- Expected: refused at the stage `duplicate_h2`, at distance 0 from the reference.
+-- Hand-written; never accepted as a variant and never shown to the model. Named .lean.txt so
+-- that no library builds it and the orphan scan of tools/gen_axiom_report.py does not count it.
+-- It uses the reserved id V000; the self-test substitutes the next free id.
+import FormalCore.Shield
+import FormalFusion.ToraxCbfShield
+import FormalInstances.Fusion01
+
+/-! Hand-written negative control: the reference certificate behind a helper and new variable names. -/
+
+namespace FormalVariants.Fusion01.V000
+
+open FormalFusion.ToraxCbfShield (ToraxState ToraxActuator jointCertValid defaultTokamak)
+
+/-- The reference's check, renamed. Definitions are unfolded before the comparison. -/
+def jointCheck (plasma : ToraxState) (command : ToraxActuator) : Bool := jointCertValid defaultTokamak plasma command
+
+def cert (plasma : ToraxState) (command : ToraxActuator) : Bool := jointCheck plasma command
+
+theorem cert_eq : ∀ s a, cert s a = (FormalInstances.Fusion01.spec defaultTokamak).cert s a := fun _ _ => rfl
+
+end FormalVariants.Fusion01.V000

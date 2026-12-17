@@ -1,0 +1,58 @@
+{
+  "algorithm": "Zhang-Shasha ordered tree edit distance with unit cost for insert, delete and relabel, divided by the node count of the larger tree and rounded to 6 places (tools/variants/measures.py: h2).",
+  "case": "gsai-01",
+  "normalization": "The value of the certificate as tools/variants/VariantTerms.lean prints it: every constant outside Init, Std and Lean unfolded, beta-reduced, let values substituted, metadata dropped, projections of constructor applications reduced; binder names and universe levels not printed.",
+  "reference_nodes": 316,
+  "rewrites": [
+    {
+      "description": "an eta-expanded wrapper around certificateValid standardWorld",
+      "distance": 0.0,
+      "id": "c01",
+      "nodes": 316
+    },
+    {
+      "description": "the operands of && and of the conjunction commuted",
+      "distance": 0.544304,
+      "id": "c02",
+      "nodes": 316
+    },
+    {
+      "description": "each a <= b written as not (b < a)",
+      "distance": 0.375,
+      "id": "c03",
+      "nodes": 472
+    },
+    {
+      "description": "subterms lifted into let",
+      "distance": 0.0,
+      "id": "c04",
+      "nodes": 316
+    },
+    {
+      "description": ">= written as <= with the sides swapped",
+      "distance": 0.193038,
+      "id": "c05",
+      "nodes": 316
+    },
+    {
+      "description": "literals in place of the standardWorld fields",
+      "distance": 0.0,
+      "id": "c06",
+      "nodes": 316
+    },
+    {
+      "description": "the arithmetic re-associated: x + (u - d) for x + u - d",
+      "distance": 0.063291,
+      "id": "c07",
+      "nodes": 316
+    },
+    {
+      "description": "decide (p and q) written as decide p && decide q",
+      "distance": 0.117089,
+      "id": "c08",
+      "nodes": 288
+    }
+  ],
+  "rule": "A variant is accepted only if its H2-Lean distance to the reference certificate and to every earlier accepted variant of its tier is strictly greater than the threshold. The threshold is the largest distance of a calibration rewrite to the reference.",
+  "threshold": 0.544304
+}

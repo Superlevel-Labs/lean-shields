@@ -1,0 +1,75 @@
+# Public subset: cut down from the private repository's file of the same path. Only the blocks of fusion-01 and gsai-01 are kept;
+# each kept block is unchanged.
+#
+# Headline theorems, per case: the source of truth for docs/metrics.md (ADR 0004).
+#
+# tools/gen_axiom_report.py validates this file and generates `headlines` and `citations` in
+# tools/AxiomReport.lean from it; the report prints each headline's hypothesis inventory, and
+# tools/gen_metrics.py renders it. Each case id is the short id at the start of a manifest's
+# [case].id (legacy/*/cases/*/manifest.toml), e.g. "gsai-01".
+#
+# Per headline:
+#   name   fully qualified Lean name (the Lean report fails if it is not a theorem);
+#   role   legacy (the case's own module), instance (FormalInstances) or negative (a result
+#          showing a hypothesis or a title claim fails);
+#   scope  general (quantifies over the case's parameter record) or default (fixes the case's
+#          default parameters); omitted where the headline does neither;
+#   note   optional. A factual claim. Each note cites, in backticks, the fully qualified name of
+#          at least one theorem that proves it; the Lean report fails if a cited name is not a
+#          theorem.
+
+[[case]]
+id = "fusion-01"
+
+[[case.headline]]
+name = "FormalFusion.ToraxCbfShield.torax_simplex_joint_safety"
+role = "legacy"
+scope = "general"
+note = "`hViable` is discharged at `defaultTokamak` (`FormalFusion.ToraxCbfShield.defaultTokamak_viable`) and, with fallback `marginFallback m`, at `withDensityMargin defaultTokamak m` for 0 ≤ m ≤ 10 (`FormalInstances.Fusion01.marginFallback_viable`). `SafeEnvelope` admits negative density: a default loop stays in it through step 50 and has `ne = -2` at step 18 (`FormalFusion.ToraxCbfShield.default_loop_exits_physical_domain_at_18`)."
+
+[[case.headline]]
+name = "FormalFusion.ToraxCbfShield.defaultTokamak_forward_invariance"
+role = "legacy"
+scope = "default"
+note = "The default fallback is not viable once the disturbance bound `dNeWorst` is raised by 1 (`withDensityMargin defaultTokamak 1`): `FormalInstances.Fusion01.defaultFallback_not_viable_with_margin`. No fallback is both certified and keeps the worst-case next state in `PhysicalDomain` at every safe physical state: `FormalFusion.ToraxCbfShield.no_fallback_viable_on_safe_and_physical`."
+
+[[case.headline]]
+name = "FormalInstances.Fusion01.shielded_trajectory_safe"
+role = "instance"
+scope = "general"
+
+[[case.headline]]
+name = "FormalInstances.Fusion01.certified_default"
+role = "instance"
+scope = "default"
+
+[[case.headline]]
+name = "FormalInstances.Certificates.Fusion01.certificate_decided"
+role = "instance"
+scope = "default"
+note = "Every state the committed certificate claims is safe: `FormalInstances.Certificates.Fusion01.certificate_states_safe`."
+
+[[case]]
+id = "gsai-01"
+
+[[case.headline]]
+name = "FormalSafeguardedAI.SimplexShield.shield_preserves_safe_set"
+role = "legacy"
+scope = "general"
+note = "Among worlds satisfying `hAlphaHigh` and `hAlphaDenPos`, `hViable` is discharged only at `standardWorld`: `FormalSafeguardedAI.SimplexShield.standardWorld_viable`. The other worlds with a viability theorem each violate one of them: `FormalSafeguardedAI.SimplexShield.countermodel_alpha_gt_one`, `FormalSafeguardedAI.SimplexShield.countermodel_drop_hAlphaDenPos`. With `hAlphaDenPos`, `hViable` forces `0 ≤ w.alphaNum`: `FormalSafeguardedAI.SimplexShield.viable_forces_alpha_nonneg`."
+
+[[case.headline]]
+name = "FormalInstances.Gsai01.shielded_trajectory_safe"
+role = "instance"
+scope = "general"
+
+[[case.headline]]
+name = "FormalInstances.Certificates.Gsai01.certificate_decided"
+role = "instance"
+scope = "default"
+note = "Every state the committed certificate claims is safe: `FormalInstances.Certificates.Gsai01.certificate_states_safe`."
+
+[[case.headline]]
+name = "FormalInstances.Gsai01Monitor.early_warning"
+role = "instance"
+scope = "default"

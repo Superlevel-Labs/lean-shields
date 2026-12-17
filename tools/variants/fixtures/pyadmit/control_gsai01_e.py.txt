@@ -1,0 +1,16 @@
+# Admission fixture for tools/variants/pyadmit.py --self-test: a Tier E rendering of gsai-01 in the allowed subset
+# Expected: admitted. Hand-written; never accepted as a rendering, never shown to the model,
+# and never imported or run: it is named .py.txt and only parsed.
+"""A rendering: the reference check solved for x + 2u."""
+
+
+def in_box(u):
+    """The actuator box."""
+    return -20 <= u <= 20
+
+
+def cert(x, u):
+    if not in_box(u):
+        return False
+    slack = x + 2 * u - 110
+    return slack >= 0

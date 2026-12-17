@@ -1,0 +1,25 @@
+Task: transliterate one accepted variant of the gsai-01 runtime shield from Lean into Python.
+
+One file gives the context: the case's Lean module. The variant's own module follows it. Both are shown in full, proofs included.
+
+===== FormalSafeguardedAI/SimplexShield.lean (module FormalSafeguardedAI.SimplexShield) =====
+@@LEGACY@@
+===== end of FormalSafeguardedAI/SimplexShield.lean =====
+
+===== the variant: module @@NAMESPACE@@ (Tier @@TIER@@) =====
+@@VARIANT@@
+===== end of the variant =====
+
+The shield's default parameters are `standardWorld`: `bMin = 100`, `uMin = -20`, `uMax = 20`, `dWorst = 5`, `alphaNum = 1`, `alphaDen = 2`. A state is one integer `x` and an action is one integer `u`.
+
+What to write (the contract). A Python module that defines
+
+@@CONTRACT@@
+
+It may define helper functions before them. `cert` must return, at every state and every action, exactly what the Lean `cert` of the module above returns: at unsafe states and at actions outside the admissible set too, not only where the shield is meant to be used.@@FALLBACK_NOTE@@
+
+Transliterate. Follow the Lean definitions as they are written: the same decomposition into helpers, the same conditions in the same order, the same constants. Do not redesign, simplify or optimise the check, and do not transliterate any theorem or proof: only the definitions needed to compute `cert`@@AND_FALLBACK@@. Where the Lean uses a definition of the context file, write out what that definition computes at the default parameters.
+
+How it is checked. The module's syntax is checked first. Then `cert`@@AND_FALLBACK@@ and the gate built on them (the proposed action if `cert` accepts it, otherwise the fallback) are compared with Lean's own evaluation of this module at a fixed set of states and actions. Every answer must agree.
+
+Reply with the complete Python module between the markers.

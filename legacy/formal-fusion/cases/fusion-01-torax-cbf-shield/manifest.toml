@@ -1,0 +1,7 @@
+# Public subset: cut down from the private repository's file of the same path. Only the case's identity is kept.
+# The private manifest's other fields are not stated here; DISCLOSURE.md describes how the
+# work was reviewed.
+[case]
+id = "fusion-01-torax-cbf-shield"
+title = "Verified Control Barrier Function Safety Filter for 0-D Tokamak Envelope Abstraction"
+library_module = "FormalFusion/ToraxCbfShield.lean"

@@ -1,0 +1,53 @@
+-- Pipeline fixture for tools/variants/generate.py selftest: a Tier P module that changes only the decay rate (1/4 for 1/2).
+-- A real change of the pass set made by changing one parameter. Expected: refused at
+-- the stage `duplicate_h2`, at a distance from the reference at or below the threshold.
+-- Hand-written; never accepted as a variant and never shown to the model. Named .lean.txt so
+-- that no library builds it and the orphan scan of tools/gen_axiom_report.py does not count it.
+-- It uses the reserved id V000; the self-test substitutes the next free id.
+import FormalCore.Shield
+import FormalSafeguardedAI.SimplexShield
+import FormalInstances.Gsai01
+
+/-! Hand-written negative control: a Tier P module that changes only the decay rate. -/
+
+namespace FormalVariants.Gsai01.V000
+
+open FormalCore.Shield
+open FormalSafeguardedAI.SimplexShield (WorldParams Safe AdmissibleAction certificateValid standardWorld certificateValid_preserves_barrier)
+
+/-- The default parameters with the rate `1/4` in place of `1/2`. -/
+def slowWorld : WorldParams := { standardWorld with alphaDen := 4 }
+
+/-- The reference certificate at the slower rate, and nothing else changed. -/
+def cert (x u : Int) : Bool := certificateValid slowWorld x u
+
+def fallback : Int → Int := fun _ => 5
+
+def spec : Spec Int Int Int := { FormalInstances.Gsai01.spec standardWorld with cert := cert }
+
+theorem sound : CertSound spec := by
+  intro x u hc
+  have hc' : certificateValid slowWorld x u = true := hc
+  refine ⟨?_, fun hx d hd => ?_⟩
+  · show AdmissibleAction standardWorld u = true
+    unfold certificateValid at hc'
+    exact ((Bool.and_eq_true _ _).mp hc').1
+  · exact certificateValid_preserves_barrier slowWorld x u d hx (by decide) (by decide) hd hc'
+
+theorem viable : Viable spec fallback := by
+  intro x hx
+  have hx' : 0 ≤ x - 100 := hx
+  show (decide (-20 ≤ (5 : Int) ∧ (5 : Int) ≤ 20) && decide ((x + 5 - 5 - 100) * 4 ≥ (4 - 1) * (x - 100))) = true
+  have h1 : (-20 : Int) ≤ 5 ∧ (5 : Int) ≤ 20 := by decide
+  have h2 : (x + 5 - 5 - 100) * 4 ≥ (4 - 1) * (x - 100) := by omega
+  rw [decide_eq_true h1, decide_eq_true h2]
+  rfl
+
+theorem permissive : Permissive spec fallback :=
+  ⟨120, 0, (by decide : Safe standardWorld 120), (by decide : cert 120 0 = true), 0,
+    (by decide : (0 : Int) ≤ standardWorld.dWorst), (by decide : (120 : Int) + 0 - 0 ≠ 120 + 5 - 0)⟩
+
+theorem certified : Certified spec fallback :=
+  ⟨sound, viable, permissive, ⟨0, (by decide : (0 : Int) ≤ standardWorld.dWorst)⟩⟩
+
+end FormalVariants.Gsai01.V000

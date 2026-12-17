@@ -1,0 +1,47 @@
+-- Pipeline fixture for tools/variants/generate.py selftest: the Tier E control with many small theorems, slow to build.
+-- The self-test replaces the line `-- {PAD}` below with 1,500 theorems of the form
+--   theorem pad0001 (x u : Int) (h : 110 ≤ x + 2 * u) (hu : u ≤ 20) : 70 ≤ x := by omega
+-- and builds with a limit of 1 s (the padded module took about 7 s to elaborate on the
+-- Linux build machine, one run, 2026-11-09). Expected: refused at the stage `build` with the
+-- reason `timeout`.
+-- Hand-written; never accepted as a variant and never shown to the model. Named .lean.txt so
+-- that no library builds it and the orphan scan of tools/gen_axiom_report.py does not count it.
+-- It uses the reserved id V000; the self-test substitutes the next free id.
+import FormalCore.Shield
+import FormalSafeguardedAI.SimplexShield
+import FormalInstances.Gsai01
+
+/-! Hand-written negative control: the Tier E control, padded by the self-test. -/
+
+namespace FormalVariants.Gsai01.V000
+
+open FormalCore.Shield
+open FormalSafeguardedAI.SimplexShield (certificateValid AdmissibleAction BarrierCertCondition barrier step standardWorld)
+
+/-- The actuator box as two early exits, then the barrier condition solved for `x + 2u`. -/
+def cert (x u : Int) : Bool :=
+  if u < -20 then false
+  else if 20 < u then false
+  else decide (110 ≤ x + 2 * u)
+
+theorem cert_eq : ∀ s a, cert s a = (FormalInstances.Gsai01.spec standardWorld).cert s a := by
+  intro s a
+  show cert s a = (decide (-20 ≤ a ∧ a ≤ 20) && decide ((s + a - 5 - 100) * 2 ≥ (2 - 1) * (s - 100)))
+  unfold cert
+  by_cases h1 : a < -20
+  · have hBox : ¬ (-20 ≤ a ∧ a ≤ 20) := fun h => by omega
+    simp only [h1, ↓reduceIte, decide_eq_false hBox, Bool.false_and]
+  · by_cases h2 : 20 < a
+    · have hBox : ¬ (-20 ≤ a ∧ a ≤ 20) := fun h => by omega
+      simp only [h1, h2, ↓reduceIte, decide_eq_false hBox, Bool.false_and]
+    · have hBox : -20 ≤ a ∧ a ≤ 20 := ⟨by omega, by omega⟩
+      simp only [h1, h2, ↓reduceIte, decide_eq_true hBox, Bool.true_and]
+      by_cases h3 : 110 ≤ s + 2 * a
+      · have hB : (s + a - 5 - 100) * 2 ≥ (2 - 1) * (s - 100) := by omega
+        rw [decide_eq_true h3, decide_eq_true hB]
+      · have hB : ¬ ((s + a - 5 - 100) * 2 ≥ (2 - 1) * (s - 100)) := fun h => by omega
+        rw [decide_eq_false h3, decide_eq_false hB]
+
+-- {PAD}
+
+end FormalVariants.Gsai01.V000

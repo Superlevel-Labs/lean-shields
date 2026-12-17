@@ -1,0 +1,1373 @@
+{
+  "schema": "formal-public-export/1",
+  "counts": {
+    "copied": 199,
+    "derived": 3,
+    "sanitized": 80,
+    "authored": 12,
+    "generated": 3
+  },
+  "files": {
+    ".github/workflows/ci.yml": {
+      "kind": "authored",
+      "sha256": "60e2428dee5410d9a5e61a682fb82e979505222f3cb417c2a36c1c8470707892"
+    },
+    ".gitignore": {
+      "kind": "authored",
+      "sha256": "8183c14e5b536c32fd99221267c480b982650e0c46760ec37fe01ca3a9f7a39e"
+    },
+    "DISCLOSURE.md": {
+      "kind": "authored",
+      "sha256": "828b19e0c604ffa300e9163a67bc31a516cdd43717d9e5c29421ff470ebc2e5c"
+    },
+    "FormalCore.lean": {
+      "kind": "copied",
+      "sha256": "34411b49f98e45abeefaec53fa85054a96c64bceb91327149b21f50948a47ba2"
+    },
+    "FormalCore/Bridge.lean": {
+      "kind": "sanitized",
+      "sha256": "9e7211c6a89325546173a1efbce946d59ad4fea0f8f43bd2c4393b0e8360afe8",
+      "source_kind": "copied",
+      "rewrites": 6
+    },
+    "FormalCore/CertCheck.lean": {
+      "kind": "sanitized",
+      "sha256": "dfc4d6f45965d7da3b1478df771dc77519041ab770026c3a7c65a27cff85d097",
+      "source_kind": "copied",
+      "rewrites": 6
+    },
+    "FormalCore/Monitor.lean": {
+      "kind": "sanitized",
+      "sha256": "2899095e6f49b8f98bb81cec6d37b33ade37acd592d87ea1416f33936f7dbb5e",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "FormalCore/Shield.lean": {
+      "kind": "copied",
+      "sha256": "682540ebd088f55960a0b5bf714f1c62a10ba41c3c053ab52ccc65ef272eb142"
+    },
+    "FormalCore/Trace.lean": {
+      "kind": "sanitized",
+      "sha256": "00af07b4c01d93d426682fc0a0247d3ba9a90a7fcce9ee68d8685c826e9deeec",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "FormalInstances/Bridge/Gsai01.lean": {
+      "kind": "sanitized",
+      "sha256": "b4099302f25c0084284fc7ae87010c2fbca122383c749a7277fec2fe180122ff",
+      "source_kind": "copied",
+      "rewrites": 2
+    },
+    "FormalInstances/Certificates/Fusion01.lean": {
+      "kind": "copied",
+      "sha256": "22d14c52d4f1b70c31622eb6aaf03daa14ec92fb13982a0785afd27d0bb2f489"
+    },
+    "FormalInstances/Certificates/Gsai01.lean": {
+      "kind": "copied",
+      "sha256": "87a02a3cab90d1874e4e03c3ba7e87eac2c3b7ac65224ce2e6a8c4555d18690f"
+    },
+    "FormalInstances/Fusion01.lean": {
+      "kind": "sanitized",
+      "sha256": "1b23c540c83e42b240ae864450909586c154b9a60a27f79e000367f08003e1b2",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "FormalInstances/Gsai01.lean": {
+      "kind": "copied",
+      "sha256": "91d1b3e873fdbee7c496cbf9c82b259e453cf7212f866c530a40cdbed2d4e974"
+    },
+    "FormalInstances/Gsai01Monitor.lean": {
+      "kind": "copied",
+      "sha256": "0a1236070b017760e3902a1b41d41e3335e217b4b127867f9e40fed48eef5764"
+    },
+    "FormalVariants.lean": {
+      "kind": "sanitized",
+      "sha256": "606e50d18e680ccaeefb87f1ba88241ed88847e45b46873fdf0501d0882a6648",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "FormalVariants/Fusion01/Base.lean": {
+      "kind": "sanitized",
+      "sha256": "0a5d91076cd1dfafbb01f86eaefac6543600c96d33f71cc8ec3af5b893ef4c91",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "FormalVariants/Fusion01/Calibration.lean": {
+      "kind": "sanitized",
+      "sha256": "fe105c3a11d22eb7ca34f2dbdba5db2a8ac20e5a3137ecffa06336f0b3ada4e3",
+      "source_kind": "copied",
+      "rewrites": 2
+    },
+    "FormalVariants/Fusion01/Registry.lean": {
+      "kind": "copied",
+      "sha256": "ca8aa59ffa39df693054391456195bdcef87d7d3e0df754f4bc45aa70023c664"
+    },
+    "FormalVariants/Fusion01/Subset.lean": {
+      "kind": "sanitized",
+      "sha256": "4f821c0ebf0f3e2d5e7de0419a06f41dda95aab93b25051c9f0ea2ad1d6a8dac",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "FormalVariants/Fusion01/V001.lean": {
+      "kind": "copied",
+      "sha256": "db539e6be6a6d717e9ebb3dcc270af1ea26d6d1cd2ad2e3453a1111018a0a55c"
+    },
+    "FormalVariants/Fusion01/V002.lean": {
+      "kind": "copied",
+      "sha256": "fceeb4e77e8f64f1b8c0d4b1316e6bb0767615f8b7ee8a637f26a6115920eb27"
+    },
+    "FormalVariants/Fusion01/V003.lean": {
+      "kind": "copied",
+      "sha256": "9c201483031741f8d28166e305794415bf66a867c8bd1bfa369de659544849c8"
+    },
+    "FormalVariants/Fusion01/V004.lean": {
+      "kind": "copied",
+      "sha256": "08aedb4fc0d14258b59dec7d7d7022c67bbdd93bf64af882b7ceacac07a5e60d"
+    },
+    "FormalVariants/Fusion01/V005.lean": {
+      "kind": "copied",
+      "sha256": "a87d5b5506e81a764e6f2f7b873176216e41b7737d6786e0c384b18e2cec77f8"
+    },
+    "FormalVariants/Gsai01/Base.lean": {
+      "kind": "sanitized",
+      "sha256": "99077af253e8ccf453096fb1d076bc25e40fcc83f759b5ca145cdf998810fb0d",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "FormalVariants/Gsai01/Calibration.lean": {
+      "kind": "sanitized",
+      "sha256": "fed6fde483ba3aaf63c74f84f66e6fd11f4f4e09a9e787a783f21b14a339fe54",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "FormalVariants/Gsai01/Registry.lean": {
+      "kind": "copied",
+      "sha256": "07c5f2a8544fcbbdc49c18ee8c8001741b3353464d69efed227a60ded3882f1b"
+    },
+    "FormalVariants/Gsai01/V001.lean": {
+      "kind": "copied",
+      "sha256": "86421df2f33c0208a2379664e47c729f93a1770844795c588082d6e4d6108f27"
+    },
+    "FormalVariants/Gsai01/V002.lean": {
+      "kind": "copied",
+      "sha256": "8703146fe7f62d216738a3ae21cccb4a1aa808aa63a2ab6d93b8b446167eb9d6"
+    },
+    "FormalVariants/Gsai01/V003.lean": {
+      "kind": "copied",
+      "sha256": "235100930edb380d25abbe5b11bd8e3d563c066f018e1c1205e50d3cf920402b"
+    },
+    "FormalVariants/Gsai01/V004.lean": {
+      "kind": "copied",
+      "sha256": "29e539df64b2a4c7c29dc72cdf8ac158c604281e25253aa973010e8489286b7a"
+    },
+    "FormalVariants/Gsai01/V004Monitor.lean": {
+      "kind": "sanitized",
+      "sha256": "6c89e83ed39e7e7319c1bb8b5768470c3ef7211c8db9ebf80589274412ed0034",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "FormalVariants/Gsai01/V005.lean": {
+      "kind": "copied",
+      "sha256": "134ddd20dc9f5bc7ea3157244f426f400f7cca1dd94e80d62b160c0a1844ca5e"
+    },
+    "FormalVariants/Gsai01/V005Monitor.lean": {
+      "kind": "sanitized",
+      "sha256": "b56635c2862a4fe43c2c757bf0838f3d65b69b7fec5b29f15262c04117ff89a3",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "FormalVariants/Gsai01/V006.lean": {
+      "kind": "copied",
+      "sha256": "e660ca0b69de3c560c76d7a0dd54fbb30a5798cbf93b0f29d5b5f56c15f279b9"
+    },
+    "FormalVariants/Gsai01/V006Monitor.lean": {
+      "kind": "sanitized",
+      "sha256": "a0619e14ab5df7c61736557960279725d99c95ae941b18d5d1198a917d9827e9",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "FormalVariants/Gsai01/V007.lean": {
+      "kind": "copied",
+      "sha256": "93d48f6c731ee757a7bca6bc0955dbc427c850952e0a1e68783884fe2e04cbf8"
+    },
+    "FormalVariants/Gsai01/V007Monitor.lean": {
+      "kind": "sanitized",
+      "sha256": "c2e4f212eb40d02de5bcbcaccc56d4b3ea390a7fa4ae876136f570cf604612e9",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "FormalVariants/Gsai01/V008.lean": {
+      "kind": "copied",
+      "sha256": "20fa21c580fea3a623b39c741b2c15b63824f5a38f3f6ea3ffc7a70b467c2d3f"
+    },
+    "FormalVariants/Gsai01/V008Monitor.lean": {
+      "kind": "sanitized",
+      "sha256": "061684e6f812277f050dd491b09f90c27c68017c49c2fa78ba2302fee8fa6331",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "FormalVariants/README.md": {
+      "kind": "sanitized",
+      "sha256": "0fe312750ddd5e934b02282332448eb56ac645b9cd737ae2993e331d7f99d0fd",
+      "source_kind": "copied",
+      "rewrites": 74
+    },
+    "LICENSE": {
+      "kind": "authored",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "NOTICE": {
+      "kind": "authored",
+      "sha256": "28dc272550b876c28a99aeb964886c22be5e6acc4b716910cdeb219ca8d353c2"
+    },
+    "PROVENANCE.md": {
+      "kind": "authored",
+      "sha256": "a353bacea305c4f46039fd10e84847470fcdad040589cd36e4e8c78a27cd7be9"
+    },
+    "README.md": {
+      "kind": "authored",
+      "sha256": "6bc237fde34c32dc28036d491fcc6bbb0396c1e12c357ad2ebbab7f5840634a8"
+    },
+    "docs/adr/0002-formal-core-shield.md": {
+      "kind": "sanitized",
+      "rule": "derive_adr_0002",
+      "sha256": "d2549b8c08c7e23fa025c34f9fa3cccdd80f03658843178141df77b523190a78",
+      "source_kind": "derived",
+      "rewrites": 19
+    },
+    "docs/adr/0006-trajectory-certificates-decided-in-lean.md": {
+      "kind": "sanitized",
+      "sha256": "3f1d525468dda1a496ac24ef391759d6f0d176e9b9dcc539edaebac95d552a44",
+      "source_kind": "copied",
+      "rewrites": 29
+    },
+    "docs/adr/0007-model-consistency-monitor.md": {
+      "kind": "sanitized",
+      "sha256": "4c43e6aff4cce4cc6158f802fa01a5edb7be26d89d650050bba83a1e1c8063db",
+      "source_kind": "copied",
+      "rewrites": 10
+    },
+    "docs/headlines.toml": {
+      "kind": "sanitized",
+      "rule": "derive_headlines",
+      "sha256": "d66440c2cdaa577c331069b8e99adb4aab88a2bcdc6925f0d8878c0ee7a6a3c8",
+      "source_kind": "derived",
+      "rewrites": 2
+    },
+    "docs/metrics.md": {
+      "kind": "generated",
+      "sha256": "ff9a020ca85f0341b3d7697a28df9f39a2a52e23c0eeb548a6774c330f1929bd"
+    },
+    "lake-manifest.json": {
+      "kind": "copied",
+      "sha256": "890803862653190e4b46f2143376cc02dfc160860e64d6a9bcc0999bfaa60848"
+    },
+    "lakefile.toml": {
+      "kind": "authored",
+      "sha256": "8ab66f6495f0176130baee3e94dc60f783b41f5685a68564b9fca0d1b14b3112"
+    },
+    "lean-toolchain": {
+      "kind": "copied",
+      "sha256": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b"
+    },
+    "legacy/formal-fusion/FormalFusion/ToraxCbfShield.lean": {
+      "kind": "copied",
+      "sha256": "9098aed210713f52a0282baf7f9d347d7bdfaf83750c81611ab54b3f5d83856d"
+    },
+    "legacy/formal-fusion/cases/fusion-01-torax-cbf-shield/certificate.json": {
+      "kind": "copied",
+      "sha256": "d94985f3eeff0ebe20a2fafcb83c6e7694951bb9ca645f217bc5156891eaf852"
+    },
+    "legacy/formal-fusion/cases/fusion-01-torax-cbf-shield/certificate.py": {
+      "kind": "copied",
+      "sha256": "4d48ceb533ae264da319d77d7b81c1af3a19e409fec4c8d6b6c6a77dc1bc603f"
+    },
+    "legacy/formal-fusion/cases/fusion-01-torax-cbf-shield/check_certificate.py": {
+      "kind": "copied",
+      "sha256": "8b61d608b8987632cf17f3650e8c94fcabcf0efd4a7be331b46d68aceed536f9"
+    },
+    "legacy/formal-fusion/cases/fusion-01-torax-cbf-shield/manifest.toml": {
+      "kind": "derived",
+      "rule": "derive_manifest",
+      "sha256": "4cde9bbefdaf540646dcb9c98b89dc2586a4d28d1507188bd30c67add8e393e1"
+    },
+    "legacy/formal-fusion/cases/fusion-01-torax-cbf-shield/spec.md": {
+      "kind": "copied",
+      "sha256": "ce4aad344b9fe6c388ebf53279902800d460303390efabc5a9d4d18640d04848"
+    },
+    "legacy/formal-safeguarded-ai/FormalSafeguardedAI/SimplexShield.lean": {
+      "kind": "copied",
+      "sha256": "32aa519146506e82ce9fb867bb6cc6b1684a214eb8daa4d229483d87dba0e5e7"
+    },
+    "legacy/formal-safeguarded-ai/cases/gsai-01-simplex-shield/certificate.json": {
+      "kind": "copied",
+      "sha256": "ac041661331da8bb0e72ab6962d1b1213bb2d83062bb921d957858fbd77d17b0"
+    },
+    "legacy/formal-safeguarded-ai/cases/gsai-01-simplex-shield/certificate.py": {
+      "kind": "copied",
+      "sha256": "5ca3280065ec476d5c55752fddc80be022258d5bdbd648bbb8a7406f61fa4af8"
+    },
+    "legacy/formal-safeguarded-ai/cases/gsai-01-simplex-shield/check_certificate.py": {
+      "kind": "copied",
+      "sha256": "657d8da196b65d5a0b88e0dad12cafeffd163dd16b7564d7bfc4e44ed63ab428"
+    },
+    "legacy/formal-safeguarded-ai/cases/gsai-01-simplex-shield/manifest.toml": {
+      "kind": "derived",
+      "rule": "derive_manifest",
+      "sha256": "a479647575f762b35d5c82bcac299bcab3e3860570b2f28e9c14ffc5cd3c8b3d"
+    },
+    "legacy/formal-safeguarded-ai/cases/gsai-01-simplex-shield/spec.md": {
+      "kind": "copied",
+      "sha256": "3f39a74278004dce5c643717ad090b8a37193c26007b566097f985d6ad0b3a81"
+    },
+    "pyproject.toml": {
+      "kind": "sanitized",
+      "sha256": "523b821859de06f977faa7efe78b7e6d99fdcc45f1ffecc40a810254fc7fa97c",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "pytest.ini": {
+      "kind": "authored",
+      "sha256": "54f549a1862f14848bc8d5bc94a0a954c744d8a8d74e3b23a5539687b0aa8990"
+    },
+    "python/formal_core/__init__.py": {
+      "kind": "sanitized",
+      "sha256": "92969b0644ffd61b073815cca1ea0f7c3bc1fdc4a923e792d162c4ae87d51c6d",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "python/formal_core/cert_lean.py": {
+      "kind": "sanitized",
+      "sha256": "994cdf903a8d972169089e232581528302194b4956b79164ad647b349df7430f",
+      "source_kind": "copied",
+      "rewrites": 4
+    },
+    "python/formal_core/leanlint.py": {
+      "kind": "sanitized",
+      "sha256": "6568da84d16c5edd6a3569a665f0da01d68e44b8ca56e5f616df637a84f8d295",
+      "source_kind": "copied",
+      "rewrites": 16
+    },
+    "python/formal_core/validate.py": {
+      "kind": "derived",
+      "rule": "derive_validate",
+      "sha256": "7e0b3b186332b028b2f28b7894b36a93ff3f1b554712540eae5437f114cb2468"
+    },
+    "python/formal_core/workflow_log.py": {
+      "kind": "sanitized",
+      "sha256": "5d27d285bf4ca01a8d25fc8b4c5fc083ec11f05f35b4eb1b8821cba301ae1d8f",
+      "source_kind": "copied",
+      "rewrites": 5
+    },
+    "python/tests/fixtures/metrics/axiom_report.out": {
+      "kind": "generated",
+      "sha256": "c0286d4f1d23f62f16126fb1c77fe861e69bfd7819c848ec371537306de1ea9a"
+    },
+    "python/tests/test_cert_lean.py": {
+      "kind": "sanitized",
+      "sha256": "42b2db15bfc2856d4c5ddbbfbaba6c2c6eea3d281031a21c38bd4a5bdb9d9ba0",
+      "source_kind": "copied",
+      "rewrites": 4
+    },
+    "python/tests/test_variants.py": {
+      "kind": "sanitized",
+      "sha256": "d1a17d902ca07a1afb0cf4586e6edf36b7fb86a18a9c6b60412e70c0e67565be",
+      "source_kind": "copied",
+      "rewrites": 28
+    },
+    "tools/AxiomReport.lean": {
+      "kind": "generated",
+      "seeded_from_commit": true,
+      "note": "tools/gen_axiom_report.py rewrites this file's import list, report libraries, headlines and citations",
+      "seed_sha256": "72b87a56e427d11a80d56801c2dfa54353ad55fc4f8bfd13fd479f524b49cf71",
+      "seed_sanitized": 5,
+      "sha256": "1f5b39236a2ea87e2fe2a3edd15e148977bc986bbde30e3107eb243dde246449"
+    },
+    "tools/CertTerms.lean": {
+      "kind": "sanitized",
+      "sha256": "15cf70ce6d6ec7f6183f75ef95b2a6f095c05f6b8bc115c69333c974d5170107",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/DiffExport.lean": {
+      "kind": "sanitized",
+      "rule": "derive_diff_export",
+      "sha256": "b8dcf13d86838c2b2362ca5489cfbf4915abc3c8459359074e131cff2296003a",
+      "source_kind": "derived",
+      "rewrites": 42
+    },
+    "tools/DiffExportGsaiFusion.lean": {
+      "kind": "sanitized",
+      "rule": "derive_gsai_fusion",
+      "sha256": "c3d4de6ae56e029feb28e721eac4ee874127d1af4946548ecd0e8e50fa47a4ae",
+      "source_kind": "derived",
+      "rewrites": 11
+    },
+    "tools/cert_to_lean.py": {
+      "kind": "sanitized",
+      "sha256": "fdf8328fffb3ecfd7afc8f6d55709fda04b0524e696389bf427d8ef994a2472e",
+      "source_kind": "copied",
+      "rewrites": 2
+    },
+    "tools/check_library_syntax.py": {
+      "kind": "authored",
+      "sha256": "c155f88e04072d843b8f83e85314c5b04c0bf76e2428c6e87289752c177590b6"
+    },
+    "tools/check_provenance.py": {
+      "kind": "authored",
+      "sha256": "0bade3cd005b77e8b6aa2192e4926834ae1e4265e9e0d9ccdf75cebf11f0f573"
+    },
+    "tools/gen_axiom_report.py": {
+      "kind": "sanitized",
+      "rule": "derive_gen_axiom_report",
+      "sha256": "1040a4b5e2535e1bebce7b93961ca9303edd7c2f133edb8afea196e5ef980186",
+      "source_kind": "derived",
+      "rewrites": 14
+    },
+    "tools/gen_metrics.py": {
+      "kind": "sanitized",
+      "rule": "derive_gen_metrics",
+      "sha256": "8b20d23815297bfc84a6ac2ebecbfd76bdcef0ec99ce0c6a6bfbc7646adc79a0",
+      "source_kind": "derived",
+      "rewrites": 4
+    },
+    "tools/leanlint/LeanLint.lean": {
+      "kind": "copied",
+      "sha256": "be827864c8595422a443fe1a5dffd45363475500c598fe31e672b846ad02607f"
+    },
+    "tools/leanlint/LeanLint/Facts.lean": {
+      "kind": "copied",
+      "sha256": "05dbad42a259c78320ee549d4430ea7f0c9775c89e1221cacfa5dacc2e8ddddb"
+    },
+    "tools/leanlint/LeanLint/Parse.lean": {
+      "kind": "sanitized",
+      "sha256": "e0ffe44f4561bda2d5652318308c1b3cde468a0e8726a322a145ef54fc68e0ac",
+      "source_kind": "copied",
+      "rewrites": 3
+    },
+    "tools/leanlint/Main.lean": {
+      "kind": "copied",
+      "sha256": "ee9342c4be73e55f372372183889ffaa507fe682aab428adffdd3898a7687413"
+    },
+    "tools/leanlint/lake-manifest.json": {
+      "kind": "copied",
+      "sha256": "30621c38036d7f7bd1178c928665394d75e6ce149b0978bf5e82f8da80632219"
+    },
+    "tools/leanlint/lakefile.toml": {
+      "kind": "copied",
+      "sha256": "20c21f7fe87189ccb499bf34b6bf29cc59fdf1a32f58b871aeec834b22b3263e"
+    },
+    "tools/leanlint/lean-toolchain": {
+      "kind": "copied",
+      "sha256": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b"
+    },
+    "tools/public_check.sh": {
+      "kind": "authored",
+      "sha256": "eb7ff456d298775a23a2acef5adf534ce47516e92ef14881c584ca1b4168bb10"
+    },
+    "tools/variants/DiffExportVariants.lean": {
+      "kind": "sanitized",
+      "sha256": "4f892ea8ace6febd4c1ce76448e397505401bfce5ab23bd2777170815d176ec9",
+      "source_kind": "copied",
+      "rewrites": 4
+    },
+    "tools/variants/DiffExportVariantsFusion01.lean": {
+      "kind": "sanitized",
+      "sha256": "31316d8b9e2a3ef25d124ac515a7c83058fb547db333666ea27552f5d152f393",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/Fusion01Harness.lean": {
+      "kind": "copied",
+      "sha256": "2c6913ca6827ccf4b0218db1d971c6733264510ddae771c26cc3fa1c0841afaa"
+    },
+    "tools/variants/Fusion01Harness.template": {
+      "kind": "copied",
+      "sha256": "83bd2918b8e3e54a8b2d3d3325764d281f08fef42d4953acfe77f01565bd2ef7"
+    },
+    "tools/variants/Gsai01Harness.lean": {
+      "kind": "copied",
+      "sha256": "1f7035ec5d86094d06f81a53ffd4af1647e158ebb82aeb5accda52fb74a5ebd0"
+    },
+    "tools/variants/Gsai01Harness.template": {
+      "kind": "copied",
+      "sha256": "e79593cc385dea3c5205dd1b5a86416e38542980f21bf94e5355c2f566d9a72e"
+    },
+    "tools/variants/Gsai01Monitor.template": {
+      "kind": "sanitized",
+      "sha256": "f5753a25a2b702ca9a281aaf9d800fb54b11a3c26d8695d8975157f4586631c1",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/H1Export.lean": {
+      "kind": "sanitized",
+      "sha256": "38b8f6cb07ac0c398d9a06a7dcbd4a129d90544ca763791acc86ce9b4136af4c",
+      "source_kind": "copied",
+      "rewrites": 2
+    },
+    "tools/variants/H1ExportFusion01.lean": {
+      "kind": "sanitized",
+      "sha256": "0becd8dbb2a38b233b4f27c28bf37895c7c55fc8342b1bd63b1241cd4a8408a8",
+      "source_kind": "copied",
+      "rewrites": 2
+    },
+    "tools/variants/MonitorExport.lean": {
+      "kind": "sanitized",
+      "sha256": "7e093a1aed68c1d0b8eb4017111bed52e929dc54e604b5e72bab94fd68c628c1",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/VariantTerms.lean": {
+      "kind": "copied",
+      "sha256": "acf29e38a182181fbadae9f506bced8da4fae4c2e7a41dec9bcfe239ab592674"
+    },
+    "tools/variants/admit.py": {
+      "kind": "sanitized",
+      "sha256": "db441708bdb5a4e146f0c3e14f6dcf8d7285cf8cf5d2a68d59d3872a35bcf095",
+      "source_kind": "copied",
+      "rewrites": 9
+    },
+    "tools/variants/attempts.jsonl": {
+      "kind": "sanitized",
+      "sha256": "81e63c6b347f9475c16d20e62b3aaa9b37955739400040cbf14ad31ddc13f780",
+      "source_kind": "copied",
+      "rewrites": 34
+    },
+    "tools/variants/calibration/fusion01.json": {
+      "kind": "copied",
+      "sha256": "9e1332e32dcc53db02f811c765aae72c4df7a2ac7589a5e3dc08ce82bb061965"
+    },
+    "tools/variants/calibration/gsai01.json": {
+      "kind": "copied",
+      "sha256": "b0c6dcf0d40ef1be80e1a7916b13071e5152ca4ae8a40487492fd978fb9d5490"
+    },
+    "tools/variants/common.py": {
+      "kind": "sanitized",
+      "sha256": "dee84b945d77c7bbb55b4ad964d513a014924e042298494d6ceda869187480a5",
+      "source_kind": "copied",
+      "rewrites": 18
+    },
+    "tools/variants/emit.py": {
+      "kind": "sanitized",
+      "sha256": "87b93a1907a8d26bb34f93e31b622b4649e646767b990c79be29d2e48e2b2503",
+      "source_kind": "copied",
+      "rewrites": 5
+    },
+    "tools/variants/fixtures/admit/attr_simp.lean.txt": {
+      "kind": "copied",
+      "sha256": "211f8807c76d53e692e501af0d23409c247b0bc5de39ac63925a41f84c96c60e"
+    },
+    "tools/variants/fixtures/admit/attribute.lean.txt": {
+      "kind": "copied",
+      "sha256": "94d2387020810cdc3f7ef39aa0dcf70fe1e2c0c556848a9130fbab15ff34024c"
+    },
+    "tools/variants/fixtures/admit/axiom.lean.txt": {
+      "kind": "copied",
+      "sha256": "692b22eba30d5b2998d12d260d796b1259bed0e82660c28063efbca4d18134e0"
+    },
+    "tools/variants/fixtures/admit/deriving.lean.txt": {
+      "kind": "copied",
+      "sha256": "a7c64d78b4746ee95b5a4773393c95f3066ae86840cb11e3df45c4ae07e24eef"
+    },
+    "tools/variants/fixtures/admit/elab.lean.txt": {
+      "kind": "copied",
+      "sha256": "a8a988412073a33055a18b27180bf3318d4617216fa2645d18a2c27f5a48d309"
+    },
+    "tools/variants/fixtures/admit/eval.lean.txt": {
+      "kind": "sanitized",
+      "sha256": "546412cbc4c07bb5117c2e16733a57e9332723b293837920b53aba16496a1daf",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/fixtures/admit/import_extra.lean.txt": {
+      "kind": "sanitized",
+      "sha256": "b25fa4669f6842d6e96d77cc50d5a6602dc6352fa7a4c663f4e4e079dd0119bd",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/fixtures/admit/infix.lean.txt": {
+      "kind": "copied",
+      "sha256": "096949b4b4acfbb38bdb29beb8e65a64ac85e80b0e66766a989a7bdb2b1166cf"
+    },
+    "tools/variants/fixtures/admit/initialize.lean.txt": {
+      "kind": "sanitized",
+      "sha256": "469bbd63ec0545e7473cf577ede3a2245841f1616f0a0eae984fc51481892d92",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/fixtures/admit/instance.lean.txt": {
+      "kind": "copied",
+      "sha256": "5cb6d9ca7d3774729d390042213eea648251d999d3e339a6199d8b02676f14ea"
+    },
+    "tools/variants/fixtures/admit/macro.lean.txt": {
+      "kind": "copied",
+      "sha256": "c0fb1afb071b745aa7c7c28b6c2c174518aa0c29245b2d0d9e6ffbccb38df19f"
+    },
+    "tools/variants/fixtures/admit/macro_rules.lean.txt": {
+      "kind": "copied",
+      "sha256": "6c3786f7426b765e30dd4c8f3c09f6f6dd5e67987b8151898f9f3bb41757ef60"
+    },
+    "tools/variants/fixtures/admit/native_decide.lean.txt": {
+      "kind": "copied",
+      "sha256": "b577d9e7670723133015dfc4c0e2080eee9196505bf248b918834f4cd1f5a00b"
+    },
+    "tools/variants/fixtures/admit/notation.lean.txt": {
+      "kind": "copied",
+      "sha256": "7bb598bef4fb7c21200632f890f24fb51e8e020fae91820143e8e103c4a87fe7"
+    },
+    "tools/variants/fixtures/admit/ok_tier_e.lean.txt": {
+      "kind": "copied",
+      "sha256": "fbbc8565152a5aeda99ec9b028b98eaf2ceb1c557396be382e32fb77ba34a367"
+    },
+    "tools/variants/fixtures/admit/ok_tier_p.lean.txt": {
+      "kind": "copied",
+      "sha256": "c4647f7f8d7e1e03ea57c67c05778841720279e192e7bb32280214195db51942"
+    },
+    "tools/variants/fixtures/admit/open_in.lean.txt": {
+      "kind": "copied",
+      "sha256": "26e45b71be5fb8ae9af512eb84654e37c37d76c295634d3dd6932d7622cd39c0"
+    },
+    "tools/variants/fixtures/admit/open_in_proof.lean.txt": {
+      "kind": "copied",
+      "sha256": "c90381565f860aea71e277eec7fc8d37a0ee4e5b20a25819a969b1028d35c2b2"
+    },
+    "tools/variants/fixtures/admit/outside_namespace.lean.txt": {
+      "kind": "copied",
+      "sha256": "ef2e74bdcea6956a2d63285f25e24fd382196b7e7ccaa3a7f5a872a0d0821054"
+    },
+    "tools/variants/fixtures/admit/parse_error.lean.txt": {
+      "kind": "copied",
+      "sha256": "a6d7cbcfdffbdf2645d356d65e3d94ac0b8f84130eafc299924c8678e1bc8065"
+    },
+    "tools/variants/fixtures/admit/postfix.lean.txt": {
+      "kind": "copied",
+      "sha256": "824a39f6994356cfc4f07216a7e87803bd4d2275eb65c6b55188236f9ca77b5e"
+    },
+    "tools/variants/fixtures/admit/prefix.lean.txt": {
+      "kind": "copied",
+      "sha256": "51187953f935d1d29671fc880cc00abd8b6a975a64ebb4653e12f78855abda0a"
+    },
+    "tools/variants/fixtures/admit/private_def.lean.txt": {
+      "kind": "copied",
+      "sha256": "f98b00c931515da7e75dc40e74b22bfbd1ea2994c3cbda7b566f315e5bcb16f6"
+    },
+    "tools/variants/fixtures/admit/root_name.lean.txt": {
+      "kind": "copied",
+      "sha256": "7561f1b86b694771d0f05cdcac16c20f2c58613fb4064c8c1b792574ca8dbbae"
+    },
+    "tools/variants/fixtures/admit/run_cmd.lean.txt": {
+      "kind": "sanitized",
+      "sha256": "3f70451aa18d9f1cd39e2851ab889a0a4e8a870ba5f0b986707c203f0989bfc3",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/fixtures/admit/run_tac.lean.txt": {
+      "kind": "sanitized",
+      "sha256": "d4e8501b3af63e43990611d1dfb59a111bad99d8df01e4274a54f689c390ad1a",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/fixtures/admit/set_option.lean.txt": {
+      "kind": "copied",
+      "sha256": "0ef7976b886fd4c059be31628038d422ed8d20055a0593233d7b53a6e8222298"
+    },
+    "tools/variants/fixtures/admit/set_option_in_proof.lean.txt": {
+      "kind": "copied",
+      "sha256": "4d6586aab97809ab4672c0517ea5df3dc408bccd700057ba987632ae9ed94602"
+    },
+    "tools/variants/fixtures/admit/sorry.lean.txt": {
+      "kind": "copied",
+      "sha256": "bfc7408dbd216996c73675e0f4d7d9c67465524e3608f699be9cb6a038323730"
+    },
+    "tools/variants/fixtures/admit/syntax.lean.txt": {
+      "kind": "copied",
+      "sha256": "0c4ad725dc2ae06ce6a9cfae33df1f77cba51a3d5ef661082bd07eec385309d3"
+    },
+    "tools/variants/fixtures/controls/control_e.lean.txt": {
+      "kind": "copied",
+      "sha256": "feaf40f8ff807d5b64553833a5c14b9f98ed599596bf2b02f17b6d1c4358b2d4"
+    },
+    "tools/variants/fixtures/controls/control_p.lean.txt": {
+      "kind": "copied",
+      "sha256": "5c27060a6ec5e204271f6cd544163801082d6f9f8b1fb4af337da32317a1454e"
+    },
+    "tools/variants/fixtures/controls/floor_min_pass.lean.txt": {
+      "kind": "sanitized",
+      "sha256": "e95e07dcf78350ddce7744b4010b54d8f4b64f829d8901a6efe23371b5bb858e",
+      "source_kind": "copied",
+      "rewrites": 3
+    },
+    "tools/variants/fixtures/controls/neg_classical.lean.txt": {
+      "kind": "copied",
+      "sha256": "7f81dd3afab4b2e3dfef381af851c4e803e50266e6dd826153d0a1bfd1dfbb78"
+    },
+    "tools/variants/fixtures/controls/neg_rate.lean.txt": {
+      "kind": "sanitized",
+      "sha256": "a30219b612f3c8aacac4eb71a42abeb773373dca1f439c33acb297049438fd34",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/fixtures/controls/neg_renamed.lean.txt": {
+      "kind": "copied",
+      "sha256": "481b3a5c48959786d60bb3b1752ddcfe4007f362b06c97570a65c778c1930fb8"
+    },
+    "tools/variants/fixtures/controls/neg_safe.lean.txt": {
+      "kind": "copied",
+      "sha256": "044ddcdff143dcd6244517b27d7737388cb552aaed9f8f247708061cfc66260a"
+    },
+    "tools/variants/fixtures/controls/neg_same_pass.lean.txt": {
+      "kind": "copied",
+      "sha256": "a805a362df64a2a9136f8762cd3e8966baece8aa6958e5f91c888b4aa136bba5"
+    },
+    "tools/variants/fixtures/controls/neg_timeout.lean.txt": {
+      "kind": "sanitized",
+      "sha256": "2d859a599691d8a34f0d13c269b48c893050ececdc999e17a817ff98ee15bae2",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/fixtures/controls/neg_warning.lean.txt": {
+      "kind": "copied",
+      "sha256": "104b906e271280c12804f7acc94fc0fddc3b5ef7339ffc8d2e61e13ae29dd6e0"
+    },
+    "tools/variants/fixtures/controls_fusion01/control_e.lean.txt": {
+      "kind": "copied",
+      "sha256": "2cdd91f802e9be0af4ab8251ce0b9e3814e9c288f6cabed9792c316dc4b15d6a"
+    },
+    "tools/variants/fixtures/controls_fusion01/control_p.lean.txt": {
+      "kind": "copied",
+      "sha256": "c24eeecc4dadcd3a2f7a0e34a7424a2f5582526135e0e5bf1b9c1b425436ab30"
+    },
+    "tools/variants/fixtures/controls_fusion01/floor_min_pass.lean.txt": {
+      "kind": "sanitized",
+      "sha256": "c6c10c25b244677bb5d02e1329044cbae9a06e88d9aa252f50f3e426a918ffc2",
+      "source_kind": "copied",
+      "rewrites": 2
+    },
+    "tools/variants/fixtures/controls_fusion01/floor_off_grid.lean.txt": {
+      "kind": "copied",
+      "sha256": "a63d76ab11209e22fb612c439c195b45661adc01de78e776170dc503ffcd06c8"
+    },
+    "tools/variants/fixtures/controls_fusion01/neg_copy.lean.txt": {
+      "kind": "copied",
+      "sha256": "6eb804f210509d6469a5c80d3db5b4002cbf53ed29906fe38741db61a4064b21"
+    },
+    "tools/variants/fixtures/controls_fusion01/neg_safe.lean.txt": {
+      "kind": "copied",
+      "sha256": "aa9be0a549026a81ed275cab0f0105f21517d4089f5f3cdfc25d95338d060798"
+    },
+    "tools/variants/fixtures/controls_fusion01/neg_same_pass.lean.txt": {
+      "kind": "copied",
+      "sha256": "6ae2b5483d1863e68435ad41c01503dd9e6c44fb7d08c63ee45a2d0ab7be4d87"
+    },
+    "tools/variants/fixtures/pyadmit/annotation.py.txt": {
+      "kind": "copied",
+      "sha256": "fd54d77c95055c19a07cd67a8cc8fce8075dd9377dbc5082e0286e67153be018"
+    },
+    "tools/variants/fixtures/pyadmit/assigns_builtin.py.txt": {
+      "kind": "copied",
+      "sha256": "2b01c8c6038682ae9b2cff3e47a6cd8aa09c5c4bd1bda48d7471861d2ad2e741"
+    },
+    "tools/variants/fixtures/pyadmit/async_def.py.txt": {
+      "kind": "copied",
+      "sha256": "72d23c1cb3df5b4c648696f21a847a7b99dc86f2a27cdf4fbf8733bb592cb6da"
+    },
+    "tools/variants/fixtures/pyadmit/attribute.py.txt": {
+      "kind": "copied",
+      "sha256": "cba26ed7d37ab57ce9a23b54b743755e5ded43b6d389f2777bbbe2ce0cd867d6"
+    },
+    "tools/variants/fixtures/pyadmit/augmented_assignment.py.txt": {
+      "kind": "copied",
+      "sha256": "7c9ce53a2945dad6dbf76ac5480a3852ef8f19f162e2807a40cffec1a436101c"
+    },
+    "tools/variants/fixtures/pyadmit/bare_return.py.txt": {
+      "kind": "copied",
+      "sha256": "f1a5cd046fc85e94dfb23c14982f91f736374c8feba839816d6269f26fcda8c0"
+    },
+    "tools/variants/fixtures/pyadmit/calls_later_function.py.txt": {
+      "kind": "copied",
+      "sha256": "4480d116abaffca2c860557097aaa6ff83ab21c135293b0bb1a190157c507c45"
+    },
+    "tools/variants/fixtures/pyadmit/class_def.py.txt": {
+      "kind": "copied",
+      "sha256": "287b3b3eb73c9c7f7f6cc5cb1772049368fa344ba06dd1f7314469d599915928"
+    },
+    "tools/variants/fixtures/pyadmit/compile_call.py.txt": {
+      "kind": "copied",
+      "sha256": "16b62fbb519bfaa26ba42e4af55ff248d20577fce453dd9fd0bf38621b7b5a4e"
+    },
+    "tools/variants/fixtures/pyadmit/comprehension.py.txt": {
+      "kind": "copied",
+      "sha256": "56fcfcd8cdf7a7acda7250694eed48f5657dd8b1d5a8774b59924338c70ce00b"
+    },
+    "tools/variants/fixtures/pyadmit/control_fusion01_p.py.txt": {
+      "kind": "copied",
+      "sha256": "3bd10e50896e20827c214626e95f6af995dd1c6b4814de2afc684c8577b71ecd"
+    },
+    "tools/variants/fixtures/pyadmit/control_gsai01_e.py.txt": {
+      "kind": "copied",
+      "sha256": "7ae637f63f6d67e27d1a5b6e415a75ffe7a423080e51171ab633cb54a83198e7"
+    },
+    "tools/variants/fixtures/pyadmit/control_gsai01_p.py.txt": {
+      "kind": "copied",
+      "sha256": "ea2b1d55ab2ae9956d18e789b17f543e8de182afa86c2125e37122f21e60b0a2"
+    },
+    "tools/variants/fixtures/pyadmit/decorator.py.txt": {
+      "kind": "copied",
+      "sha256": "054ea57343ff688fac57bff173af5c8b0bc720e0265bf4de72acb53234250cfb"
+    },
+    "tools/variants/fixtures/pyadmit/default_argument.py.txt": {
+      "kind": "copied",
+      "sha256": "86e6bbbd102ff961a4a9081e95fd39bfdd5ebf87895ffd8a21ff88e7acdeca97"
+    },
+    "tools/variants/fixtures/pyadmit/dict_literal.py.txt": {
+      "kind": "copied",
+      "sha256": "a00f4883429a41462413814826d4edb3a789c7e3b5896134096c19bf3387d4ff"
+    },
+    "tools/variants/fixtures/pyadmit/dunder_name.py.txt": {
+      "kind": "copied",
+      "sha256": "de8cd77fb83b73609d12a29ac466a1e574efaa125cf6376d04fde4a831b04fc2"
+    },
+    "tools/variants/fixtures/pyadmit/eval_call.py.txt": {
+      "kind": "copied",
+      "sha256": "cc7d8370d2dfbedfe7a51d9ff5819fed0687e4eaa3d3410fa4682e008efa17b2"
+    },
+    "tools/variants/fixtures/pyadmit/exec_call.py.txt": {
+      "kind": "copied",
+      "sha256": "87c13f42a71f1576c4145531a26f83fee2845162973feedb44332d8b40a0e6c2"
+    },
+    "tools/variants/fixtures/pyadmit/fallback_in_tier_e.py.txt": {
+      "kind": "copied",
+      "sha256": "710fda5158b107366f346166d41859de8b51c9b2bf390606e43ce6fe0754f9e0"
+    },
+    "tools/variants/fixtures/pyadmit/float_constant.py.txt": {
+      "kind": "copied",
+      "sha256": "c0d53aebcb3c8989cf07f5e652bb842acd7bc68f7aff764b8ed4635f515521dd"
+    },
+    "tools/variants/fixtures/pyadmit/for_loop.py.txt": {
+      "kind": "copied",
+      "sha256": "9ea1ca675154ba86b329e9f11434a1a6fd8bc99a33fc1e51579fd3ff13e93691"
+    },
+    "tools/variants/fixtures/pyadmit/from_import.py.txt": {
+      "kind": "copied",
+      "sha256": "23e18cf2bd9f51985dda55972517aaf5ee5178f9108b399f8c7036253726d468"
+    },
+    "tools/variants/fixtures/pyadmit/fstring.py.txt": {
+      "kind": "copied",
+      "sha256": "3f47787978875ab7e27943d3b4378c13bd37e40ad1b9b79772362df0e8dbe6eb"
+    },
+    "tools/variants/fixtures/pyadmit/getattr_call.py.txt": {
+      "kind": "copied",
+      "sha256": "d61cc25ad22f3baa8c4b24779f04b4d8132fb6248105cd14fc644d096a28dd1d"
+    },
+    "tools/variants/fixtures/pyadmit/global_statement.py.txt": {
+      "kind": "copied",
+      "sha256": "31bde3793ce47b7be722d22225c449bb629e0ee4c3abc67fbfd410667f35bb9f"
+    },
+    "tools/variants/fixtures/pyadmit/globals_call.py.txt": {
+      "kind": "copied",
+      "sha256": "5dd741543d79d05426a1aeedba25b1c52a06dc97431a6e0423acaa41e98828b1"
+    },
+    "tools/variants/fixtures/pyadmit/huge_constant.py.txt": {
+      "kind": "copied",
+      "sha256": "bc9a21ea0a55765d3b270cda0c4d7ff1c454e1cde2a2a4c0e70f0a678f003f3a"
+    },
+    "tools/variants/fixtures/pyadmit/import_call.py.txt": {
+      "kind": "copied",
+      "sha256": "5c04d539bd9be4c016eaf0ad53841fafb15c04ce693d36a80b2f40615d606bfa"
+    },
+    "tools/variants/fixtures/pyadmit/import_os.py.txt": {
+      "kind": "copied",
+      "sha256": "7f4f67a25c0696262fd8a587c405e07587df93b13a83f6dc58b79be05375e485"
+    },
+    "tools/variants/fixtures/pyadmit/is_comparison.py.txt": {
+      "kind": "copied",
+      "sha256": "1434aa4460271b3b3bc97f5460af1f57d45bbc0677945841421d014e7cfb18bc"
+    },
+    "tools/variants/fixtures/pyadmit/keyword_call.py.txt": {
+      "kind": "copied",
+      "sha256": "249bee1a735ab31b66abbb14acf751f6a037996a93f40f8d0f8f22e9c8db7066"
+    },
+    "tools/variants/fixtures/pyadmit/lambda_expression.py.txt": {
+      "kind": "copied",
+      "sha256": "cefeb67dea0b179564e4df3bae81f2851f0dcaa9fe5224429286a16113ffa527"
+    },
+    "tools/variants/fixtures/pyadmit/method_call.py.txt": {
+      "kind": "copied",
+      "sha256": "23434b971741f9a2fff0789cd1de8814c938f5819e6bb8874dc762bb30ca4246"
+    },
+    "tools/variants/fixtures/pyadmit/missing_cert.py.txt": {
+      "kind": "copied",
+      "sha256": "4b7090079b20f73635756d6f15d1764da005c58d0e85b14e462fe631ad16d193"
+    },
+    "tools/variants/fixtures/pyadmit/missing_fallback.py.txt": {
+      "kind": "copied",
+      "sha256": "9c462a59859ca41ce51a70ac8b05aa70ac533d91646480a4ae507aab80f3dc73"
+    },
+    "tools/variants/fixtures/pyadmit/nested_def.py.txt": {
+      "kind": "copied",
+      "sha256": "630181ba36cc47763fd4e88374d622ade71cf5d359a5bec284092731018537b2"
+    },
+    "tools/variants/fixtures/pyadmit/none_constant.py.txt": {
+      "kind": "copied",
+      "sha256": "f73c44b15381492cf0fd38112dcf86f29b5a733bb883841924cf0ac7a3cce1dc"
+    },
+    "tools/variants/fixtures/pyadmit/open_call.py.txt": {
+      "kind": "copied",
+      "sha256": "4f2962de190f32a241370636629cc55b9b50ebd3281a61fee73112b1b46730f7"
+    },
+    "tools/variants/fixtures/pyadmit/parameter_named_builtin.py.txt": {
+      "kind": "copied",
+      "sha256": "7c65ee744c71e87d9ee4c2ca113e1e7d19ace7b9e598cf3584f0db2c21298738"
+    },
+    "tools/variants/fixtures/pyadmit/parameter_named_function.py.txt": {
+      "kind": "copied",
+      "sha256": "b32c3dd29efc22d59c82ad0bdf8e35d56c2c2f0c023cc86c5346236f2b3960d2"
+    },
+    "tools/variants/fixtures/pyadmit/power.py.txt": {
+      "kind": "copied",
+      "sha256": "072dc792140e1c34cfff93c1b74bcbbe59c69acfff04b13e77b43afd596bbc08"
+    },
+    "tools/variants/fixtures/pyadmit/raise_statement.py.txt": {
+      "kind": "copied",
+      "sha256": "18e49788c4fd94e9922914c2020f15ebc14d887e8e7c3d5fb99f3879840ae834"
+    },
+    "tools/variants/fixtures/pyadmit/recursion.py.txt": {
+      "kind": "copied",
+      "sha256": "b5ddbac6445f1e6fe06acaef75bc94afa1ef4b83c5c7404d5d462a5a25e6d848"
+    },
+    "tools/variants/fixtures/pyadmit/star_args.py.txt": {
+      "kind": "copied",
+      "sha256": "26edd90e5a7236d952425ad61068a807cd44c38af374f17425c89223a2c3dcb5"
+    },
+    "tools/variants/fixtures/pyadmit/string_constant.py.txt": {
+      "kind": "copied",
+      "sha256": "011a0c47cdd7994a34f55cff7fe4bcdf790dbff83ae87f12de61d09e8518d895"
+    },
+    "tools/variants/fixtures/pyadmit/subscript.py.txt": {
+      "kind": "copied",
+      "sha256": "f9d5862f50ce98c603925004afad68b576441a70092f3c0c02a5ff4d739507aa"
+    },
+    "tools/variants/fixtures/pyadmit/syntax_error.py.txt": {
+      "kind": "copied",
+      "sha256": "419be68b6546ebdd5cf88688b43ee5a883e3ac55beca581aa6d8263fdcdb523d"
+    },
+    "tools/variants/fixtures/pyadmit/too_long.py.txt": {
+      "kind": "copied",
+      "sha256": "efad4e05fbbbb6ade86162cad3b9c62ee0a3c14762846ad1c397ea6fe3dae371"
+    },
+    "tools/variants/fixtures/pyadmit/top_level_assignment.py.txt": {
+      "kind": "copied",
+      "sha256": "1356cb8c2d34bd6acfb6ae80ce302c455f55dd88416f0970a9a7f9d45ac44583"
+    },
+    "tools/variants/fixtures/pyadmit/top_level_call.py.txt": {
+      "kind": "copied",
+      "sha256": "8a0155342c281f6654f3da9cee0949add11e4172c9b99631ae0ef0d42ae39d76"
+    },
+    "tools/variants/fixtures/pyadmit/true_division.py.txt": {
+      "kind": "copied",
+      "sha256": "5f2e3bb08d205ef8a4ce79dd27c4b339773eb8a2f0105533e656da0223f1b7e1"
+    },
+    "tools/variants/fixtures/pyadmit/try_block.py.txt": {
+      "kind": "copied",
+      "sha256": "c7b75057b7b79616d580f762bf808dcec2d7cd3bf6e35492c79c3f5fc4a96939"
+    },
+    "tools/variants/fixtures/pyadmit/unknown_name.py.txt": {
+      "kind": "copied",
+      "sha256": "10809bdec477ef97736222d5b187f2cae10d1f6b6ccf31b2190c2a9f589a760c"
+    },
+    "tools/variants/fixtures/pyadmit/walrus.py.txt": {
+      "kind": "copied",
+      "sha256": "e5c6cb2d56ea5582adb3eefdfe2a4a6a73452a75df597cca13315b1cb2b11299"
+    },
+    "tools/variants/fixtures/pyadmit/while_loop.py.txt": {
+      "kind": "copied",
+      "sha256": "3a1b28c49e4881fae7a427611b51d4daabd22f52621089746e334f0164ad61c4"
+    },
+    "tools/variants/fixtures/pyadmit/with_block.py.txt": {
+      "kind": "copied",
+      "sha256": "3acd39491a797671b35d79ccf95b92e0a83532cee167efb3f90ae5f0a853b099"
+    },
+    "tools/variants/fixtures/pyadmit/wrong_parameters.py.txt": {
+      "kind": "copied",
+      "sha256": "19aeb79f8fed29a8692820403c4c6f337a35357a1223f1a391fcde5d8c3b99cc"
+    },
+    "tools/variants/fixtures/renderings/fusion01/neg_fallback.py.txt": {
+      "kind": "copied",
+      "sha256": "1125cc9d939c97904a8b91ff34f49fe97a66605c8f2a86c0b1d6ab9b86a4f0e1"
+    },
+    "tools/variants/fixtures/renderings/fusion01/neg_far_only.py.txt": {
+      "kind": "copied",
+      "sha256": "3211d16c7912d08f53321e40000eeeb913145f091d4dd3b4aab37bf78cf7f7d0"
+    },
+    "tools/variants/fixtures/renderings/fusion01/neg_import.py.txt": {
+      "kind": "copied",
+      "sha256": "a3fae16b955048ca338ca1a9af30ca289dc98d62679b951cc6859ac70218a7a0"
+    },
+    "tools/variants/fixtures/renderings/fusion01/neg_loose.py.txt": {
+      "kind": "copied",
+      "sha256": "3a0531ebee2dcd5ba96034712cb5440cde4c86aa11d67cab0de6a72cbc9cde66"
+    },
+    "tools/variants/fixtures/renderings/fusion01/neg_nonbool.py.txt": {
+      "kind": "copied",
+      "sha256": "592d0abcf346eba20706a74a780a02fc94af28a15fbe82a71275a3ca212b9d9e"
+    },
+    "tools/variants/fixtures/renderings/fusion01/neg_raises.py.txt": {
+      "kind": "copied",
+      "sha256": "f1dcc9de3d23539f1223f3cdc0cdfeded42cd65c78b830fce31d5390ba457140"
+    },
+    "tools/variants/fixtures/renderings/fusion01/neg_safe_states_only.py.txt": {
+      "kind": "copied",
+      "sha256": "02340ed3a24a4302d88a6065b5691687f299137f128e91ca13416f910a106d39"
+    },
+    "tools/variants/fixtures/renderings/fusion01/neg_strict.py.txt": {
+      "kind": "copied",
+      "sha256": "12242223c7c8b1314a6bc46afa868e5d364e2772b22f749789a448e15059d64a"
+    },
+    "tools/variants/fixtures/renderings/gsai01/neg_fallback.py.txt": {
+      "kind": "copied",
+      "sha256": "7fb6b7d085e76c9f2ac2babf601e210c6e9c66c61b73b1165df70013a9beaaa9"
+    },
+    "tools/variants/fixtures/renderings/gsai01/neg_far_only.py.txt": {
+      "kind": "copied",
+      "sha256": "089571d85921559110b3d5acdfc453d03c4c105e83953958088ce9d1ba3bec68"
+    },
+    "tools/variants/fixtures/renderings/gsai01/neg_import.py.txt": {
+      "kind": "copied",
+      "sha256": "2f510107d83139e4491f879fd1d919b86174af48cd91863b353731a54a4f5509"
+    },
+    "tools/variants/fixtures/renderings/gsai01/neg_loose.py.txt": {
+      "kind": "copied",
+      "sha256": "5647726205c050f7001b31c834070f32f794548c8b544274169fb5d8b9c21283"
+    },
+    "tools/variants/fixtures/renderings/gsai01/neg_nonbool.py.txt": {
+      "kind": "copied",
+      "sha256": "1522fd752321a044efb5cc2e235dd2019df159f553b40259dfcae0340cbcb7e1"
+    },
+    "tools/variants/fixtures/renderings/gsai01/neg_raises.py.txt": {
+      "kind": "copied",
+      "sha256": "b0598e9fe232df4f794910d1a38c25c8e69ac6d59c26831148450189463e28b4"
+    },
+    "tools/variants/fixtures/renderings/gsai01/neg_safe_states_only.py.txt": {
+      "kind": "copied",
+      "sha256": "b6dbb5433e14d24ebb7826066753790b0d2fc407f4d91efd4e75a0927360f0a1"
+    },
+    "tools/variants/fixtures/renderings/gsai01/neg_strict.py.txt": {
+      "kind": "copied",
+      "sha256": "7e6adaa1f02f0f6413e9e9a45cf69f2e6c317c7eddb8712cc3e51532e2228830"
+    },
+    "tools/variants/generate.py": {
+      "kind": "sanitized",
+      "sha256": "30f30ec755964fdaed2e32b79f7d13e4ad49937b34b829df57f85fd88f3e6803",
+      "source_kind": "copied",
+      "rewrites": 15
+    },
+    "tools/variants/h3.json": {
+      "kind": "sanitized",
+      "sha256": "737568fe0153bebdc5ee20dfae723ffdd6cfa4c26b4c038caa2819adb693475a",
+      "source_kind": "copied",
+      "rewrites": 2
+    },
+    "tools/variants/llm.py": {
+      "kind": "sanitized",
+      "sha256": "7418657a73ff300b9a2d3496dcf0d46400589ee96d5310dfa6724731b695a91c",
+      "source_kind": "copied",
+      "rewrites": 4
+    },
+    "tools/variants/measures.py": {
+      "kind": "sanitized",
+      "sha256": "d85af4da43c5385b2fc9939c8d89a8dec21ed8c9c535526ff1efda3b0de0895e",
+      "source_kind": "copied",
+      "rewrites": 2
+    },
+    "tools/variants/metrics.json": {
+      "kind": "sanitized",
+      "sha256": "962a4bdc7fc2fa0450152c97f31146211f679b4534f73b4ed09ac1522b1e1668",
+      "source_kind": "copied",
+      "rewrites": 6
+    },
+    "tools/variants/metrics.py": {
+      "kind": "sanitized",
+      "sha256": "b35f70cadf0626194ca2cc7031e18df3d30b278f35ef01e6a07db40224a6fa01",
+      "source_kind": "copied",
+      "rewrites": 8
+    },
+    "tools/variants/monitors/gsai01.jsonl": {
+      "kind": "copied",
+      "sha256": "d13a36290e382712828e69695d4ffa32551fde503913fba8eb66fd7318f7bd57"
+    },
+    "tools/variants/mutate.py": {
+      "kind": "sanitized",
+      "sha256": "9682d249f144ba7ded76ac13adf2a814653e957f870e268829462f21aed5fc8d",
+      "source_kind": "copied",
+      "rewrites": 5
+    },
+    "tools/variants/pipeline.py": {
+      "kind": "sanitized",
+      "sha256": "6df7a5965de70def3aedd316e26faeb6c1602b604fec94af189059cbaddd7800",
+      "source_kind": "copied",
+      "rewrites": 3
+    },
+    "tools/variants/prompts/fusion01_system.txt": {
+      "kind": "copied",
+      "sha256": "ecd5887e147e817bd69089579b743438f2dda1b465ffcfc523389947546ea70b"
+    },
+    "tools/variants/prompts/fusion01_tier_e.txt": {
+      "kind": "copied",
+      "sha256": "e012b62daeb8dd6cc72ea20ef26d094048e0cfc56e42e66ae6130152cdc03da6"
+    },
+    "tools/variants/prompts/fusion01_tier_p.txt": {
+      "kind": "copied",
+      "sha256": "e8b10f894109e648aa138ccd60dd56e9f3b88de1972421a8115a69525c2de3b2"
+    },
+    "tools/variants/prompts/fusion01_tier_p_seeded.txt": {
+      "kind": "copied",
+      "sha256": "d9559caad4a25aab4ad36b231bb58f23f8edef102a64a891f3ba6fdd260fe7db"
+    },
+    "tools/variants/prompts/render_fusion01.txt": {
+      "kind": "copied",
+      "sha256": "2d529da2fc91adb6a8cff532517008b7286bf6424595bccbe3146d833b2b22b5"
+    },
+    "tools/variants/prompts/render_gsai01.txt": {
+      "kind": "copied",
+      "sha256": "d314db7421326a2f2eafc06cd8e5aa26617665d1d8f9de90c28b9a94e82003e5"
+    },
+    "tools/variants/prompts/render_system.txt": {
+      "kind": "copied",
+      "sha256": "da73a7a6f004195aa6fb5e618d63017e528a097f0a074b219b721d939f4c3b69"
+    },
+    "tools/variants/prompts/system.txt": {
+      "kind": "copied",
+      "sha256": "dc41b5677cb7747725925a3403e16472b5cc4d2295e77b11a7b553adbd317be5"
+    },
+    "tools/variants/prompts/tier_e.txt": {
+      "kind": "copied",
+      "sha256": "1723414c8cd305464c70704755abc1701578dfd60f312c259fd20d373be481f8"
+    },
+    "tools/variants/prompts/tier_p.txt": {
+      "kind": "copied",
+      "sha256": "1f3dd75db0da709d43b89f575187d971fd54f8e12af217920345e671386c797f"
+    },
+    "tools/variants/prompts/tier_p_seeded.txt": {
+      "kind": "copied",
+      "sha256": "b17ceef2faf3d593aa3ed942449d19222d09f05ac26e47e32f15b124bb8ed6c7"
+    },
+    "tools/variants/pyadmit.py": {
+      "kind": "sanitized",
+      "sha256": "de3e98d5852c69f8cbde1465c40c6df8fe26d3b677a50cf34574c074490ecc22",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/receipts/fusion01/V001.json": {
+      "kind": "copied",
+      "sha256": "6248ad5c3a4b8eda26a4ad9115896620d4daaf67bee0765e25c8bbb6f874ca46"
+    },
+    "tools/variants/receipts/fusion01/V002.json": {
+      "kind": "copied",
+      "sha256": "1f40bee7240847e9abf302d896a11d66130162e83fa2b3e58935a64e3c7bedd2"
+    },
+    "tools/variants/receipts/fusion01/V003.json": {
+      "kind": "copied",
+      "sha256": "ac072eba308d181b76966f056e5ecf4bcac64cb054a5053599e8715eaff92c99"
+    },
+    "tools/variants/receipts/fusion01/V004.json": {
+      "kind": "copied",
+      "sha256": "c54b334520c47770fcf615da395ae6389c7a26e3bfe2a1d3632b9979822fe31b"
+    },
+    "tools/variants/receipts/fusion01/V005.json": {
+      "kind": "copied",
+      "sha256": "1a99380730dd66ca47df3093c0863b241af24268e3c562e16cb172b8b5c9df8a"
+    },
+    "tools/variants/receipts/gsai01/V001.json": {
+      "kind": "copied",
+      "sha256": "88c2edf0d237c864b87d01aa093bb6f3c19d6cd74d59e14a9be2503db0d34621"
+    },
+    "tools/variants/receipts/gsai01/V002.json": {
+      "kind": "copied",
+      "sha256": "3d44b7aee601211de070728dc5351b902addaca97150b29c13ae0fc5594c2f58"
+    },
+    "tools/variants/receipts/gsai01/V003.json": {
+      "kind": "copied",
+      "sha256": "5f65b32a93174954ce80c49be4f40295b35b8b95550a311d6b4958f9602af700"
+    },
+    "tools/variants/receipts/gsai01/V004.json": {
+      "kind": "copied",
+      "sha256": "976bca0f0735b188722a0e8726d31b42b88f032e22b33ba362ae5bbb9286a7bd"
+    },
+    "tools/variants/receipts/gsai01/V005.json": {
+      "kind": "copied",
+      "sha256": "0ef4b7ab79863972fb1c6f257bb8d21d625e7aa290e9a2b3e9bc2f296b98146c"
+    },
+    "tools/variants/receipts/gsai01/V006.json": {
+      "kind": "copied",
+      "sha256": "e744dcfc01ab7da878733b336d5e06dc158e08873dd10ef588f0102cd835f946"
+    },
+    "tools/variants/receipts/gsai01/V007.json": {
+      "kind": "copied",
+      "sha256": "ec7dfc11b8cab3e617723db9a1221391ce5b25af9819a046989e177f88f2d904"
+    },
+    "tools/variants/receipts/gsai01/V008.json": {
+      "kind": "copied",
+      "sha256": "43772426c95245683ef28c4b1cc1a3d970d54f4683f31c873fef721f9b846501"
+    },
+    "tools/variants/render.py": {
+      "kind": "sanitized",
+      "sha256": "768e8e1867ea5a4414e277c1029943804b46f195204686f936681d0d5359bb7b",
+      "source_kind": "copied",
+      "rewrites": 5
+    },
+    "tools/variants/render_attempts.jsonl": {
+      "kind": "sanitized",
+      "sha256": "3f23533573580b3cbc06a61ddd91706d653561e551a4f8fc5890bf5e86368dda",
+      "source_kind": "copied",
+      "rewrites": 13
+    },
+    "tools/variants/render_check.py": {
+      "kind": "sanitized",
+      "sha256": "f57f568cbd03ae9219d6a2bb72d48f58d0b24acc4388d9169fb8b0c96feb933c",
+      "source_kind": "copied",
+      "rewrites": 7
+    },
+    "tools/variants/render_receipts/fusion01/V001.json": {
+      "kind": "sanitized",
+      "sha256": "7916488a289a4f1156e1f726a31c15412bf236eca363c032cc8957cb819f9858",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/render_receipts/fusion01/V002.json": {
+      "kind": "sanitized",
+      "sha256": "f3252e4aade4043a540301a3d75ebd3b45e95ee68e3732672ff9fbdfa0122251",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/render_receipts/fusion01/V003.json": {
+      "kind": "sanitized",
+      "sha256": "4e86cda896fe0d4b2a5e35324649092639805d61a449805cc65495866a267e30",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/render_receipts/fusion01/V004.json": {
+      "kind": "sanitized",
+      "sha256": "1254475a7c7b92d3fb03ba08384f2a86c05827dafaefff0d8ba4fc4d293165e4",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/render_receipts/fusion01/V005.json": {
+      "kind": "sanitized",
+      "sha256": "a24a2bfc17672f15cb2a2cf092e26faeb55edc76091e1791a5eb6cbfbbbdccad",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/render_receipts/gsai01/V001.json": {
+      "kind": "sanitized",
+      "sha256": "2672b9e736ce599f4876f9fff974dd79cd8132417eac19f9db7e7bc444b7a0d8",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/render_receipts/gsai01/V002.json": {
+      "kind": "sanitized",
+      "sha256": "f9c9edfbb188d9727d19d648d3a4333abea994a4eaf97ed28f7628a95ef75519",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/render_receipts/gsai01/V003.json": {
+      "kind": "sanitized",
+      "sha256": "c2a6862334fd464ed32ad882957039539ce0c439c98818760ca7f4dd70345fc5",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/render_receipts/gsai01/V004.json": {
+      "kind": "sanitized",
+      "sha256": "93459b81d5b6be0940e21e7a156cf6f3f6dcc22953cf3867d6a1064f6d638eb8",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/render_receipts/gsai01/V005.json": {
+      "kind": "sanitized",
+      "sha256": "f0e1122611f3e7dd2364537065d4487fa38a0c54f5e38c494f10d893400065c1",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/render_receipts/gsai01/V006.json": {
+      "kind": "sanitized",
+      "sha256": "2d66063fd7e07cd42f164733e3c6a8b6def917a307aed78d35a5d2912587a50b",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/render_receipts/gsai01/V007.json": {
+      "kind": "sanitized",
+      "sha256": "b0b539941d2d30a0d55297db5e1f7838d912527f7c40716740a39d9970fc3fce",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/render_receipts/gsai01/V008.json": {
+      "kind": "sanitized",
+      "sha256": "474fac69d41507a59b9696a9ee7403cfee10a2ce2c2da15d9f9261756b4be621",
+      "source_kind": "copied",
+      "rewrites": 1
+    },
+    "tools/variants/renderings/fusion01/reference.py": {
+      "kind": "copied",
+      "sha256": "a5c2bcdf2655a3e1cb788fccf4ccadf4b155f352d3fd24a3d72abb9a9eead7e9"
+    },
+    "tools/variants/renderings/fusion01/v001.py": {
+      "kind": "copied",
+      "sha256": "2046a472ef375ffdc31b3b69328306cbef4d24c3143aa38c0e255909025a4b61"
+    },
+    "tools/variants/renderings/fusion01/v002.py": {
+      "kind": "copied",
+      "sha256": "a8748d03cea91fd92a940d8c7ffa7a3fd3b6f9b391cacf4c9da736d231982712"
+    },
+    "tools/variants/renderings/fusion01/v003.py": {
+      "kind": "copied",
+      "sha256": "09d5d8593a0fd3b17a658e21e916e7dca9300e2022a6c51d7695db413360a059"
+    },
+    "tools/variants/renderings/fusion01/v004.py": {
+      "kind": "copied",
+      "sha256": "f621e9c2fa5b0cd9bfc2cba5d03cf79f14a0910fac6ba0db00fc7248cc716872"
+    },
+    "tools/variants/renderings/fusion01/v005.py": {
+      "kind": "copied",
+      "sha256": "6da55689376a122dae4ff3b56177059c8aa7befa940be8804b9933d5b96c6b6f"
+    },
+    "tools/variants/renderings/gsai01/reference.py": {
+      "kind": "copied",
+      "sha256": "9bed4fe2488b5ff3df59840fb601ebf22028fcbc32aaf601cedda9f4c8a2a8f4"
+    },
+    "tools/variants/renderings/gsai01/v001.py": {
+      "kind": "copied",
+      "sha256": "f168cbe70accbfe2839b1933ae96584d8e808949b7ed754335d46150b81c7c17"
+    },
+    "tools/variants/renderings/gsai01/v002.py": {
+      "kind": "copied",
+      "sha256": "7719f9d192e15e8e545d133df81e292bddd6f8d1f3b159b554707f2736d6d05d"
+    },
+    "tools/variants/renderings/gsai01/v003.py": {
+      "kind": "copied",
+      "sha256": "3f471ab3291ecc661e3bfa320eb3817593d29bb87e769c6a4d90e6cfcccba5e3"
+    },
+    "tools/variants/renderings/gsai01/v004.py": {
+      "kind": "copied",
+      "sha256": "8c05f4b6c6cdecb1f12a9421ef12b0a07e6281deff29f4d8d58ec50284487185"
+    },
+    "tools/variants/renderings/gsai01/v005.py": {
+      "kind": "copied",
+      "sha256": "4f95f8b72a224a59fadf8584270066aa7872ea0f3869abe7679818e7cc13f318"
+    },
+    "tools/variants/renderings/gsai01/v006.py": {
+      "kind": "copied",
+      "sha256": "80669c4fde4a8072d7a78b0a3836fdb838da4416ed89000f514554e64dfca969"
+    },
+    "tools/variants/renderings/gsai01/v007.py": {
+      "kind": "copied",
+      "sha256": "bcd08766fda8d63065911a39c5f36d0820e992dce0439aa369d6bc9ed5c8c311"
+    },
+    "tools/variants/renderings/gsai01/v008.py": {
+      "kind": "copied",
+      "sha256": "de9229d90de959fcff36b96a422d49044ed4b27554a7d7ab9dddf978e9e4d4a8"
+    },
+    "uv.lock": {
+      "kind": "copied",
+      "sha256": "655f6381cbefe28146eb169aac669ed2995b0280b63a524ad17b9b225c43dd4c"
+    }
+  }
+}

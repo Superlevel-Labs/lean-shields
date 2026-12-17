@@ -1,0 +1,44 @@
+# The public subset of a private repository (PROVENANCE.md). Paths are the private tree's, kept so
+# that the paths the pilot's logs and receipts record still name files here; that is why the two
+# case libraries sit under legacy/. The package name is the private one, as lake-manifest.json has
+# it.
+name = "formal"
+version = "0.1.0"
+defaultTargets = ["FormalCore", "FormalInstances", "FormalVariants", "FormalSafeguardedAI", "FormalFusion"]
+
+# The generic Simplex shield. Init and Std only; it imports no case.
+[[lean_lib]]
+name = "FormalCore"
+globs = ["FormalCore", "FormalCore.+"]
+
+# Variants of a case's runtime check that a language model wrote, each accepted only by the kernel
+# and fixed checks, with a small authored base (FormalVariants/README.md).
+[[lean_lib]]
+name = "FormalVariants"
+globs = ["FormalVariants", "FormalVariants.+"]
+
+# The two cases as instances of FormalCore.Shield, their decided certificates, and gsai-01's
+# monitor pilot and sensor-reading discharge. The private library has more modules; these are
+# listed as roots because its root module, which imports all of them, is not in this tree.
+[[lean_lib]]
+name = "FormalInstances"
+roots = [
+  "FormalInstances.Gsai01",
+  "FormalInstances.Gsai01Monitor",
+  "FormalInstances.Bridge.Gsai01",
+  "FormalInstances.Fusion01",
+  "FormalInstances.Certificates.Gsai01",
+  "FormalInstances.Certificates.Fusion01",
+]
+
+# gsai-01's own module. One module of the private library of this name.
+[[lean_lib]]
+name = "FormalSafeguardedAI"
+srcDir = "legacy/formal-safeguarded-ai"
+roots = ["FormalSafeguardedAI.SimplexShield"]
+
+# fusion-01's own module. One module of the private library of this name.
+[[lean_lib]]
+name = "FormalFusion"
+srcDir = "legacy/formal-fusion"
+roots = ["FormalFusion.ToraxCbfShield"]

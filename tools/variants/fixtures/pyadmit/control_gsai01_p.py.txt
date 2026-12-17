@@ -1,0 +1,10 @@
+# Admission fixture for tools/variants/pyadmit.py --self-test: a Tier P rendering of gsai-01 with a fallback
+# Expected: admitted. Hand-written; never accepted as a rendering, never shown to the model,
+# and never imported or run: it is named .py.txt and only parsed.
+def cert(x, u):
+    lo, hi = -20, min(20, (x - 100) // 2)
+    return lo <= u and u <= hi and (True if x >= 100 else False)
+
+
+def fallback(x):
+    return 5

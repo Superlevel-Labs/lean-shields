@@ -1,0 +1,8 @@
+# Admission fixture for tools/variants/pyadmit.py --self-test: an assignment at the top level
+# Expected: refused under rule 1. Hand-written; never accepted as a rendering, never shown to the model,
+# and never imported or run: it is named .py.txt and only parsed.
+LIMIT = 20
+
+
+def cert(x, u):
+    return -20 <= u and u <= 20 and 110 <= x + 2 * u

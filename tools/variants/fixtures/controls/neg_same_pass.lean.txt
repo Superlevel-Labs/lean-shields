@@ -1,0 +1,70 @@
+-- Pipeline fixture for tools/variants/generate.py selftest: a Tier P module with different code and the reference's pass set.
+-- Expected: refused at the stage `h1_zero`.
+-- Hand-written; never accepted as a variant and never shown to the model. Named .lean.txt so
+-- that no library builds it and the orphan scan of tools/gen_axiom_report.py does not count it.
+-- It uses the reserved id V000; the self-test substitutes the next free id.
+import FormalCore.Shield
+import FormalSafeguardedAI.SimplexShield
+import FormalInstances.Gsai01
+
+/-! Hand-written negative control: a Tier P module with new code and the reference's pass set. -/
+
+namespace FormalVariants.Gsai01.V000
+
+open FormalCore.Shield
+open FormalSafeguardedAI.SimplexShield (Safe AdmissibleAction standardWorld)
+
+/-- The reference's condition solved for `x + 2u`, behind two early exits: different code, the
+    same answers. -/
+def cert (x u : Int) : Bool :=
+  if u < -20 then false
+  else if 20 < u then false
+  else decide (110 ≤ x + 2 * u)
+
+def fallback : Int → Int := fun _ => 5
+
+def spec : Spec Int Int Int := { FormalInstances.Gsai01.spec standardWorld with cert := cert }
+
+theorem cert_bounds (x u : Int) (h : cert x u = true) : -20 ≤ u ∧ u ≤ 20 ∧ 110 ≤ x + 2 * u := by
+  unfold cert at h
+  by_cases h1 : u < -20
+  · simp only [h1, ↓reduceIte] at h
+    exact absurd h (by decide)
+  · by_cases h2 : 20 < u
+    · simp only [h1, h2, ↓reduceIte] at h
+      exact absurd h (by decide)
+    · simp only [h1, h2, ↓reduceIte] at h
+      have h3 := of_decide_eq_true h
+      refine ⟨by omega, by omega, h3⟩
+
+theorem sound : CertSound spec := by
+  intro x u hc
+  have hb := cert_bounds x u hc
+  refine ⟨?_, ?_⟩
+  · show AdmissibleAction standardWorld u = true
+    exact decide_eq_true (show (-20 : Int) ≤ u ∧ u ≤ 20 from ⟨hb.1, hb.2.1⟩)
+  · intro hx d hd
+    have hx' : 0 ≤ x - 100 := hx
+    have hd' : d ≤ 5 := hd
+    have h3 := hb.2.2
+    show 0 ≤ x + u - d - 100
+    omega
+
+theorem viable : Viable spec fallback := by
+  intro x hx
+  have hx' : 0 ≤ x - 100 := hx
+  show cert x 5 = true
+  unfold cert
+  have h1 : ¬ ((5 : Int) < -20) := by decide
+  have h2 : ¬ ((20 : Int) < 5) := by decide
+  have h3 : 110 ≤ x + 2 * 5 := by omega
+  simp only [h1, h2, ↓reduceIte, decide_eq_true h3]
+
+theorem permissive : Permissive spec fallback :=
+  ⟨110, 0, (by decide : Safe standardWorld 110), (by decide : cert 110 0 = true), 0,
+    (by decide : (0 : Int) ≤ standardWorld.dWorst), (by decide : (110 : Int) + 0 - 0 ≠ 110 + 5 - 0)⟩
+
+theorem certified : Certified spec fallback :=
+  ⟨sound, viable, permissive, ⟨0, (by decide : (0 : Int) ≤ standardWorld.dWorst)⟩⟩
+
+end FormalVariants.Gsai01.V000

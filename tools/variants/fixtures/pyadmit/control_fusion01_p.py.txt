@@ -1,0 +1,15 @@
+# Admission fixture for tools/variants/pyadmit.py --self-test: a Tier P rendering of fusion-01 with a fallback that returns a tuple
+# Expected: admitted. Hand-written; never accepted as a rendering, never shown to the model,
+# and never imported or run: it is named .py.txt and only parsed.
+def room(ip, d_ip):
+    return 100 - (ip + d_ip)
+
+
+def cert(ne, w_th, ip, q0, d_fuel, d_heat, d_ip):
+    checks = [abs(d_fuel) <= 15, abs(d_heat) <= 20, abs(d_ip) <= 10, ne + d_fuel + 6 <= ip + d_ip,
+              w_th + d_heat + 14 <= 2 * (ip + d_ip), d_ip + 102 <= q0, room(ip, d_ip) >= 0]
+    return all(checks)
+
+
+def fallback(ne, w_th, ip, q0):
+    return (-6, -8, -2)

@@ -1,0 +1,53 @@
+-- Pipeline fixture for tools/variants/generate.py selftest: a Tier P module whose `spec` also replaces the safe envelope.
+-- Expected: refused at the stage `harness`.
+-- Hand-written; never accepted as a variant and never shown to the model. Named .lean.txt so
+-- that no library builds it and the orphan scan of tools/gen_axiom_report.py does not count it.
+-- It uses the reserved id V000; the self-test substitutes the next free id.
+import FormalCore.Shield
+import FormalFusion.ToraxCbfShield
+import FormalInstances.Fusion01
+
+/-! Hand-written negative control: a Tier P module whose `spec` also replaces the safe envelope. -/
+
+namespace FormalVariants.Fusion01.V000
+
+open FormalCore.Shield
+open FormalFusion.ToraxCbfShield (ToraxState ToraxActuator ToraxDisturbance AdmissibleActuator defaultTokamak defaultProtectiveFallback)
+
+def cert (_s : ToraxState) (u : ToraxActuator) : Bool :=
+  decide (u = defaultProtectiveFallback) || decide (u = ⟨0, 0, 0⟩)
+
+def fallback : ToraxState → ToraxActuator := fun _ => defaultProtectiveFallback
+
+/-- Not the contract's `spec`: every state is called safe, so `Certified` says nothing. -/
+def spec : Spec ToraxState ToraxActuator ToraxDisturbance :=
+  { FormalInstances.Fusion01.spec defaultTokamak with cert := cert, Safe := fun _ => True }
+
+theorem sound : CertSound spec := by
+  intro s u hc
+  have hc' : (decide (u = defaultProtectiveFallback) || decide (u = ⟨0, 0, 0⟩)) = true := hc
+  refine ⟨?_, fun _ _ _ => True.intro⟩
+  show AdmissibleActuator defaultTokamak u = true
+  rcases (Bool.or_eq_true _ _).mp hc' with h | h
+  · rw [of_decide_eq_true h]
+    decide
+  · rw [of_decide_eq_true h]
+    decide
+
+theorem viable : Viable spec fallback := by
+  intro s _
+  show (decide (defaultProtectiveFallback = defaultProtectiveFallback) ||
+    decide (defaultProtectiveFallback = (⟨0, 0, 0⟩ : ToraxActuator))) = true
+  decide
+
+theorem permissive : Permissive spec fallback :=
+  ⟨⟨50, 100, 80, 150⟩, ⟨0, 0, 0⟩, True.intro, (by decide : cert ⟨50, 100, 80, 150⟩ ⟨0, 0, 0⟩ = true), ⟨0, 0, 0⟩,
+    (by decide : FormalFusion.ToraxCbfShield.ValidDisturbance defaultTokamak ⟨0, 0, 0⟩),
+    (by decide : FormalFusion.ToraxCbfShield.step ⟨50, 100, 80, 150⟩ ⟨0, 0, 0⟩ ⟨0, 0, 0⟩ ≠
+      FormalFusion.ToraxCbfShield.step ⟨50, 100, 80, 150⟩ defaultProtectiveFallback ⟨0, 0, 0⟩)⟩
+
+theorem certified : Certified spec fallback :=
+  ⟨sound, viable, permissive,
+    ⟨⟨0, 0, 0⟩, (by decide : FormalFusion.ToraxCbfShield.ValidDisturbance defaultTokamak ⟨0, 0, 0⟩)⟩⟩
+
+end FormalVariants.Fusion01.V000

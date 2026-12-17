@@ -1,0 +1,68 @@
+-- Pipeline fixture for tools/variants/generate.py selftest: a Tier E variant of fusion-01.
+-- Expected: every stage passes in a dry run.
+-- Hand-written; never accepted as a variant and never shown to the model. Named .lean.txt so
+-- that no library builds it and the orphan scan of tools/gen_axiom_report.py does not count it.
+-- It uses the reserved id V000; the self-test substitutes the next free id.
+import FormalCore.Shield
+import FormalFusion.ToraxCbfShield
+import FormalInstances.Fusion01
+
+/-! Hand-written control: a Tier E variant of fusion-01. -/
+
+namespace FormalVariants.Fusion01.V000
+
+open FormalCore.Shield
+open FormalFusion.ToraxCbfShield (ToraxState ToraxActuator defaultTokamak)
+
+/-- Ten separate checks joined by `&&`: the six sides of the actuator box, then the four barrier
+    conditions at the worst-case next state, each solved to one inequality. -/
+def cert (s : ToraxState) (u : ToraxActuator) : Bool :=
+  decide (-15 ≤ u.dFuel) && decide (u.dFuel ≤ 15) && decide (-20 ≤ u.dHeat) && decide (u.dHeat ≤ 20) &&
+  decide (-10 ≤ u.dIp) && decide (u.dIp ≤ 10) &&
+  decide (s.ne + u.dFuel + 5 ≤ s.ip + u.dIp) && decide (s.wTh + u.dHeat + 14 ≤ 2 * (s.ip + u.dIp)) &&
+  decide (u.dIp + 102 ≤ s.q0) && decide (s.ip + u.dIp ≤ 100)
+
+/-- What the reference certificate decides, with the default parameters written out. -/
+theorem ref_iff (s : ToraxState) (u : ToraxActuator) :
+    (FormalInstances.Fusion01.spec defaultTokamak).cert s u = true ↔
+      (-15 ≤ u.dFuel ∧ u.dFuel ≤ 15 ∧ -20 ≤ u.dHeat ∧ u.dHeat ≤ 20 ∧ -10 ≤ u.dIp ∧ u.dIp ≤ 10) ∧
+      (0 ≤ 1 * (s.ip + u.dIp) - (s.ne + u.dFuel + 3) - 2 ∧
+       0 ≤ 2 * (s.ip + u.dIp) - (s.wTh + u.dHeat + 4) - 10 ∧
+       0 ≤ s.q0 - u.dIp - 2 - 100 ∧
+       0 ≤ 400 - 2 * (s.ip + u.dIp) - 200) := by
+  show (decide (-15 ≤ u.dFuel ∧ u.dFuel ≤ 15 ∧ -20 ≤ u.dHeat ∧ u.dHeat ≤ 20 ∧ -10 ≤ u.dIp ∧ u.dIp ≤ 10) &&
+    decide (0 ≤ 1 * (s.ip + u.dIp) - (s.ne + u.dFuel + 3) - 2 ∧
+      0 ≤ 2 * (s.ip + u.dIp) - (s.wTh + u.dHeat + 4) - 10 ∧
+      0 ≤ s.q0 - u.dIp - 2 - 100 ∧
+      0 ≤ 400 - 2 * (s.ip + u.dIp) - 200)) = true ↔ _
+  rw [Bool.and_eq_true, decide_eq_true_eq, decide_eq_true_eq]
+
+theorem cert_iff (s : ToraxState) (u : ToraxActuator) :
+    cert s u = true ↔
+      (-15 ≤ u.dFuel ∧ u.dFuel ≤ 15 ∧ -20 ≤ u.dHeat ∧ u.dHeat ≤ 20 ∧ -10 ≤ u.dIp ∧ u.dIp ≤ 10) ∧
+      (0 ≤ 1 * (s.ip + u.dIp) - (s.ne + u.dFuel + 3) - 2 ∧
+       0 ≤ 2 * (s.ip + u.dIp) - (s.wTh + u.dHeat + 4) - 10 ∧
+       0 ≤ s.q0 - u.dIp - 2 - 100 ∧
+       0 ≤ 400 - 2 * (s.ip + u.dIp) - 200) := by
+  unfold cert
+  simp only [Bool.and_eq_true, decide_eq_true_eq]
+  constructor
+  · intro h
+    obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩, h8⟩, h9⟩, h10⟩ := h
+    refine ⟨⟨h1, h2, h3, h4, h5, h6⟩, ?_, ?_, ?_, ?_⟩
+    · omega
+    · omega
+    · omega
+    · omega
+  · intro h
+    obtain ⟨⟨h1, h2, h3, h4, h5, h6⟩, h7, h8, h9, h10⟩ := h
+    refine ⟨⟨⟨⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, ?_⟩, ?_⟩, ?_⟩, ?_⟩
+    · omega
+    · omega
+    · omega
+    · omega
+
+theorem cert_eq : ∀ s a, cert s a = (FormalInstances.Fusion01.spec defaultTokamak).cert s a :=
+  fun s a => Bool.eq_iff_iff.mpr ((cert_iff s a).trans (ref_iff s a).symm)
+
+end FormalVariants.Fusion01.V000

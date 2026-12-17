@@ -1,0 +1,5 @@
+# Admission fixture for tools/variants/pyadmit.py --self-test: a call with a keyword argument
+# Expected: refused under rule 7. Hand-written; never accepted as a rendering, never shown to the model,
+# and never imported or run: it is named .py.txt and only parsed.
+def cert(x, u):
+    return max(u, 0, key=abs) <= 20

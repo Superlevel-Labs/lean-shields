@@ -1,0 +1,11 @@
+# Admission fixture for tools/variants/pyadmit.py --self-test: a parameter with a builtin's name, called
+# Expected: refused under rule 2. Hand-written; never accepted as a rendering, never shown to the model,
+# and never imported or run: it is named .py.txt and only parsed.
+# `abs(abs)` spells a call of a builtin, but `abs` is the parameter: `bounce(bounce)` would call
+# `bounce` again without end. Found by the review of 2026-11-10 at 93b3bcd.
+def bounce(abs):
+    return abs(abs)
+
+
+def cert(x, u):
+    return bounce(bounce)

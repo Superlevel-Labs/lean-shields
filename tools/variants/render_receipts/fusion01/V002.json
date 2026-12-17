@@ -1,0 +1,27 @@
+{
+  "accepted_at": "2026-11-10T17:31:45Z",
+  "attempt_id": "fusion01-R-V002-01",
+  "case": "fusion-01",
+  "classes": {
+    "AGREE": 236384
+  },
+  "export_sha256": "31316d8b9e2a3ef25d124ac515a7c83058fb547db333666ea27552f5d152f393",
+  "grid": {
+    "authored_points": 4747,
+    "existing_points": 132412,
+    "h1_points": 99225,
+    "points": 236384
+  },
+  "model": "claude-fable-5-1",
+  "prompt_id": "render_fusion01",
+  "prompt_sha256": "39dabc54f79afc813c14a54df51ceea5e4fc08c8748ab5fef488db4265899b43",
+  "provenance": "llm",
+  "rendering": "tools/variants/renderings/fusion01/v002.py",
+  "rendering_sha256": "a8748d03cea91fd92a940d8c7ffa7a3fd3b6f9b391cacf4c9da736d231982712",
+  "rounds": 0,
+  "schema": "formal-variants-rendering-receipt/1",
+  "tier": "E",
+  "transcript_sha256": "90d84fa6458f68e28610b89c51cafde3c5fb224fae312bb61b7824361e4ebf99",
+  "variant_id": "V002",
+  "variant_source_sha256": "fceeb4e77e8f64f1b8c0d4b1316e6bb0767615f8b7ee8a637f26a6115920eb27"
+}
